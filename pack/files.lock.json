@@ -1,0 +1,293 @@
+[
+  {
+    "file": "ApothicSpawners-1.21.1-1.3.4.jar",
+    "sha256": "df6e176d9b00593ae6e712f8440ee75ffe8b1fc5af39f77970e8a0255a193e15",
+    "projectID": 986583,
+    "fileID": 7492121,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/apothic-spawners/files/7492121"
+  },
+  {
+    "file": "bettercombat-neoforge-2.3.2+1.21.1.jar",
+    "sha256": "afb1f28271ee3b622947f533aa754bb22ed67edd4940a3e9fdf2cca1edb7b8a9",
+    "projectID": 639842,
+    "fileID": 7721843,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus/files/7721843"
+  },
+  {
+    "file": "BSL_v10.1.3.zip",
+    "sha256": "185774628b5259c36255183fc1adeb0f64f89235f7ea2c826fa327d1112687a8",
+    "projectID": 322506,
+    "fileID": 7955829,
+    "url": "https://www.curseforge.com/minecraft/shaders/bsl-shaders/files/7955829"
+  },
+  {
+    "file": "cloth-config-15.0.140-neoforge.jar",
+    "sha256": "65e722e0d98431a07c45f8bdd8d529a217cc8c175fde1740248bd5c1b4f3c0d4",
+    "projectID": 348521,
+    "fileID": 5729127,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/cloth-config/files/5729127"
+  },
+  {
+    "file": "curios-neoforge-9.4.2+1.21.1.jar",
+    "sha256": "10e258e1c2020474aa0bfa2f176dfcae7e46852841a7d61bb360474eaac956b8",
+    "projectID": 309927,
+    "fileID": 6401872,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/curios/files/6401872"
+  },
+  {
+    "file": "DoggyTalentsNext-1.21.1-1.19.0.jar",
+    "sha256": "2ce6753c4fd9d1e0a0ab725503f26bbe2c78b1b60677be991a35eab64e43d7e1",
+    "projectID": 694492,
+    "fileID": 7666746,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/doggy-talents-next/files/7666746"
+  },
+  {
+    "file": "fdbosses-3.1.0.3-1.21.1.jar",
+    "sha256": "0073f1305ddefad8eda287c6a3c4281b22d7b44dbd598400f876545eba00ea73",
+    "projectID": 1271707,
+    "fileID": 7653113,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/qliphoth-awakening/files/7653113"
+  },
+  {
+    "file": "fdlib-1.0.9-1.21.1.jar",
+    "sha256": "84c2ba547695abbe488533681714ee53bc4412c6983f305d2d9deaa3ada0a710",
+    "projectID": 1271749,
+    "fileID": 7844741,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/fdlib/files/7844741"
+  },
+  {
+    "file": "forgematica-0.4.1+mc1.21.1.jar",
+    "sha256": "7244da3257115346eea3fa81bd70bc050b6d09cd9d75bdb7251ce949eb35f7ef",
+    "projectID": 912441,
+    "fileID": 7106550,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/forgematica/files/7106550"
+  },
+  {
+    "file": "geckolib-neoforge-1.21.1-4.8.3.jar",
+    "sha256": "f5bbf6f9f84021ff044e3debba00a0c03c3d3ffab3150bb72c0f92c8b8218a92",
+    "projectID": 388172,
+    "fileID": 7415496,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/geckolib/files/7415496"
+  },
+  {
+    "file": "gravestone-neoforge-1.21.1-1.0.35.jar",
+    "sha256": "6a65c222dae1d524c5dcf06a0ac759d3f6c6cef41f0e7b08be665d688d4105b0",
+    "projectID": 238551,
+    "fileID": 7099728,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/gravestone-mod/files/7099728"
+  },
+  {
+    "file": "iris-neoforge-1.8.12+mc1.21.1.jar",
+    "sha256": "3e3f94d2d5cdcb8145c4385d521974aa2d8669b2cc212351f70cf06488182e83",
+    "projectID": 455508,
+    "fileID": 6661598,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/irisshaders/files/6661598"
+  },
+  {
+    "file": "Jade-1.21.1-NeoForge-15.10.5.jar",
+    "sha256": "067bb4b007e1d6f6b79f0afe99c91252aa825472b99a76d33a60d24442f9e92d",
+    "projectID": 324717,
+    "fileID": 7545219,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/jade/files/7545219"
+  },
+  {
+    "file": "jei-1.21.1-neoforge-19.27.0.336.jar",
+    "sha256": "2b6d84df11ab2bb94a75be8bac6790bfbb2c0112a1622cd5f5f234468a196721",
+    "projectID": 238222,
+    "fileID": 7391682,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/jei/files/7391682"
+  },
+  {
+    "file": "journeymap-neoforge-1.21.1-6.0.0-beta.81.jar",
+    "sha256": "e8a258ac144ea43919e498d8cbfc6b3fb25c2e79f71326ffa285d2a88226257d",
+    "projectID": 32274,
+    "fileID": 8188096,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/journeymap/files/8188096"
+  },
+  {
+    "file": "lionfishapi-3.0-beta.jar",
+    "sha256": "a2441d9d704643742af65d24c406648a9b0c2b2292b775923feaa8a3fbb794e2",
+    "projectID": 1001614,
+    "fileID": 8094835,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/lionfish-api/files/8094835"
+  },
+  {
+    "file": "mafglib-0.4.3+mc1.21.1.jar",
+    "sha256": "d40789ad40e5643ae232a07b4535135fe56585c12538bc30158076f956aab081",
+    "projectID": 910766,
+    "fileID": 7493644,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/mafglib/files/7493644"
+  },
+  {
+    "file": "mowziesmobs-1.21.1-1.8.2.jar",
+    "sha256": "b8e7e39fb6430326de7fbb193db56588ee8bd04d0054527924fe588f37131e4f",
+    "projectID": 250498,
+    "fileID": 7760267,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs/files/7760267"
+  },
+  {
+    "file": "OreExcavation-NeoForge-1.21.1-1.16.40.jar",
+    "sha256": "2e77b42ba3c2db7d70503d55629611f98aa2669e706d9e5a40eb8386baff0cc3",
+    "projectID": 250898,
+    "fileID": 6095922,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/ore-excavation/files/6095922"
+  },
+  {
+    "file": "Placebo-1.21.1-9.9.1.jar",
+    "sha256": "42c90bc43800558b9322bd60faa9011d6694e66a87b7e6b3b9f51fa735b527ea",
+    "projectID": 283644,
+    "fileID": 6926281,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/placebo/files/6926281"
+  },
+  {
+    "file": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+    "sha256": "dbe5de45f5cd60c0e5e47af14e6d564534a98456e973cf670cb881f6938eee92",
+    "projectID": 658587,
+    "fileID": 7389814,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/playeranimator/files/7389814"
+  },
+  {
+    "file": "pointblank-neoforge-1.21-1.11.1.jar",
+    "sha256": "8226aac6c3035d20e8d17570c863f69e78746174f88764d866c7897e80ce05e0",
+    "projectID": 961053,
+    "fileID": 7713179,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/vics-point-blank/files/7713179"
+  },
+  {
+    "file": "sodium-neoforge-0.6.13+mc1.21.1.jar",
+    "sha256": "7acd7af2ef75ec883a6872c17494ead65e38025151eb08a1d60e36d34377f403",
+    "projectID": 394468,
+    "fileID": 6382651,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/sodium/files/6382651"
+  },
+  {
+    "file": "torohealth-1.21-neoforge-3.jar",
+    "sha256": "4d7fa2b049e07efbfae081f30e5d594713d0b799c0724213aac2917de966a750",
+    "projectID": 976223,
+    "fileID": 7034531,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/torohealth-damage-indicator-reformed/files/7034531"
+  },
+  {
+    "file": "twilightforest-1.21.1-4.8.3345-universal.jar",
+    "sha256": "493da16d10210f9f53a3c33b3d8fcb4ae9b14016ee420d753c894562bd9aba35",
+    "projectID": 227639,
+    "fileID": 7797302,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest/files/7797302"
+  },
+  {
+    "file": "ferritecore-7.0.3-neoforge.jar",
+    "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8",
+    "projectID": 429235,
+    "fileID": 7524151,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/ferritecore/files/7524151"
+  },
+  {
+    "file": "entityculling-neoforge-1.12.3-mc1.21.1.jar",
+    "sha256": "a56939ac00f863e561c6e366561ccab75c30456ec35d15ecf754e5a6fa9571c4",
+    "projectID": 448233,
+    "fileID": 10144400,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/entityculling/files/10144400"
+  },
+  {
+    "file": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+    "sha256": "7d7b1d7b9f71d5303e42b2fa45f222a5ab06e0ef5982abb6da5dd9cc449b3702",
+    "projectID": 686911,
+    "fileID": 9165518,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/immediatelyfast/files/9165518"
+  },
+  {
+    "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+    "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757",
+    "projectID": 360438,
+    "fileID": 8330365,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/lithium/files/8330365"
+  },
+  {
+    "file": "modernfix-neoforge-5.28.0-mc1.21.1.jar",
+    "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a",
+    "projectID": 790626,
+    "fileID": 9861439,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/modernfix/files/9861439"
+  },
+  {
+    "file": "BuildCraft-Community-Edition-8.0.35-1.21.1-neoforge.jar",
+    "sha256": "53fd6c22d5edfcbcdebea5de3d7898ff70b2b0df3582f60f532d84c61cb42326",
+    "projectID": 1592400,
+    "fileID": 10497832,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/buildcraft-community-edition/files/10497832"
+  },
+  {
+    "file": "improvedmobs-1.21.1-1.16.1-neoforge.jar",
+    "sha256": "6c418d7686dea464a96d1d02355cc4bb358d7db46a3525db8dc0395b2a2a9f1b",
+    "projectID": 282639,
+    "fileID": 9703675,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/improved-mobs/files/9703675"
+  },
+  {
+    "file": "tenshilib-1.21.1-2.4.0-neoforge.jar",
+    "sha256": "b1a35fa57e3001726c38e83f32d070aed34c2b8888254e892c3c7d13eca8e617",
+    "projectID": 312040,
+    "fileID": 9690639,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/tenshilib/files/9690639"
+  },
+  {
+    "file": "waystones-neoforge-1.21.1-21.1.48.jar",
+    "sha256": "55d35d06bc273a97324c0a24728d199dc9e42f43c57f62d3ec61969eb09bae06",
+    "projectID": 245755,
+    "fileID": 10031522,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/waystones/files/10031522"
+  },
+  {
+    "file": "balm-neoforge-1.21.1-21.0.66.jar",
+    "sha256": "6be660e1f6d169553bf44f66d4f78bb9e96a1d66ce108d9608819e3ce6bfba34",
+    "projectID": 531761,
+    "fileID": 8969738,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/balm/files/8969738"
+  },
+  {
+    "file": "ironchest-1.21-neoforge-16.0.7.jar",
+    "sha256": "dae66a38a33c2adac6ca0b7a4fbf4b365ba37a6a1f7a10961028617965c1fcaf",
+    "projectID": 228756,
+    "fileID": 5491156,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/iron-chests/files/5491156"
+  },
+  {
+    "file": "invsortbuttons-1.21.1-neoforge-1.1.1.jar",
+    "sha256": "9720c5c58d486a68fc73279525c32673757ab69db55449cf869d24061d9c1dab",
+    "projectID": 1651511,
+    "fileID": 9505290,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/inventory-sorter-buttons/files/9505290"
+  },
+  {
+    "file": "arena-start-fix-1.0.0-mc1.21.1.jar",
+    "sha256": "4dea29ab5b437cce0bfd2adbce4b39bcbd78e4821c190eb7f4a8fd5ea3a62455"
+  },
+  {
+    "file": "checkpoint-rules-1.0.0-neoforge-1.21.1.jar",
+    "sha256": "8b745b2438232e2c20f3c456a9b4b61366bba5508212ec8bff5d618b4136cda7"
+  },
+  {
+    "file": "storagebox-3.2.5-local.1-neoforge-1.21.1.jar",
+    "sha256": "b7c8a0fbbf7d2974b29cc936ad2c8c985a498d08da607ad5def2fa223cb8ea82"
+  },
+  {
+    "file": "pointblank-g3-fix-1.0.0-mc1.21.1.jar",
+    "sha256": "9ce62754a4891683febe8cb5645d2e38126126ad21b4a06178b6cb65c30d6205"
+  },
+  {
+    "file": "sky-builder-1.2.0-neoforge-1.21.1.jar",
+    "sha256": "8c24beddc487f720604a7ce66d6141227f941dc839f86726863fadc662fd7242"
+  },
+  {
+    "file": "dog-moods-1.0.0-neoforge-1.21.1.jar",
+    "sha256": "afd9dd84f3e2f201ff35bef9270c0277e12a905eb8f2f3b974f8b5b30784b39e"
+  },
+  {
+    "file": "twilighttune-1.0.0-mc1.21.1.jar",
+    "sha256": "490407f9610a01270b3b04334dec4f26eda9908b70a6bbdabb26a11d4a414158"
+  },
+  {
+    "file": "trail-dogs-1.1.0-neoforge-1.21.1.jar",
+    "sha256": "97d9df7ec8b371ef48f64a03ab618cdc9d1925a47761c23263200699b1bccdb9"
+  }
+]

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Twilight60 ・ MOD の照合</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 "Yu Gothic UI",Meiryo,sans-serif;background:#d6e9e0;color:#153a31}
+main{width:min(795px,94%);margin:clamp(20px,8vh,90px) auto 44px}
+header,section{padding:clamp(18px,5vw,44px)}
+header{position:relative;background:#153a31;color:#fffdf4;overflow:hidden;border-radius:16px 16px 0 0}
+header p{color:#b8dacd;font:600 14px/1.5 Consolas,monospace;letter-spacing:.04em;margin:0}
+h1{font-size:clamp(20px,4.5vw,34px);line-height:1.3;letter-spacing:.01em;margin:12px 0 0;max-width:73%}
+header svg{position:absolute;right:4%;bottom:0;width:23%;max-height:91%}
+section{background:#fffdf4;border-radius:0 0 16px 16px;box-shadow:0 5px 0 #153a3122}
+.versions{display:flex;flex-wrap:wrap;gap:4px 20px;font:600 14px/1.6 Consolas,monospace}
+p{margin:12px 0 20px}
+button{line-height:1.6;font-family:inherit;font-size:1em;font-weight:700;background:#13765d;color:#fff;padding:14px 22px;border:0;box-shadow:0 4px 0 #153a31;cursor:pointer;border-radius:8px}
+button:hover{background:#175f4d}button:active{transform:translateY(2px)}button:focus-visible,summary:focus-visible{outline:3px solid #ec9427;outline-offset:5px}
+button:disabled{opacity:.7;cursor:wait}small{display:block;font-size:13px;color:#446559;margin-top:16px}
+#slots{margin:12px 0 18px;display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:4px}
+#slots span{aspect-ratio:1;background:#d6e9e0;border-radius:3px}
+#slots .ok{background:#13765d}#slots .bad{background:#b43a26}
+.row{margin-top:30px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+h2{font-size:18px;margin:0}.row b{font:700 18px Consolas,monospace}
+summary{cursor:pointer;font-weight:600}ul{list-style:none;margin:10px 0;padding:0}
+li{display:flex;gap:16px;padding:7px 0;border-bottom:1px solid #d6e9e0;align-items:baseline;font:14px/1.6 Consolas,Meiryo,monospace;overflow-wrap:anywhere}li b{flex:none;color:#13765d}li em{font-style:normal;min-width:0}
+.bad,.bad b{color:#b43a26}
+@media(max-width:520px){#slots{grid-template-columns:repeat(11,minmax(0,1fr))}header p{font-size:12px}button{width:100%}}
+</style>
+<main>
+<header>
+<p>TWILIGHT60 &nbsp; / &nbsp; v__VERSION__</p>
+<h1>マルチ用のMOD照合</h1>
+<svg viewBox="0 0 36 28" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#9cd2ae" d="M3 4h1v1h1v1H4v1H3V6H2V5h1zM31 1h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
+<path fill="#d58b34" d="M10 9h16v19H10z"/>
+<path fill="#f1b353" d="M10 5h16v2h2v12h-2v3H10v-3H8V7h2z"/>
+<path fill="#c8762f" d="M5 7h6v8H9v5H5v-2H4V9h1zM25 7h6v2h1v9h-1v2h-4v-5h-2z"/>
+<path fill="#ffc970" d="M12 5h12v2H12zM14 7h5v3h-5z"/>
+<path fill="#ffdfa1" d="M12 15h3v-2h6v2h3v6h-2v2h-8v-2h-2zM12 25h12v3H12z"/>
+<path fill="#302523" d="M12 11h2v2h-2zM22 11h2v2h-2zM16 14h4v2h-1v1h-2v-1h-1zM14 18h8v1h-1v1h-6v-1h-1z"/>
+<path fill="#ee9277" d="M17 19h3v2h-3z"/>
+<path fill="#178675" d="M9 22h5v1h8v-1h5v3h-5v1h-8v-1H9z"/>
+<path fill="#ffe18b" d="M16 24h4v4h-4z"/>
+</svg>
+</header>
+<section>
+<div class="versions"><span>Minecraft 1.21.1</span><span>NeoForge 21.1.268</span><span>Trail Dogs 1.1.0</span></div>
+<p>遊ぶプロファイルの <b>mods</b> フォルダーを選ぶと、44個のJARがこのパックと一致するか確認できます。</p>
+<input type="file" id="folder" multiple webkitdirectory hidden>
+<button id="choose" type="button">mods フォルダーを選ぶ</button>
+<small>このPC内でファイルを読み取ります。通信やファイルの変更は行いません。</small>
+<div class="row"><h2 id="status" role="status">照合前</h2><b id="count">0 / 44</b></div>
+<div id="slots" aria-hidden="true"></div>
+<ul id="issues"></ul>
+<details><summary id="summary">パックのMOD一覧</summary><ul id="list"></ul></details>
+</section>
+</main>
+<script>
+'use strict';
+const expected=__FILES__;
+const $=id=>document.getElementById(id);
+const names=Object.keys(expected).sort((a,b)=>a.localeCompare(b));
+const slots=names.map(name=>{const s=document.createElement('span');s.title=name;$('slots').append(s);return s});
+const add=(where,label,name,error=false)=>{
+ const li=document.createElement('li'),b=document.createElement('b'),v=document.createElement('em');
+ b.textContent=label;v.textContent=name;li.append(b,v);if(error)li.className='bad';$(where).append(li);
+};
+names.forEach(n=>add('list','対象',n));
+$('choose').onclick=()=>{$('folder').value='';$('folder').click()};
+$('folder').onchange=async()=>{
+ const files=Array.from($('folder').files);
+ if(!files.length)return;
+ $('choose').disabled=true;$('issues').replaceChildren();$('status').className='';
+ $('count').textContent='0 / '+names.length;slots.forEach(s=>s.className='');
+ try{
+   const jars=files.filter(f=>/\.jar$/i.test(f.name)&&f.webkitRelativePath.split('/').length===2);
+   if(!jars.length)throw Error('直下にJARがある mods フォルダーを選んでください。');
+   if(!window.crypto?.subtle)throw Error('このファイルをPC版のEdgeかChromeで開いてください。');
+   const hashes=new Map();
+   for(let i=0;i<jars.length;i++){
+     const file=jars[i];
+     $('status').textContent='照合中　'+(i+1)+' / '+jars.length;
+     if(file.size>128*1024*1024){hashes.set('oversize'+i,[file.name]);continue}
+     const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+     const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+     if(!hashes.has(hash))hashes.set(hash,[]);
+     hashes.get(hash).push(file.name);
+   }
+   let ok=0,extra=0;$('list').replaceChildren();
+   names.forEach((name,i)=>{
+     const queue=hashes.get(expected[name]);
+     const got=queue?.shift();
+     if(got){
+       ok++;slots[i].className='ok';add('list','一致',got);
+     }else{
+       slots[i].className='bad';add('issues','不足',name,true);add('list','不足',name,true);
+     }
+   });
+   for(const files of hashes.values())for(const name of files){extra++;add('issues','追加分',name,true)}
+   $('count').textContent=ok+' / '+names.length;
+   const same=ok===names.length&&extra===0;
+   $('status').textContent=same?'全44個のMODが一致しました':'不足 '+(names.length-ok)+' 個 ・ 追加分 '+extra+' 個';
+   $('status').className=same?'':'bad';
+   $('summary').textContent='ファイルごとの結果';
+ }catch(e){
+   $('status').textContent=e.message;$('status').className='bad';
+   $('list').replaceChildren();names.forEach(n=>add('list','対象',n));$('summary').textContent='パックのMOD一覧';
+ }finally{$('choose').disabled=false}
+};
+</script>
+</html>

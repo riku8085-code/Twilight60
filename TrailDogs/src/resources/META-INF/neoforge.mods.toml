@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="traildogs"
+version="1.1.0"
+displayName="Trail Dogs"
+description="""Seven regional breeds, custom models and individual stats for Doggy Talents Next."""
+[[mixins]]
+config="traildogs.mixins.json"
+[[dependencies.traildogs]]
+modId="doggytalents"
+type="required"
+versionRange="[1.19.0]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.traildogs]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.traildogs]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="trailprobe"
+version="1.0.0"
+displayName="Trail Dogs isolated demo"
+[[dependencies.trailprobe]]
+modId="traildogs"
+type="required"
+versionRange="[1.1.0]"
+ordering="AFTER"
+side="CLIENT"

@@ -1,0 +1,17 @@
+# Local build results and test worlds
+**/.build/
+**/out/
+**/__pycache__/
+*.pyc
+/dist/
+*.log
+*.bak
+*.zip
+*.jar
+!pack/overrides/mods/*.jar
+saves/
+logs/
+*.dat
+.env*
+.idea/
+.vscode/

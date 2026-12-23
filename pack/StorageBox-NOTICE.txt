@@ -1,0 +1,6 @@
+StorageBox 3.2.5, original work by Unyuho and scalar001. Apache License 2.0.
+This local port adapts source from the author's two src.zip archives.
+Forge 1.21.1 https://www.curseforge.com/minecraft/mc-mods/storagebox-mod/files/5807474
+NeoForge 1.21.3 https://www.curseforge.com/minecraft/mc-mods/storagebox-mod/files/5969766
+Local modifications on 2026-12-22 include NeoForge 1.21.1 registration, recipe, model,
+interaction and rendering compatibility, Japanese labels and metadata. Not an official release.

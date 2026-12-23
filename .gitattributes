@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.jar binary
+*.litematic binary
+*.cmd text eol=crlf
+pack/overrides/config/** -text
+pack/overrides/journeymap/** -text
+pack/overrides/options.txt -text

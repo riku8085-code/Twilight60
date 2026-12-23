@@ -1,0 +1,9 @@
+{
+  "golden": [58.5,53.5],
+  "shepherd": [62.5,57.5],
+  "schnauzer": [32.5,32.5],
+  "giant_schnauzer": [65,65],
+  "samoyed": [57,53],
+  "tosa": [70,65],
+  "doberman": [70,65.5]
+}

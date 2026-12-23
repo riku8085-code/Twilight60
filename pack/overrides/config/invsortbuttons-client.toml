@@ -1,0 +1,15 @@
+[settings]
+	#Enable click shortcuts (Ctrl one item, Ctrl+Shift all of type, Space everything, Alt drop)
+	enableShortcuts = true
+	#Middle-click a container GUI to sort it
+	enableMiddleClick = true
+	#Show the s/v/h sorting buttons on container GUIs
+	showChestButtons = true
+	#Refill your hotbar slot when a stack runs out or a tool breaks
+	enableAutoRefill = false
+	#Sorting your inventory also equips better armor
+	enableAutoEquipArmor = false
+	#Sort your inventory automatically when picking up items
+	enableSortingOnPickup = false
+	#Play a click sound when sorting
+	enableSounds = true
