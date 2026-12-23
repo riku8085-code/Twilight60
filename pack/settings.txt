@@ -1,7 +1,9 @@
+config/cutallsmp-common.toml
 config/entityculling.json
 config/fml.toml
 config/invsortbuttons-client.toml
 config/iris.properties
+config/mineallsmp-common.toml
 config/modernfix-mixins.properties
 config/mowziesmobs-client.toml
 config/pointblank-common.toml

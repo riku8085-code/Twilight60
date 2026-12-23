@@ -7,7 +7,7 @@ import hashlib, json, re, shutil
 ROOT = Path(__file__).resolve().parent
 PACK = ROOT/'pack'
 OUTPUT = ROOT/'dist'
-VERSION = '2.7.0'
+VERSION = '2.8.0'
 DOG = 'trail-dogs-1.1.0-neoforge-1.21.1.jar'
 ZIP = f'Twilight60-{VERSION}-CurseForge.zip'
 CHECK = 'Twilight60-Check.html'
@@ -24,8 +24,8 @@ def expect(condition, why):
         raise ValueError(why)
 
 def assemble():
-    expect(len(REMOTE)==37 and len(LOCAL)==8 and len(MODS)==44 and len(set(MODS.values()))==44, 'Check lock file')
-    expect(len({r['projectID'] for r in REMOTE})==37, 'Duplicate CurseForge project')
+    expect(len(REMOTE)==38 and len(LOCAL)==8 and len(MODS)==45 and len(set(MODS.values()))==len(MODS), 'Check lock file')
+    expect(len({r['projectID'] for r in REMOTE})==len(REMOTE), 'Duplicate CurseForge project')
     for row in LOCK:
         expect(re.fullmatch(r'[\w. +\-]+',row['file']) and re.fullmatch('[0-9a-f]{64}',row['sha256']), 'Invalid name/hash')
     expect(all(r['url'].startswith('https://www.curseforge.com/minecraft/') for r in REMOTE), 'Invalid URL')
@@ -58,7 +58,7 @@ def assemble():
     html=(PACK/'check.template.html').read_text(encoding='utf-8')
     expect(html.count('__FILES__')==1 and '__VERSION__' in html,'Missing checker placeholders')
     payload=json.dumps(MODS,sort_keys=True,ensure_ascii=True).replace('<',r'\u003c')
-    page=html.replace('__FILES__',payload).replace('__VERSION__',VERSION).encode('utf-8')
+    page=html.replace('__FILES__',payload).replace('__VERSION__',VERSION).replace('__COUNT__',str(len(MODS))).encode('utf-8')
     (OUTPUT/CHECK).write_bytes(page)
     data['overrides/'+CHECK]=page
     with ZipFile(OUTPUT/ZIP,'w') as out:

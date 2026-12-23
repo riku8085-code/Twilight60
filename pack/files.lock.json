@@ -126,11 +126,18 @@
     "url": "https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs/files/7760267"
   },
   {
-    "file": "OreExcavation-NeoForge-1.21.1-1.16.40.jar",
-    "sha256": "2e77b42ba3c2db7d70503d55629611f98aa2669e706d9e5a40eb8386baff0cc3",
-    "projectID": 250898,
-    "fileID": 6095922,
-    "url": "https://www.curseforge.com/minecraft/mc-mods/ore-excavation/files/6095922"
+    "file": "1.21.1-neoForge-mod_CutAllSMP_v2.5.2.jar",
+    "sha256": "a3eea9ecaf501f43d24ea3c4494b3ce8cb35f9fe6d401f339782cad4c2ef53ed",
+    "projectID": 419843,
+    "fileID": 9759902,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/ikkatsuhakai-axe/files/9759902"
+  },
+  {
+    "file": "1.21.1-neoForge-mod_MineAllSMP_v2.6.6.jar",
+    "sha256": "9f6acdca35bf26dace3403c1ba0b58794dff8a384a7cb679467b942114cade00",
+    "projectID": 318494,
+    "fileID": 9759883,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/break-all-of-the-same-block-and-more/files/9759883"
   },
   {
     "file": "Placebo-1.21.1-9.9.1.jar",

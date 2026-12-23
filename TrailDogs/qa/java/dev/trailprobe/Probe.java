@@ -72,6 +72,8 @@ public final class Probe {
         try{
             if(++serverTicks==34)stage(l,player);
             if(!ready)return;
+            if(harvest==1)prepareHarvest(l,player,true);
+            if(harvest==3||harvest==6)verifyHarvest(l,player);
             if(change!=0){
                 int view=change; change=0;
                 if(PORTRAITS && view>=10){
@@ -303,6 +305,68 @@ public final class Probe {
         NeoForge.EVENT_BUS.post(e);
         return e.isCanceled()?0:e.getAmount();
     }
+    // In the disposable demo only, drive the normal client mining path. Both
+    // mods listen to BreakSpeed and then send their own requests to the server.
+    private volatile int harvest;
+    private boolean enabled;
+    private int elapsed;
+    private BlockPos target;
+    private void prepareHarvest(ServerLevel l, ServerPlayer p, boolean tree){
+        target=mid.offset(tree?-1:1,0,8);
+        p.teleportTo(l,mid.getX()+.5,mid.getY(),mid.getZ()+5.5,0,14);
+        p.getInventory().selected=0;
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(tree?Items.DIAMOND_AXE:Items.DIAMOND_PICKAXE));
+        p.inventoryMenu.broadcastChanges();
+        for(int i=0;i<3;i++)l.setBlockAndUpdate(target.above(i),
+            (tree?Blocks.OAK_LOG:Blocks.COAL_ORE).defaultBlockState());
+        l.setBlockAndUpdate(target.above(3),(tree?Blocks.OAK_LEAVES:Blocks.STONE).defaultBlockState());
+        l.setBlockAndUpdate(target.east(),Blocks.COBBLESTONE.defaultBlockState());
+        log("prepared "+target+" "+p.gameMode.getGameModeForPlayer());
+        harvest=tree?2:5;
+    }
+    private void verifyHarvest(ServerLevel l,ServerPlayer p){
+        boolean tree=harvest==3;
+        for(int i=0;i<3;i++)check(l.getBlockState(target.above(i)).isAir()==(enabled||i==0),
+            "harvest failed "+target.above(i)+" "+l.getBlockState(target.above(i)));
+        check(l.getBlockState(target.east()).is(Blocks.COBBLESTONE),"side block broken");
+        if(!tree)check(l.getBlockState(target.above(3)).is(Blocks.STONE),"cap broken");
+        if(!enabled){
+            log((tree?"CutAllSMP":"MineAllSMP")+" off: only the target broke");
+            enabled=true;prepareHarvest(l,p,tree);return;
+        }
+        log((tree?"CutAllSMP oak":"MineAllSMP coal")+" 3/3 from one target, neighboring stone intact");
+        enabled=false;
+        if(tree)prepareHarvest(l,p,false);else harvest=7;
+    }
+    private void tryHarvest(Minecraft mc){
+        if(harvest==0){
+            log("starting harvest demo");harvest=1;return;
+        }
+        if(harvest==7){log("PASS");mc.stop();return;}
+        if(harvest!=2&&harvest!=5)return;
+        boolean tree=harvest==2;
+        elapsed++;
+        if(enabled && (elapsed==7||elapsed==9)){
+            String toggle=tree?"key.cutall.toggle":"key.mineall.toggle";
+            String expected=tree?"key.keyboard.f6":"key.keyboard.f7";
+            var key=Arrays.stream(mc.options.keyMappings).filter(k->toggle.equals(k.getName())).findFirst().orElseThrow();
+            check(expected.equals(key.getKey().getName()),toggle+" mapped to "+key.getKey().getName());
+            check(Arrays.stream(mc.options.keyMappings).filter(k->k.getKey().equals(key.getKey())).count()==1,"duplicate "+expected);
+            net.minecraft.client.KeyMapping.set(key.getKey(),elapsed==7);
+            if(elapsed==7)log(toggle+" "+expected);
+        }
+        if(elapsed<15)return;
+        check(elapsed<125,"timeout "+target+" "+mc.player.getMainHandItem()+" "+mc.level.getBlockState(target));
+        if(elapsed==15){
+            check(mc.player.getMainHandItem().is(tree?Items.DIAMOND_AXE:Items.DIAMOND_PICKAXE),"tool sync");
+            check(mc.level.getBlockState(target).is(tree?Blocks.OAK_LOG:Blocks.COAL_ORE),"block sync");
+            mc.gameMode.startDestroyBlock(target,Direction.NORTH);
+        }else if(!mc.level.getBlockState(target).isAir()){
+            mc.gameMode.continueDestroyBlock(target,Direction.NORTH);
+        }else if(elapsed>50){
+            mc.gameMode.stopDestroyBlock();elapsed=0;harvest=tree?3:6;
+        }
+    }
     private void client(ClientTickEvent.Post e){
         var mc=Minecraft.getInstance();
         if(!mc.isDemo()||!Files.isRegularFile(mc.gameDirectory.toPath().resolve("demo-probe-only.flag")))return;
@@ -378,7 +442,13 @@ public final class Probe {
                 if(ticks==247){mc.options.fov().set(41);change=6;}
                 if(ticks==286)snap(mc,"pair");
             }
-            if(ticks==(ids.length==7?303:216)){log("PASS");mc.stop();}
+            if(ticks>=(ids.length==7?303:216)){
+                var loaded=net.neoforged.fml.ModList.get();
+                if(loaded.isLoaded("cutallsmp")||loaded.isLoaded("mineallsmp")){
+                    check(loaded.isLoaded("cutallsmp")&&loaded.isLoaded("mineallsmp")&&!loaded.isLoaded("oreexcavation"),"harvest mod set");
+                    tryHarvest(mc);
+                }else{log("PASS");mc.stop();}
+            }
         }catch(Throwable t){fail(t);}
     }
     private static void snap(Minecraft mc,String name){Screenshot.grab(mc.gameDirectory,name+".png",mc.getMainRenderTarget(),msg->{});}

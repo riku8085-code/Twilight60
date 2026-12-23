@@ -18,7 +18,7 @@ p{margin:12px 0 20px}
 button{line-height:1.6;font-family:inherit;font-size:1em;font-weight:700;background:#13765d;color:#fff;padding:14px 22px;border:0;box-shadow:0 4px 0 #153a31;cursor:pointer;border-radius:8px}
 button:hover{background:#175f4d}button:active{transform:translateY(2px)}button:focus-visible,summary:focus-visible{outline:3px solid #ec9427;outline-offset:5px}
 button:disabled{opacity:.7;cursor:wait}small{display:block;font-size:13px;color:#446559;margin-top:16px}
-#slots{margin:12px 0 18px;display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:4px}
+#slots{margin:12px 0 18px;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
 #slots span{aspect-ratio:1;background:#d6e9e0;border-radius:3px}
 #slots .ok{background:#13765d}#slots .bad{background:#b43a26}
 .row{margin-top:30px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
@@ -26,7 +26,7 @@ h2{font-size:18px;margin:0}.row b{font:700 18px Consolas,monospace}
 summary{cursor:pointer;font-weight:600}ul{list-style:none;margin:10px 0;padding:0}
 li{display:flex;gap:16px;padding:7px 0;border-bottom:1px solid #d6e9e0;align-items:baseline;font:14px/1.6 Consolas,Meiryo,monospace;overflow-wrap:anywhere}li b{flex:none;color:#13765d}li em{font-style:normal;min-width:0}
 .bad,.bad b{color:#b43a26}
-@media(max-width:520px){#slots{grid-template-columns:repeat(11,minmax(0,1fr))}header p{font-size:12px}button{width:100%}}
+@media(max-width:520px){#slots{grid-template-columns:repeat(9,minmax(0,1fr))}header p{font-size:12px}button{width:100%}}
 </style>
 <main>
 <header>
@@ -47,11 +47,11 @@ li{display:flex;gap:16px;padding:7px 0;border-bottom:1px solid #d6e9e0;align-ite
 </header>
 <section>
 <div class="versions"><span>Minecraft 1.21.1</span><span>NeoForge 21.1.268</span><span>Trail Dogs 1.1.0</span></div>
-<p>遊ぶプロファイルの <b>mods</b> フォルダーを選ぶと、44個のJARがこのパックと一致するか確認できます。</p>
+<p>遊ぶプロファイルの <b>mods</b> フォルダーを選ぶと、__COUNT__個のJARがこのパックと一致するか確認できます。</p>
 <input type="file" id="folder" multiple webkitdirectory hidden>
 <button id="choose" type="button">mods フォルダーを選ぶ</button>
 <small>このPC内でファイルを読み取ります。通信やファイルの変更は行いません。</small>
-<div class="row"><h2 id="status" role="status">照合前</h2><b id="count">0 / 44</b></div>
+<div class="row"><h2 id="status" role="status">照合前</h2><b id="count">0 / __COUNT__</b></div>
 <div id="slots" aria-hidden="true"></div>
 <ul id="issues"></ul>
 <details><summary id="summary">パックのMOD一覧</summary><ul id="list"></ul></details>
@@ -101,7 +101,7 @@ $('folder').onchange=async()=>{
    for(const files of hashes.values())for(const name of files){extra++;add('issues','追加分',name,true)}
    $('count').textContent=ok+' / '+names.length;
    const same=ok===names.length&&extra===0;
-   $('status').textContent=same?'全44個のMODが一致しました':'不足 '+(names.length-ok)+' 個 ・ 追加分 '+extra+' 個';
+   $('status').textContent=same?'全__COUNT__個のMODが一致しました':'不足 '+(names.length-ok)+' 個 ・ 追加分 '+extra+' 個';
    $('status').className=same?'':'bad';
    $('summary').textContent='ファイルごとの結果';
  }catch(e){
