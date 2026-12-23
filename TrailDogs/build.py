@@ -77,7 +77,14 @@ def compile_jar(project,jar,more=()):
         with zipfile.ZipFile(jar,'w') as z:
             for d in [Path(tmp),src/'resources']:
                 for f in sorted(d.rglob('*')):
-                    if f.is_file():z.writestr(zipfile.ZipInfo(f.relative_to(d).as_posix(),(2026,1,1,0,0,0)),f.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
+                    if not f.is_file():
+                        continue
+                    key=f.relative_to(d).as_posix()
+                    content=f.read_bytes()
+                    if key=='META-INF/neoforge.mods.toml':
+                        # Match the shipped JAR on both LF and CRLF checkouts.
+                        content=content.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
+                    z.writestr(zipfile.ZipInfo(key,(2026,1,1,0,0,0)),content,compress_type=zipfile.ZIP_DEFLATED)
     print(jar.name,jar.stat().st_size,hashlib.sha256(jar.read_bytes()).hexdigest())
 
 
