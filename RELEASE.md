@@ -1,20 +1,22 @@
-### ノートにまとめて導入
+## Twilight60 v2.9.0　MOD 53個
 
-[Twilight60-2.8.0-CurseForge.zip](https://github.com/riku8085-code/Twilight60/releases/download/v2.8.0/Twilight60-2.8.0-CurseForge.zip) を保存し、解凍せずにCurseForgeのMinecraftで[インポート](https://support.curseforge.com/support/solutions/articles/9000198501-exporting-and-importing-modpacks)してください。新しいプロファイルに45個のMODをまとめて導入できます。犬MODも同梱済みです。
+**Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21**
 
-### 一括破壊の変更
+| 使う環境 | ファイルと導入方法 |
+| --- | --- |
+| 新規、または今の構成が不明 | [新規インポート用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-53-CurseForge.zip) を解凍せずにCurseForgeのMinecraftでインポート |
+| v2.8.0の45個が導入済み | [45個から53個への全差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-45-to-53.zip) を展開して、既存の `mods` と `config` に中身を追加 |
 
-Ore Excavationを外し、作者が配布するMinecraft 1.21.1用NeoForgeベータ版2つに切り替えました。**起動時は両方オフ**です。同じキーを押すたびにオンとオフが切り替わります。
+更新前にゲームを終了し、プロファイルとワールドをバックアップしてください。GitHubの「Source code」は開発用です。マルチでは両方のPCで [照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-Check.html) を開き、実際に使う `mods` が **53 / 53** で一致するか確認してください。
 
-- **F6** で [CutAllSMP](https://www.curseforge.com/minecraft/mc-mods/ikkatsuhakai-axe/files/9759902) を切り替えます。斧で原木をまとめて伐採できます。
-- **F7** で [MineAllSMP](https://www.curseforge.com/minecraft/mc-mods/break-all-of-the-same-block-and-more/files/9759883) を切り替えます。ツルハシで鉱脈をまとめて掘れます。ファイル名の2.6.6とゲーム内の2.6.7は同じ配布物です。
+### 追加内容
 
-ノートで音量などが変わる場合はFnを押しながら操作します。建築物の原木や黒曜石も対象になるので、拠点の修繕前にはオフを確認してください。建築メニューのMは従来どおりです。
+- [TeamChocoQuestのChocolate Quest Repoured](https://github.com/TeamChocoQuest/ChocolateQuestRepoured) の[1.21.1開発版](https://github.com/TeamChocoQuest/ChocolateQuestRepoured/tree/f60fa75741e0f180c2174d4c42e04263757fb1f8)をもとにした非公式ビルドと、CQR Restored 0.9.0、Accessories、owo-libを追加。新しい地域で寺院跡、竜の要塞、砂漠要塞などが見つかります。
+- The Undergarden、Moss Gate、Caminusを追加。苔石のゲートからの探索や、電気かまどでの精錬ができます。
+- Twilight60 Headshots 1.0.0を同梱。Point Blankの頭への命中はショットガンの散弾で10倍、ほかの即着弾の銃で5倍です。胴は1倍。火薬鉱石から作る方法と、腐った肉を使うレシピの両方が使えます。
 
-### マルチの準備
+### 検証範囲
 
-- Minecraft Java 1.21.1、NeoForge 21.1.268、Java 21。外部MOD 37個とBSLの配布番号を固定し、専用MODと移植版8個を同梱しています。Trail Dogs 1.1.0の全7種類と1.25倍のモデルは前版と同じです。
-- [Twilight60-Check.html](https://github.com/riku8085-code/Twilight60/releases/download/v2.8.0/Twilight60-Check.html) をEdgeかChromeで開き、各PCの `mods` を選んで45個の一致を確認できます。照合に通信は使いません。
-- v2.7.0から手動で更新する場合は[更新手順](https://github.com/riku8085-code/Twilight60/blob/v2.8.0/README.md#既存の構成を更新する)を参照してください。既存のワールドは更新前に控えを取ってください。
+新規導入用と差分更新用のファイルを照合し、MOD 53個と設定・建物データ9件の一致を確認しました。別ワールドでの動作確認を行いました。ノート実機での取り込み、2台での接続、全地形での動作は未確認です。
 
-デスクトップの新規デモワールドで、オフの単体破壊とオンの一括伐採・一括採掘、犬7種類の表示と能力を確認しました。ノート実機でのインポートと2台間の接続は未確認です。
+[ファイルのSHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/SHA256SUMS.txt) · [更新手順](https://github.com/riku8085-code/Twilight60/blob/v2.9.0/README.md#既存の構成を更新する)

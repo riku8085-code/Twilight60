@@ -1,18 +1,32 @@
 # Twilight60
 
-デスクトップとノートで同じ45個のMODを使うためのMinecraft Java用パックです。ワールド、プレイヤー情報、ランチャーの設定は含みません。
+**[v2.9.0 をダウンロード](https://github.com/riku8085-code/Twilight60/releases/tag/v2.9.0)　Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21**
 
-**Minecraft 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ Trail Dogs 1.1.0**
+デスクトップとノートで同じ53個のMODを使えるMinecraft Java用パックです。ワールド、個人の地図、アカウント情報、ランチャー設定は含みません。
 
-任意の追加パッチとして [Twilight60 Headshots 1.0.0](Headshots/README.md) を公開しています。Point Blankのヘッドショットが散弾で10倍、ほかの銃で5倍になります。下の45個の導入と照合が済んでから、両方のPCに差分を入れてください。
+## 新しく入れる
 
-## ノートに入れる
+1. [Twilight60-53-CurseForge.zip](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-53-CurseForge.zip) を保存します。GitHubの「Source code」は開発用です。
+2. ZIPを解凍せずに、CurseForgeのMinecraftでインポートを開き、保存したZIPを選択します。[CurseForgeの手順](https://support.curseforge.com/support/solutions/articles/9000198501-exporting-and-importing-modpacks)
+3. 新しいプロファイルのフォルダーを開きます。[Twilight60-Check.html](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-Check.html) をEdgeかChromeで開き、そのプロファイルの `mods` を選択します。両方のPCで **53 / 53** の表示を確認します。
 
-1. [Twilight60-2.8.0-CurseForge.zip](https://github.com/riku8085-code/Twilight60/releases/download/v2.8.0/Twilight60-2.8.0-CurseForge.zip) を保存します。GitHubの Source code は開発用です。
-2. ZIPを解凍せずに、CurseForgeのMinecraftでインポートを開き、ZIPファイルを選択します。[CurseForgeの手順](https://support.curseforge.com/support/solutions/articles/9000198501-exporting-and-importing-modpacks)
-3. 新しいプロファイルのフォルダーを開きます。**Twilight60-Check.html** をEdgeかChromeで開いて、そのプロファイルの `mods` を選びます。[配布ページ](https://github.com/riku8085-code/Twilight60/releases/tag/v2.8.0)にも照合ページがあります。両方のPCで45個すべての一致を確認します。
+ZIPには16個のMODを同梱し、CurseForgeから37個のMODとBSLを取得します。初回の取り込みにはインターネット接続が必要です。メモリ割当の目安は5120 MBです。初期設定は60fps上限、描画6チャンク、シェーダーオフです。
 
-CurseForgeから取得するファイルはMOD 37個とBSL 1個です。ZIPには専用MODと移植版計8個、軽量設定、建築サンプルを含みます。初回の取り込みにはインターネット接続が必要です。ノートの初期設定はメモリ目安5120 MB、60fps上限、描画6チャンク、シェーダーオフです。
+## 既存の構成を更新する
+
+v2.8.0の45個を使っている場合は、次の手順で8個のMODと設定を追加できます。それ以外の構成では、今のプロファイルを残して新規インポートする方法がおすすめです。
+
+1. ゲームを終了して、プロファイルとワールドをバックアップします。
+2. [Twilight60-45-to-53.zip](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-45-to-53.zip) をプロファイルの外に展開し、`mods` と `config` の中身をそれぞれ同名フォルダーに追加します。変更前の設定を控えてから同名ファイルを上書きしてください。Headshotsを先に導入した場合は、同じJARを1個だけ残します。
+3. 新しい照合ページで確認します。以前の45個用のページは [v2.8.0](https://github.com/riku8085-code/Twilight60/releases/tag/v2.8.0) から取得できます。新しい構成で保存したワールドを古い構成で開かないでください。
+
+照合ページはJARの中身をSHA-256で比較します。ファイル名を変えていても照合できます。通信や自動更新は行いません。MinecraftとNeoForgeのバージョンはCurseForgeで確認してください。設定9件の照合値は配布ファイルの `Twilight60-Sync.json` にあります。
+
+## v2.9.0の追加要素
+
+- [TeamChocoQuest](https://github.com/TeamChocoQuest/ChocolateQuestRepoured) のChocolate Quest Repoured開発版を使った非公式の構成です。CQR Restored 0.9.0で旧版の装備や構造物を一部復元し、Accessoriesとowo-libを追加しました。詳しくは同梱の「ちょこクエ復元の遊び方.md」をご覧ください。
+- The Undergarden、Moss Gate、Caminusで洞窟探索や電気かまどを楽しめます。
+- [Twilight60 Headshots 1.0.0](Headshots/README.md) を同梱しています。ヘッドショットは散弾10倍、ほかの即着弾の銃5倍です。胴の倍率は1倍です。火薬鉱石と腐った肉のどちらからも火薬を作れます。
 
 ## 一括破壊の使い方
 
@@ -23,23 +37,15 @@ CurseForgeから取得するファイルはMOD 37個とBSL 1個です。ZIPに�
 | F6 | [CutAllSMP](https://www.curseforge.com/minecraft/mc-mods/ikkatsuhakai-axe/files/9759902) | 斧で原木を切ると、つながった原木をまとめて伐採 |
 | F7 | [MineAllSMP](https://www.curseforge.com/minecraft/mc-mods/break-all-of-the-same-block-and-more/files/9759883) | ツルハシで鉱石などを掘ると、つながった同種の対象ブロックをまとめて採掘 |
 
-建築物の原木や黒曜石、安山岩なども対象です。拠点の修繕前にはオフを確認してください。建築メニューのMは従来どおり使えます。
-
-## 既存の構成を更新する
-
-v2.7.0からの変更は、Ore Excavationを外し、上記2つのMODとその設定を追加したことです。古いプロファイルを残したまま、新しいZIPを別プロファイルにインポートできます。既存の環境を直接更新する場合は次の手順です。
-
-1. ゲームを終了し、ワールドの控えを取ります。`OreExcavation-NeoForge-1.21.1-1.16.40.jar` を `mods` の外へ移します。
-2. 上のリンクのNeoForge版2個を `mods` に入れます。どちらも作者のベータ版です。MineAllSMPはファイル名が2.6.6、ゲーム内表示が2.6.7です。配布番号9759883を選んでください。
-3. ZIPの `overrides/config` にある `cutallsmp-common.toml` と `mineallsmp-common.toml` をプロファイルの `config` にコピーします。新しい照合ページで確認します。マルチではホストと参加者の両方を揃えます。
-
-照合ページはJARの中身をSHA-256で比較します。ファイル名を変えてあっても一致判定ができます。異なる版は不足と追加分に分けて表示します。通信や自動更新は行いません。ゲーム本体とNeoForgeの版は別に確認してください。
+建築物の原木や黒曜石も対象です。花崗岩、閃緑岩、安山岩と各磨き版は一括採掘から除外しています。拠点の修繕前にはオフを確認してください。建築メニューのMは従来どおり使えます。
 
 ## 犬の追加要素
 
 [犬種ごとの出現場所・能力・操作](TrailDogs/犬種と出現場所.txt) を参照してください。成犬の見た目は実寸モデルの1.25倍です。旧版のシュナウザーはミニとして引き継ぎます。棒を持って飼い犬を右クリックし、スタイルのスキン一覧から Trail Dogs を探すと7種類を選べます。
 
 ## 開発
+
+以下の手順では犬MODと、ベースとなるv2.8.0の45個版をビルドします。v2.9.0の53個版を遊ぶ場合は上の配布ZIPを使ってください。
 
 JDK 21、Python 3.10以降、Node.js、指定版のNeoForgeが入ったMinecraftフォルダーを使います。`--mods` は Doggy Talents Next 1.19.0 の入ったフォルダーです。
 
