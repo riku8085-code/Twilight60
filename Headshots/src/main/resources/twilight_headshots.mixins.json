@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.twilight60.headshots.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ShotgunHeadshots"],
+  "injectors": { "defaultRequire": 1 }
+}

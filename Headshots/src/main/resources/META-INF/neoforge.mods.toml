@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="twilight_headshots"
+version="1.0.0"
+displayName="Twilight60 Headshots"
+description="Separate headshot damage for Point Blank 12-gauge shotgun modes."
+[[mixins]]
+config="twilight_headshots.mixins.json"
+[[dependencies.twilight_headshots]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.twilight_headshots]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.twilight_headshots]]
+modId="pointblank"
+type="required"
+versionRange="[1.11.1]"
+ordering="AFTER"
+side="BOTH"

@@ -4,6 +4,8 @@
 
 **Minecraft 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ Trail Dogs 1.1.0**
 
+任意の追加パッチとして [Twilight60 Headshots 1.0.0](Headshots/README.md) を公開しています。Point Blankのヘッドショットが散弾で10倍、ほかの銃で5倍になります。下の45個の導入と照合が済んでから、両方のPCに差分を入れてください。
+
 ## ノートに入れる
 
 1. [Twilight60-2.8.0-CurseForge.zip](https://github.com/riku8085-code/Twilight60/releases/download/v2.8.0/Twilight60-2.8.0-CurseForge.zip) を保存します。GitHubの Source code は開発用です。
