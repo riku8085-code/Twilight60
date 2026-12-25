@@ -1,0 +1,29 @@
+{
+  "from": "2.9.0",
+  "to": "2.10.0",
+  "minecraft": "1.21.1",
+  "neoForge": "21.1.268",
+  "java": 21,
+  "oldCurios": {
+    "file": "curios-neoforge-9.4.2+1.21.1.jar",
+    "sha256": "10e258e1c2020474aa0bfa2f176dfcae7e46852841a7d61bb360474eaac956b8",
+    "projectID": 309927,
+    "fileID": 6401872
+  },
+  "files": [
+    {
+      "file": "curios-neoforge-9.5.1+1.21.1.jar",
+      "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+      "projectID": 309927,
+      "fileID": 6529130,
+      "url": "https://www.curseforge.com/minecraft/mc-mods/curios/files/6529130"
+    },
+    {
+      "file": "industrial-craft-2-nostalgia-21.1.0-local.37.jar",
+      "sha256": "56cf26e439383ec0efcb38d062a6c9617d8d80601bc1cbb70a35a8443accbc8f",
+      "projectID": 1725644,
+      "fileID": 9365653,
+      "url": "https://www.curseforge.com/minecraft/mc-mods/industrial-craft-2-nostalgia/files/9365653"
+    }
+  ]
+}

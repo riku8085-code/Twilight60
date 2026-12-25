@@ -1,22 +1,24 @@
-## Twilight60 v2.9.0　MOD 53個
+## Twilight60 v2.10.0　IC2追加・MOD 54個
 
 **Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21**
 
-| 使う環境 | ファイルと導入方法 |
+| 今の環境 | ファイル |
 | --- | --- |
-| 新規、または今の構成が不明 | [新規インポート用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-53-CurseForge.zip) を解凍せずにCurseForgeのMinecraftでインポート |
-| v2.8.0の45個が導入済み | [45個から53個への全差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-45-to-53.zip) を展開して、既存の `mods` と `config` に中身を追加 |
+| v2.9.0 の53個版 | [53 → 54 差分ZIP（Windows取得ツール・手動リンク付き）](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-53-to-54-IC2.zip) |
+| 新しいプロファイル | [54個版の新規インポート用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) を解凍せずCurseForgeにインポート |
+| すでにIC2入り | [54個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-Check.html) で一致すれば更新不要 |
 
-更新前にゲームを終了し、プロファイルとワールドをバックアップしてください。GitHubの「Source code」は開発用です。マルチでは両方のPCで [照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-Check.html) を開き、実際に使う `mods` が **53 / 53** で一致するか確認してください。
+### 53個版からの手順
 
-### 追加内容
+1. ゲームを終了し、プロファイルとワールドをバックアップします。差分ZIPはプロファイルの外にある空のフォルダーに展開してください。
+2. Windowsで `Get-Mods.cmd` を実行します。CurseForgeから2個のJARを取得し、SHA-256が一致したら展開先の `mods` に保存します。手動の場合は [Curios 9.5.1](https://www.curseforge.com/minecraft/mc-mods/curios/files/6529130) と [Industrial Craft 2: Nostalgia 21.1.0-local.37](https://www.curseforge.com/minecraft/mc-mods/industrial-craft-2-nostalgia/files/9365653) を取得します。
+3. 遊ぶプロファイルの `mods` から **`curios-neoforge-9.4.2+1.21.1.jar` を外に退避**し、取得した2個を入れます。残りの52個と設定はそのまま使えます。
+4. 同封の `Twilight60-Check.html` で、両方のPCの `mods` が **54 / 54** になることを確認します。IC2入りで保存したワールドは旧構成で開かないでください。
 
-- [TeamChocoQuestのChocolate Quest Repoured](https://github.com/TeamChocoQuest/ChocolateQuestRepoured) の[1.21.1開発版](https://github.com/TeamChocoQuest/ChocolateQuestRepoured/tree/f60fa75741e0f180c2174d4c42e04263757fb1f8)をもとにした非公式ビルドと、CQR Restored 0.9.0、Accessories、owo-libを追加。新しい地域で寺院跡、竜の要塞、砂漠要塞などが見つかります。
-- The Undergarden、Moss Gate、Caminusを追加。苔石のゲートからの探索や、電気かまどでの精錬ができます。
-- Twilight60 Headshots 1.0.0を同梱。Point Blankの頭への命中はショットガンの散弾で10倍、ほかの即着弾の銃で5倍です。胴は1倍。火薬鉱石から作る方法と、腐った肉を使うレシピの両方が使えます。
+### IC2の使い方
 
-### 検証範囲
+非公式移植版のIC2を追加しました。発電機に石炭を入れ、隣の粉砕機に鉄・金・銅の原石を入れます。粉砕鉱石を普通のかまどで焼くと、原石1個からインゴットが2個できます。レシピはZIP内の「IC2の始め方.txt」にあります。
 
-新規導入用と差分更新用のファイルを照合し、MOD 53個と設定・建物データ9件の一致を確認しました。別ワールドでの動作確認を行いました。ノート実機での取り込み、2台での接続、全地形での動作は未確認です。
+別ワールドで粉砕・精錬と再起動後の保存を確認しました。新規用と差分用から再構成したMOD 54個と設定・建物データ9件を照合済みです。ノート実機でのインポートと2台での同時プレイは未確認です。
 
-[ファイルのSHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/SHA256SUMS.txt) · [更新手順](https://github.com/riku8085-code/Twilight60/blob/v2.9.0/README.md#既存の構成を更新する)
+[ファイルのSHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/SHA256SUMS.txt) · [取得ツールの内容](https://github.com/riku8085-code/Twilight60/blob/v2.10.0/updates/2.10.0/Get-Mods.cmd) · [前の53個版](https://github.com/riku8085-code/Twilight60/releases/tag/v2.9.0)

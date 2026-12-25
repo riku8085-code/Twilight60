@@ -1,24 +1,37 @@
 # Twilight60
 
-**[v2.9.0 をダウンロード](https://github.com/riku8085-code/Twilight60/releases/tag/v2.9.0)　Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21**
+**[v2.10.0 をダウンロード](https://github.com/riku8085-code/Twilight60/releases/tag/v2.10.0)　Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21**
 
-デスクトップとノートで同じ53個のMODを使えるMinecraft Java用パックです。ワールド、個人の地図、アカウント情報、ランチャー設定は含みません。
+デスクトップとノートで同じ54個のMODを使えるMinecraft Java用パックです。ワールド、個人の地図、アカウント情報、ランチャー設定は含みません。
+
+| 今の環境 | ダウンロード |
+| --- | --- |
+| v2.9.0 の53個版を更新 | [53 → 54 差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-53-to-54-IC2.zip) を空のフォルダーに展開 |
+| 新しく遊ぶ、または今の構成が不明 | [54個版 CurseForge ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) を解凍せずにインポート |
+| IC2入りの54個版を導入済み | [照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-Check.html) で **54 / 54** なら更新完了 |
+
+## 53個版から更新する
+
+1. ゲームを終了し、プロファイルとワールドをバックアップします。差分ZIPをプロファイルの外にある空のフォルダーに展開します。
+2. Windowsで [Get-Mods.cmd](updates/2.10.0/Get-Mods.cmd) を実行します。CurseForgeから2個のJARを取得し、[SHA-256](updates/2.10.0/changes.json) が一致したときだけ展開先に `mods` を作ります。手動で取得する場合は [Curios 9.5.1](https://www.curseforge.com/minecraft/mc-mods/curios/files/6529130) と [IC2 Nostalgia 21.1.0-local.37](https://www.curseforge.com/minecraft/mc-mods/industrial-craft-2-nostalgia/files/9365653) を使います。
+3. 遊ぶプロファイルの `mods` から **`curios-neoforge-9.4.2+1.21.1.jar` を外に退避**し、取得した2個のJARを入れます。ほかの52個と設定はそのまま使えます。
+4. ZIP内の `Twilight60-Check.html` をEdgeかChromeで開き、遊ぶプロファイルの `mods` を選択します。両方のPCで **54 / 54** を確認します。IC2入りで保存したワールドは以前の構成で開かないでください。
+
+## IC2で鉱石を増やす
+
+JEIで `@ic2` を検索します。石炭を入れた Generator（発電機）の隣に Macerator（粉砕機）を置きます。鉄・金・銅の原石を1個入れると粉砕鉱石が2個できます。両方を普通のかまどで焼くと、インゴットが2個手に入ります。材料とレシピはZIP内の「IC2の始め方.txt」にあります。
 
 ## 新しく入れる
 
-1. [Twilight60-53-CurseForge.zip](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-53-CurseForge.zip) を保存します。GitHubの「Source code」は開発用です。
+1. [Twilight60-54-CurseForge.zip](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) を保存します。GitHubの「Source code」は開発用です。
 2. ZIPを解凍せずに、CurseForgeのMinecraftでインポートを開き、保存したZIPを選択します。[CurseForgeの手順](https://support.curseforge.com/support/solutions/articles/9000198501-exporting-and-importing-modpacks)
-3. 新しいプロファイルのフォルダーを開きます。[Twilight60-Check.html](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-Check.html) をEdgeかChromeで開き、そのプロファイルの `mods` を選択します。両方のPCで **53 / 53** の表示を確認します。
+3. インポート後に新しいプロファイルのフォルダーを開きます。[Twilight60-Check.html](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-Check.html) で **54 / 54** を確認します。
 
-ZIPには16個のMODを同梱し、CurseForgeから37個のMODとBSLを取得します。初回の取り込みにはインターネット接続が必要です。メモリ割当の目安は5120 MBです。初期設定は60fps上限、描画6チャンク、シェーダーオフです。
+新規用ZIPには16個のMODを同梱し、CurseForgeから38個のMODとBSLを取得します。初回の取り込みにはインターネット接続が必要です。メモリ割当の目安は5120 MBです。初期設定は60fps上限、描画6チャンク、シェーダーオフです。
 
-## 既存の構成を更新する
+## 旧版と照合方法
 
-v2.8.0の45個を使っている場合は、次の手順で8個のMODと設定を追加できます。それ以外の構成では、今のプロファイルを残して新規インポートする方法がおすすめです。
-
-1. ゲームを終了して、プロファイルとワールドをバックアップします。
-2. [Twilight60-45-to-53.zip](https://github.com/riku8085-code/Twilight60/releases/download/v2.9.0/Twilight60-45-to-53.zip) をプロファイルの外に展開し、`mods` と `config` の中身をそれぞれ同名フォルダーに追加します。変更前の設定を控えてから同名ファイルを上書きしてください。Headshotsを先に導入した場合は、同じJARを1個だけ残します。
-3. 新しい照合ページで確認します。以前の45個用のページは [v2.8.0](https://github.com/riku8085-code/Twilight60/releases/tag/v2.8.0) から取得できます。新しい構成で保存したワールドを古い構成で開かないでください。
+v2.8.0の45個版を更新する場合は、[v2.9.0の手順](https://github.com/riku8085-code/Twilight60/releases/tag/v2.9.0) で53個に揃えてから、上の差分を適用してください。旧版を残して54個版を別のプロファイルにインポートする方法もあります。
 
 照合ページはJARの中身をSHA-256で比較します。ファイル名を変えていても照合できます。通信や自動更新は行いません。MinecraftとNeoForgeのバージョンはCurseForgeで確認してください。設定9件の照合値は配布ファイルの `Twilight60-Sync.json` にあります。
 
@@ -45,7 +58,7 @@ v2.8.0の45個を使っている場合は、次の手順で8個のMODと設定�
 
 ## 開発
 
-以下の手順では犬MODと、ベースとなるv2.8.0の45個版をビルドします。v2.9.0の53個版を遊ぶ場合は上の配布ZIPを使ってください。
+以下の手順では犬MODと、ベースとなるv2.8.0の45個版をビルドします。v2.10.0の54個版を遊ぶ場合は上の配布ZIPを使ってください。
 
 JDK 21、Python 3.10以降、Node.js、指定版のNeoForgeが入ったMinecraftフォルダーを使います。`--mods` は Doggy Talents Next 1.19.0 の入ったフォルダーです。
 
