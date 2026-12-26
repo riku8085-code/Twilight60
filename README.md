@@ -1,12 +1,35 @@
 # Twilight60
 
-**v2.12.0 ／ Trail Dogs 1.6.1**
+**v2.13.0 ／ Warp Pipes 1.0.0**
 
-**[v2.12.0 差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-2.11.0-to-2.12.0-TrailDogs.zip)**　[MOD照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/SHA256SUMS.txt)
+**[54個 → 55個の差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/Twilight60-2.12.0-to-2.13.0-WarpPipes.zip)**　[55個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/SHA256SUMS.txt)
 
-Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 54個
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 55個
 
-## 犬種が7種から12種に増えました
+## v2.12.0 から更新する
+
+1. ゲームを終了し、プロファイルとワールドをバックアップします。差分ZIPはプロファイルの外で展開します。
+2. 展開先の `mods` にある **`warp-pipes-1.0.0-neoforge-1.21.1.jar` だけ**をプレイ用の `mods` に追加します。BuildCraftを含む既存の54個と設定はそのまま使います。
+3. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、プレイ用の `mods` を選びます。ホストと参加者の全員に **「全55個のMODが一致しました」** と表示されれば完了です。すでに一致するPCでは作業不要です。
+
+v2.10.0 と v2.11.0 は、先に [Trail Dogs 1.6.1 の差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.12.0) を適用してください。新規の場合は [v2.10.0 新規用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) をCurseForgeにインポートし、Trail Dogs、Warp Pipes の順に更新します。
+
+## クアーリーと拠点をつなぐ
+
+JEIで `@warppipes` と検索できます。1回のクラフトで同じ種類が2本できるので、空の手でそれぞれを右クリックし、同じ周波数で「送信」と「受信」に設定します。
+
+| 用途 | 送信側 | 受信側 |
+| --- | --- | --- |
+| 採掘物を倉庫へ | クアーリー → 金輸送パイプ → 輸送ワープパイプ | 輸送ワープパイプ → チェスト |
+| 拠点から送電 | 石エンジン → MJワープパイプ | MJワープパイプ → クアーリー |
+
+同じディメンションで、同じ種類・周波数の端点がつながります。周波数は0〜9999で、プレイヤー間で共有します。複数の受信先に分配でき、接続中の端点はチャンクを維持します。
+
+MJ送信側は最大 **10,000 MJ** を蓄えられます。「蓄電する」で送電を止め、「送信を再開」で放電します。ブロックを壊すと内部のMJは失われます。輸送先が満杯になると送信側の9スロットで荷物を保留します。
+
+[レシピ・接続例・蓄電と切断の手順](WarpPipes/ワープパイプの使い方.txt)
+
+## Trail Dogs 1.6.1 の12犬種
 
 - 柴犬、ボルゾイ、ビーグル、ボーダーコリー、シベリアンハスキーが仲間入り。12犬種が合計25のバイオームに分かれて出現します。体格を犬種別に調整し、ハスキーは3色とも丸い目にしました。
 - 各犬種に3つの毛色があります。野生では通常色85%、準レア14%、レア1%です。レア犬はJadeに「（レア）」と表示され、最大HP＋6、攻撃＋1、防御＋1の補正が付きます。
@@ -17,12 +40,12 @@ Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 54個
 
 [出現場所・仲間にする方法・繁殖](TrailDogs/犬種と出現場所.txt)　[性格と全36特性の効果](TrailDogs/12犬種の特性.md)
 
-## v2.11.0 または v2.10.0 から更新する
+## v2.11.0 または v2.10.0 から v2.12.0 に更新する
 
 1. ゲームを終了し、プロファイルとワールドをバックアップします。[差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-2.11.0-to-2.12.0-TrailDogs.zip) をプロファイルの外で展開します。
 2. 遊ぶプロファイルの `mods` から、古い `trail-dogs-*.jar` を外へ移して保管します。v2.11.0 は 1.2.0、v2.10.0 は 1.1.0 が対象です。
 3. 展開した `mods` から **`trail-dogs-1.6.1-neoforge-1.21.1.jar` だけ**を入れます。ほかの53個と設定はそのままです。v2.10.0 からも直接更新できます。
-4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、遊ぶプロファイルの `mods` を選びます。ホストと参加者の両方で **「全54個のMODが一致しました」** と表示されたら完了です。すでに一致している場合は交換不要です。
+4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、遊ぶプロファイルの `mods` を選びます。ホストと参加者の両方で **「全54個のMODが一致しました」** と表示されたら完了です。ここで54個になったら、ページ冒頭の手順で Warp Pipes を追加します。
 
 新規の場合は [v2.10.0 新規用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) をCurseForgeにインポートし、上の手順で更新します。v2.9.0 の53個版は先に [IC2とCuriosの差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.10.0) を適用してください。
 
@@ -45,11 +68,11 @@ JEIで `@ic2` を検索します。石炭を入れた Generator（発電機）�
 
 新規用ZIPには16個のMODを同梱し、CurseForgeから38個のMODとBSLを取得します。初回の取り込みにはインターネット接続が必要です。メモリ割当の目安は5120 MBです。初期設定は60fps上限、描画6チャンク、シェーダーオフです。
 
-どちらの方法でも、最後に上の「v2.11.0 または v2.10.0 から更新する」を実行します。
+続けて v2.12.0 の Trail Dogs と v2.13.0 の Warp Pipes を順に適用します。
 
 ## 旧版と照合方法
 
-v2.8.0の45個版を更新する場合は、[v2.9.0の手順](https://github.com/riku8085-code/Twilight60/releases/tag/v2.9.0) で53個に揃えてから、IC2、Trail Dogs の順に差分を適用してください。旧版を残して54個版を別のプロファイルにインポートする方法もあります。
+v2.8.0の45個版を更新する場合は、[v2.9.0の手順](https://github.com/riku8085-code/Twilight60/releases/tag/v2.9.0) で53個に揃えてから、IC2、Trail Dogs、Warp Pipes の順に差分を適用してください。旧版を残して54個版を別のプロファイルにインポートする方法もあります。
 
 照合ページはJARの中身をSHA-256で比較します。ファイル名を変えていても照合できます。通信や自動更新は行いません。MinecraftとNeoForgeのバージョンはCurseForgeで確認してください。設定9件の照合値は配布ファイルの `Twilight60-Sync.json` にあります。
 
@@ -71,6 +94,19 @@ v2.8.0の45個版を更新する場合は、[v2.9.0の手順](https://github.com
 建築物の原木や黒曜石も対象です。花崗岩、閃緑岩、安山岩と各磨き版は一括採掘から除外しています。拠点の修繕前にはオフを確認してください。建築メニューのMは従来どおり使えます。
 
 ## 開発
+
+### Warp Pipes と55個版の差分
+
+[公開版 v2.12.0 の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-2.11.0-to-2.12.0-TrailDogs.zip) をリポジトリのルートに置きます。Windows、JDK 25.0.4（`--release 21`）、Python 3.10、NeoForge 21.1.268 と BuildCraft Community Edition 8.0.35 でビルドしました。
+
+```powershell
+python WarpPipes/build.py --mc "<librariesとversionsがあるフォルダー>" --jdk "<JDK25>" --mods "<modsフォルダー>"
+python updates/2.13.0/pack.py Twilight60-2.11.0-to-2.12.0-TrailDogs.zip
+```
+
+`WarpPipes/art.py` がモデル、レシピ、言語ファイルを生成します。ビルドしたJARは `WarpPipes/out` に出力されます。配布用スクリプトは [更新情報](updates/2.13.0/changes.json) のSHA-256を照合し、`dist/2.13.0` に差分ZIP、照合ページ、チェックサムを作ります。検証用の `warpprobe.jar` はプレイ環境に入れないでください。
+
+### Trail Dogs と v2.12.0 の差分
 
 犬MODと差分ZIPをビルドします。[v2.11.0 の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/Twilight60-2.10.0-to-2.11.0-TrailDogs.zip)をリポジトリのルートに置いてください。旧45個版の `build_pack.py` を使う場合は [v2.8.0のソース](https://github.com/riku8085-code/Twilight60/tree/v2.8.0) を参照してください。
 

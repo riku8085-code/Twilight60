@@ -1,4 +1,37 @@
-# Twilight60 v2.12.0 ／ Trail Dogs 1.6.1
+# Twilight60 v2.13.0 ／ Warp Pipes 1.0.0
+
+**[54個 → 55個の差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/Twilight60-2.12.0-to-2.13.0-WarpPipes.zip)**　[55個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/SHA256SUMS.txt)
+
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 55個
+
+## v2.12.0 から更新する
+
+1. ゲームを終了し、プロファイルとワールドをバックアップします。差分ZIPはプロファイルの外で展開します。
+2. 展開先の `mods` にある **`warp-pipes-1.0.0-neoforge-1.21.1.jar` だけ**をプレイ用の `mods` に追加します。BuildCraftを含む既存の54個と設定はそのまま使います。
+3. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、プレイ用の `mods` を選びます。ホストと参加者の全員に **「全55個のMODが一致しました」** と表示されれば完了です。すでに一致するPCでは作業不要です。
+
+v2.10.0 と v2.11.0 は、先に [Trail Dogs 1.6.1 の差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.12.0) を適用してください。新規の場合は [v2.10.0 新規用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) をCurseForgeにインポートし、Trail Dogs、Warp Pipes の順に更新します。
+
+## クアーリーと拠点をつなぐ
+
+JEIで `@warppipes` と検索できます。1回のクラフトで同じ種類が2本できるので、空の手でそれぞれを右クリックし、同じ周波数で「送信」と「受信」に設定します。
+
+| 用途 | 送信側 | 受信側 |
+| --- | --- | --- |
+| 採掘物を倉庫へ | クアーリー → 金輸送パイプ → 輸送ワープパイプ | 輸送ワープパイプ → チェスト |
+| 拠点から送電 | 石エンジン → MJワープパイプ | MJワープパイプ → クアーリー |
+
+同じディメンションで、同じ種類・周波数の端点がつながります。周波数は0〜9999で、プレイヤー間で共有します。複数の受信先に分配でき、接続中の端点はチャンクを維持します。
+
+MJ送信側は最大 **10,000 MJ** を蓄えられます。「蓄電する」で送電を止め、「送信を再開」で放電します。ブロックを壊すと内部のMJは失われます。輸送先が満杯になると送信側の9スロットで荷物を保留します。
+
+[レシピ・接続例・蓄電と切断の手順](https://github.com/riku8085-code/Twilight60/blob/v2.13.0/WarpPipes/ワープパイプの使い方.txt)
+
+別ワールドで石エンジンからの入力、クアーリーへの送電、満杯時の待機と再開、ディメンション間の転送禁止、保存後の復元、切断時のチャンク維持解除を確認しました。ノート実機と2台での同時接続は未検証です。
+
+---
+
+## Twilight60 v2.12.0 ／ Trail Dogs 1.6.1
 
 **[v2.12.0 差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-2.11.0-to-2.12.0-TrailDogs.zip)**　[MOD照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/SHA256SUMS.txt)
 

@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="warpprobe"
+version="1.0.0"
+displayName="Warp Pipes isolated demo"
+[[dependencies.warpprobe]]
+modId="warppipes"
+type="required"
+versionRange="[1.0.0]"
+ordering="AFTER"
+side="CLIENT"
