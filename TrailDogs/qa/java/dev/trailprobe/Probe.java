@@ -43,8 +43,9 @@ public final class Probe {
     private BlockPos mid;
     private int serverTicks, ticks;
     private static final boolean PORTRAITS=Boolean.getBoolean("traildogs.portraits");
-    private static final int[][] PAIRS={{2,3},{0,1},{4,5},{6,2}};
-    private static final String[] FRAMES={"schnauzers","golden-shepherd","samoyed-tosa","doberman-mini","all"};
+
+    private volatile int offer;
+    private Dog black;
     private volatile int posed=-1;
     private int frameIndex=-1,settle;
     private final UUID[] ids=new UUID[Breed.values().length];
@@ -53,12 +54,6 @@ public final class Probe {
         if(!Boolean.getBoolean("traildogs.demo"))return;
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class,this::client);
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class,this::server);
-        if(PORTRAITS)NeoForge.EVENT_BUS.addListener(
-            net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles.class,
-            e->{if(ready&&posed>=0){e.setPitch(0);e.setYaw(0);e.setRoll(0);}});
-        if(PORTRAITS)NeoForge.EVENT_BUS.addListener(
-            net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent.class,
-            e->{if(ready&&posed>=0&&e.isCameraFlipped())e.setDistance(7f);});
     }
     private static void check(boolean b,String msg){if(!b)throw new AssertionError(msg);}
     private static void log(Object o){System.out.println("TRAIL_TEST "+o);}
@@ -72,6 +67,10 @@ public final class Probe {
         try{
             if(++serverTicks==34)stage(l,player);
             if(!ready)return;
+            if(offer!=0){
+                player.setItemInHand(InteractionHand.MAIN_HAND,offer>0?new ItemStack(Items.BONE):ItemStack.EMPTY);
+                offer=0;
+            }
             if(harvest==1)prepareHarvest(l,player,true);
             if(harvest==3||harvest==6)verifyHarvest(l,player);
             if(change!=0){
@@ -106,26 +105,47 @@ public final class Probe {
         }catch(Throwable t){fail(t);}
     }
 
-    // QA only. Take stills with the demo player's own third-person front camera.
-    // Shift the projection vertically and keep the optical axis horizontal.
+    private static final int[][] PAIRS={{0,4},{1,6},{5,2},{3,7}};
+    private final int[] seen=new int[8];
     private void pose(ServerLevel l,ServerPlayer p,int frame){
-        boolean all=frame==PAIRS.length;
-        double[] lineup={-3.68,-2.52,-.77,1.07,2.23,3.53,-1.55};
-        for(int i=0;i<ids.length;i++){
-            Dog d=(Dog)l.getEntity(ids[i]);
-            double x=all?lineup[i]:i==PAIRS[frame][0]?-1.10:i==PAIRS[frame][1]?1.10:7+i;
-            // Turn their heads slightly toward the lens. Keep every set of paws at the same Z.
-            float rot=(float)Math.toDegrees(Math.atan2(x,7))+(all?0:Math.signum((float)x)*20);
-            d.setOrderedToSit(false);
-            d.setInSittingPose(false);
-            d.teleportTo(mid.getX()+.5+x,mid.getY(),mid.getZ()+.5);
+        int group=frame%4;
+        boolean sit=frame>=4;
+        for(int i=0;i<8;i++){
+            Dog d=i==7?black:(Dog)l.getEntity(ids[i]);
+            int side=i==PAIRS[group][0]?-1:i==PAIRS[group][1]?1:0;
+            double x=side==0?7+i:side*.67;
+            float rot=side*15;
+            d.setOrderedToSit(sit);d.setInSittingPose(sit);
+            d.setDogRestingState(frame>=8?Dog.RestingState.LYING:Dog.RestingState.values()[0]);
+            d.teleportTo(mid.getX()+.5+x,mid.getY(),mid.getZ()+.5+(i==2?.39:0));
             d.setYRot(rot);d.setYBodyRot(rot);d.setYHeadRot(rot);
         }
-        p.teleportTo(l,mid.getX()+.5,mid.getY(),mid.getZ()+.5,0,0);
-        p.setYHeadRot(0);p.setYBodyRot(0);
+        p.teleportTo(l,mid.getX()+.5,mid.getY(),mid.getZ()+3.63,180,frame>=8?26:group==2?20:18);
         posed=frame;
     }
-
+    private static Object field(Object o,String name)throws Exception{
+        var f=o.getClass().getDeclaredField(name); f.setAccessible(true);return f.get(o);
+    }
+    private void measure(Minecraft mc,int group,int sample)throws Exception{
+        for(var entity:mc.level.entitiesForRendering())if(entity instanceof Dog d){
+            int i=d.getUUID().equals(black.getUUID())?7:Arrays.asList(ids).indexOf(d.getUUID());
+            if(i!=PAIRS[group][0]&&i!=PAIRS[group][1])continue;
+            if(sample>=68&&sample<92)d.walkAnimation.update(.79f,1);
+            Object model=d.getClientSkin().getCustomModel().getValue();
+            Object face=((Map<?,?>)field(model,"expressions")).get(d);
+            if(face==null)continue;
+            if(sample==37)check(d.getOwner()==mc.player && mc.player.getMainHandItem().is(Items.BONE),"owner bone "+i);
+            float tilt=(float)field(face,"tilt"),pant=(float)field(face,"pant"),eyes=(float)field(face,"eyes");
+            float brow=Math.max((float)field(face,"left"),(float)field(face,"right"));
+            float ear=Math.max((float)field(face,"earL"),(float)field(face,"earR"));
+            if(sample>=20&&sample<47&&Math.abs(tilt)>.16f&&brow>.018f&&ear>.14f)seen[i]|=1;
+            if(sample>=80&&sample<108&&pant>.65f)seen[i]|=2;
+            if(sample>=141&&sample<150&&pant==0)seen[i]|=4;
+            if(sample<150&&eyes<.5f)seen[i]|=8;
+            if(sample==151&&(int)field(model,"mode")==1)seen[i]|=16;
+            if(sample==152&&(int)field(model,"mode")==2&&eyes<.1f&&pant==0&&tilt==0)seen[i]|=32;
+        }
+    }
     private void camera(ServerLevel l,ServerPlayer p,int view){
         if(view>=5){
             p.teleportTo(l,mid.getX()+.5,mid.getY(),mid.getZ()+.5+(view==5?3.25:2.35),180,view==5?2:4);
@@ -182,6 +202,19 @@ public final class Probe {
                 d.moveTo(mid.getX()+.5,mid.getY(),mid.getZ()+.5,0,0);
                 EventHooks.finalizeMobSpawn(d,l,l.getCurrentDifficultyAt(mid),tested%2==0?MobSpawnType.NATURAL:MobSpawnType.CHUNK_GENERATION,null);
                 check(Breed.of(d)==breed && Breed.forSkin(d)==breed && !d.isTame(),"wild breed "+b.key());
+                if(breed==Breed.GIANT_SCHNAUZER){
+                    Dog gray=null, dark=null;
+                    for(int attempt=0;attempt<64&&(gray==null||dark==null);attempt++){
+                        Dog animal=type.create(l);
+                        animal.moveTo(mid.getX()+.5,mid.getY(),mid.getZ()+.5,0,0);
+                        EventHooks.finalizeMobSpawn(animal,l,l.getCurrentDifficultyAt(mid),MobSpawnType.NATURAL,null);
+                        check(Breed.of(animal)==breed&&Breed.forSkin(animal)==breed,"giant coat identity");
+                        if(Breed.isGrayGiant(animal))gray=animal;else dark=animal;
+                    }
+                    check(gray!=null&&dark!=null,"both natural coats");
+                    log("gray and black giants "+b.key());
+                    black=dark;d=gray;
+                }
                 picked.putIfAbsent(breed,d);
                 tested++;
             }
@@ -215,6 +248,7 @@ public final class Probe {
             copy.load(n);
             NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(copy,l,true));
             check(Breed.of(copy)==b && Breed.forSkin(copy)==b,"NBT identity "+b);
+            if(b==Breed.GIANT_SCHNAUZER)check(Breed.isGrayGiant(copy),"gray persisted");
             check(copy.getMaxHealth()==d.getMaxHealth() && copy.getHealth()==d.getHealth(),"NBT HP "+b);
             check(Math.abs(copy.getAttributeValue(Attributes.ATTACK_DAMAGE)-(4+b.attack))<.01,"attack "+b);
             log(b+" HP="+copy.getMaxHealth()+" atk="+copy.getAttributeValue(Attributes.ATTACK_DAMAGE)
@@ -268,6 +302,21 @@ public final class Probe {
         check(golden.getHealth()==golden.getMaxHealth()-1,"heal");
         golden.setHealth(golden.getMaxHealth());golden.tickCount=ticks0;
         log("DTN respawn and all breed traits OK");
+        black.tame(player);black.setNoAi(true);black.setAge(0);
+        black.setGender(doggytalents.api.feature.DogGender.MALE);
+        black.moveTo(mid.getX()-8,mid.getY(),mid.getZ()+.5,0,0);
+        check(l.addFreshEntity(black),"black spawn");
+        Dog gray=picked.get(Breed.GIANT_SCHNAUZER);
+        check(!Breed.isGrayGiant(black)&&Breed.isGrayGiant(gray)&&black.getMaxHealth()==gray.getMaxHealth(),"compare coats");
+        var g2=type.create(l);g2.tame(player);g2.setDogSkinData(gray.getSkinData().copy());
+        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER));player.setShiftKeyDown(true);
+        NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player,InteractionHand.MAIN_HAND,g2));
+        player.setShiftKeyDown(false);player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        check(Breed.of(g2)==Breed.GIANT_SCHNAUZER&&Breed.isGrayGiant(g2),"register gray");
+        Dog gc=type.create(l);
+        NeoForge.EVENT_BUS.post(new BabyEntitySpawnEvent(gray,g2,gc));
+        check(Breed.of(gc)==Breed.GIANT_SCHNAUZER&&Breed.isGrayGiant(gc),"gray pup");
+        log("gray skin registration, NBT, gray pup and identical HP OK");
         snowEncounter(l);
         ready=true;
     }
@@ -395,6 +444,7 @@ public final class Probe {
                     check(skin.useCustomModel()&&skin.getCustomModel().getValue() instanceof TrailModel,
                         "model "+i+" "+skin.getName()+" "+d.getSkinData().getHash());
                     check(Breed.forSkin(d)==Breed.values()[i],"skin order");
+                    if(i==Breed.GIANT_SCHNAUZER.ordinal())check(Breed.isGrayGiant(d)&&skin.getName().contains("グレー"),"gray client "+skin.getName());
                     if(ids.length==7){
                         var model=skin.getCustomModel().getValue();
                         check(model.hasDefaultScale() && model.getDefaultScale()>0 && model.getDefaultScale()<1,"scale "+i);
@@ -408,24 +458,39 @@ public final class Probe {
                 if(PORTRAITS){
                     check(n==7,"portrait roster");
                     log("demo player "+mc.player.getSkin().texture());
-                    mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
-                    mc.options.fov().set(36);
+                    mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                    mc.options.fov().set(32);
                     frameIndex=0;change=10;return;
                 }
                 snap(mc,n==7?"seven":"six");
             }
             if(PORTRAITS){
-                if(frameIndex<0||posed!=frameIndex||++settle<32)return;
-                var lens=mc.gameRenderer.getMainCamera();
-                log("still "+FRAMES[frameIndex]+" eye="+lens.getPosition().subtract(mc.player.position())+" pitch="+lens.getXRot());
-                boolean wide=frameIndex==PAIRS.length;
-                var target=mc.getMainRenderTarget();
-                target.clear(Minecraft.ON_OSX);
-                target.bindWrite(true);
-                mc.gameRenderer.renderZoomed(wide?1.08f:2f,0,wide?-.245f:-.61f);
-                snap(mc,"player-"+FRAMES[frameIndex]);
-                if(++frameIndex==FRAMES.length){log("PASS");mc.stop();return;}
-                if(frameIndex==PAIRS.length)mc.options.fov().set(46);
+                if(frameIndex<0||posed!=frameIndex||++settle<24)return;
+                int group=frameIndex%4;
+                if(frameIndex<4){
+                    int sample=settle-24;
+                    if(sample==15)offer=1;
+                    if(sample==52)offer=-1;
+                    if(sample<150){
+                        measure(mc,group,sample);
+                        snap(mc,"clip"+group+"-"+sample);
+                        return;
+                    }
+                    frameIndex+=4;
+                }else if(frameIndex<8){
+                    measure(mc,group,151);
+                    snap(mc,"sit-"+group);
+                    frameIndex+=4;
+                }else{
+                    measure(mc,group,152);
+                    snap(mc,"rest-"+group);
+                    log("pair "+group+" reactions "+Arrays.toString(seen));
+                    frameIndex=group+1;
+                    if(frameIndex==4){
+                        for(int i=0;i<8;i++)check(seen[i]==63,"expression "+i+" mask "+seen[i]);
+                        log("8 skins bone blink ears pant sit rest OK");log("PASS");mc.stop();return;
+                    }
+                }
                 change=10+frameIndex;settle=0;return;
             }
             if(ticks==49)change=1;

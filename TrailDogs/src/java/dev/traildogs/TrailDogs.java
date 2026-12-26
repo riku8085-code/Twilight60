@@ -62,7 +62,7 @@ public final class TrailDogs {
         if (!(e.getEntity() instanceof Dog d) || d.isTame() || d.hasCustomSkin()) return;
         if (e.getSpawnType()!=MobSpawnType.NATURAL && e.getSpawnType()!=MobSpawnType.CHUNK_GENERATION) return;
         Breed b = Breed.forBiome(e.getLevel().getBiome(BlockPos.containing(e.getX(), e.getY(), e.getZ())));
-        if (b != null) b.assign(d, true);
+        if (b != null) b.assign(d, true, b==Breed.GIANT_SCHNAUZER && d.getRandom().nextBoolean());
     }
 
     private void join(EntityJoinLevelEvent e) {
@@ -76,8 +76,9 @@ public final class TrailDogs {
         if (!(e.getChild() instanceof Dog child) || !(e.getParentA() instanceof Dog a)
             || !(e.getParentB() instanceof Dog b) || child.level().isClientSide) return;
         Breed first = Breed.of(a), second = Breed.of(b);
-        Breed inherited = first == null ? second : second == null || child.getRandom().nextBoolean() ? first : second;
-        if (inherited != null) inherited.assign(child, true);
+        Dog parent = first == null ? b : second == null || child.getRandom().nextBoolean() ? a : b;
+        Breed inherited = Breed.of(parent);
+        if (inherited != null) inherited.assign(child, true, inherited==Breed.GIANT_SCHNAUZER && Breed.isGrayGiant(parent));
     }
 
     private void damage(LivingIncomingDamageEvent e) {

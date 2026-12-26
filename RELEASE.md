@@ -1,3 +1,29 @@
+# Twilight60 v2.11.0 ／ Trail Dogs 1.2.0
+
+**[v2.11.0 差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/Twilight60-2.10.0-to-2.11.0-TrailDogs.zip)**　Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21
+
+Trail Dogs 1.2.0 で、7犬種・8スキンにまばたき、耳の動き、首かしげ、走った後の息遣いを追加しました。飼い主が近くで骨を持つと反応します。ジャイアント・シュナウザーは黒とグレーから選べます。体格と能力値は従来どおりです。
+
+| 今の環境 | 更新方法 |
+| --- | --- |
+| IC2入りの v2.10.0（54個版） | 下の手順で犬MODを1個交換 |
+| v2.9.0（53個版） | [IC2とCuriosの差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.10.0) で54個にしてから犬MODを交換 |
+| 新しいプロファイル | [v2.10.0の新規用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) をCurseForgeにインポートしてから犬MODを交換 |
+| すでに Trail Dogs 1.2.0 を導入済み | [照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/Twilight60-Check.html) で **54 / 54** なら作業不要 |
+
+## v2.10.0 から更新する
+
+1. ゲームを終了してプロファイルとワールドをバックアップします。[差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/Twilight60-2.10.0-to-2.11.0-TrailDogs.zip) はプロファイルの外で展開してください。
+2. プレイ用の `mods` から `trail-dogs-1.1.0-neoforge-1.21.1.jar` を外に退避します。
+3. 展開した `mods` 内の **`trail-dogs-1.2.0-neoforge-1.21.1.jar` だけ** をプレイ用の `mods` にコピーします。残り53個と設定はそのまま使えます。
+4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、プレイ用の `mods` を選びます。マルチプレイではホストと参加者の双方で **54 / 54** を確認します。
+
+[犬種・操作ガイド](https://github.com/riku8085-code/Twilight60/blob/v2.11.0/TrailDogs/犬種と出現場所.txt)　[配布ファイルのSHA-256](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/SHA256SUMS.txt)
+
+デモワールドで8スキンの反応、おすわり、休息を確認しました。走る動きはテスト中にその場で再現しました。ノート実機と2台での同時接続は未検証です。
+
+---
+
 ## Twilight60 v2.10.0　IC2追加・MOD 54個
 
 **Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21**

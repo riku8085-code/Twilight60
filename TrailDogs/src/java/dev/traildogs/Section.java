@@ -18,13 +18,13 @@ final class Section {
     private final int[] colors, dye;
     private final Vector3f normal = new Vector3f();
 
-    static Section[][] load(Breed b) {
-        String name = "/assets/traildogs/models/" + b.id + ".mesh";
+    static Section[][] load(String model) {
+        String name = "/assets/traildogs/models/" + model + ".mesh";
         var raw = Section.class.getResourceAsStream(name);
         if (raw == null) throw new IllegalStateException(name);
         try (var stream = new DataInputStream(new BufferedInputStream(raw))) {
-            if (stream.readInt()!=0x54443131) throw new IOException("Mesh format");
-            var out = new Section[3][14];
+            if (stream.readInt()!=0x54443132) throw new IOException("Mesh format");
+            var out = new Section[3][17];
             for (var pose : out) for (int j=0;j<pose.length;j++) pose[j] = new Section(stream);
             if (stream.read()!=-1) throw new IOException("Trailing mesh data");
             return out;

@@ -19,10 +19,11 @@ const cut={
  tosa:      [4.51,9.87,10.92,8.12,4.62,16.99,7.27,2.99,2.76,10.70],
  doberman:  [3.12,11.1,12.14,7.88,3.23,18.64,8.43,1.51,1.80,12.24]
 };
-function sculpt(id,sit=false){
+function sculpt(id,sit=false,gray=false,rest=false){
  const giant=id==='giant_schnauzer', kind=giant?'schnauzer':id;
  const go=id==='golden',sh=id==='shepherd',sn=kind==='schnauzer',sa=id==='samoyed',to=id==='tosa',db=id==='doberman';
- const [coat,lit,mid,deep,bib,pale,shade,bridge,cream,ear]=pigments[kind].split(' ');
+ const silver='80868b a8adb1 93999c 555c62 d2d5d4 eaece8 41464d a5abad e4e3dd 454a50';
+ const [coat,lit,mid,deep,bib,pale,shade,bridge,cream,ear]=(gray?silver:pigments[kind]).split(' ');
  const [w,hip,withers,rib,wide,level,nz,nw,fore,baseY]=cut[id];
  const hairy=sa||go||sn, sleek=db||to, sides=[-1,1], out=[];
  const zf=sit?2.62:6.08,zb=sit?-3.82:sh?-6.84:giant?-5.93:sn?-5.37:-6.18;
@@ -290,7 +291,7 @@ function sculpt(id,sit=false){
    v=pos(seg,0,0,-len);
  }
  // Skull, cheek and stop. The small glassy eyes stay on the eyelid plane during head movement.
- const head=joint(I,0,hy,hz,go?.073:sh?.041:to?.097:.056,0,go?-.053:sn?.047:sa?-.042:0);
+ const head=joint(I,0,hy,hz,go?.073:sh?.041:to?.097:.056,0,go?-.053:gray?.008:sn?.047:sa?-.042:0);
  const H=on(head);
  group='head';
  const skull=to?6.62:db?5.33:sa?6.39:5.91;
@@ -354,7 +355,18 @@ function sculpt(id,sit=false){
     const skin=sh?'4a3530':db?'25222a':sa?'fffaf1':sn?'737579':go?'f8c275':'9f5033';
     H(skin,s*ex,ey,3.314,1.78,1.41,.542,0,s*.038,0);
     H(go?'edac5e':sa?'ede4d2':sh?'905530':db?'19191e':sn?'494850':'954327',s*ex,ey+.646,3.409,1.88,.76,.48,0,s*.093,s*.154);
-    if(sn){
+    group='brow'+s;
+    if(gray){
+       // A rounded silver crest and fine white tufts that fall past the outside of the eye.
+       for(let j=0;j<6;j++){
+          const t=j/5, x=.98+2.4*t, y=1.61+.13*Math.sin(t*3.14)-.69*t*t;
+          H(j%2?'d6d8d5':'e7e8e2',s*x,y,3.86-.42*t,.82,1.02-.18*t,1.39,-.11,s*.09,-s*(.06+.25*t));
+          H(j%2?'f8f6ed':'ebeee9',s*(x+.06),y+.03,4.35-.50*t,.65,.54,1.08,.04,s*.09,-s*(.05+.33*t));
+          if(j>=4)lock(head,'e2e3de','f2f2eb',s*x,y,4.18-.43*t,.69,j===5?1.13:.72,.7,-.04,s*.08,s*.13);
+       }
+       group='head';
+       H('a4a6a5',s*2.39,-.17,3.55,1.23,.27,.29,0,.11*s,-.12*s);
+    }else if(sn){
        // Hard arched brows, longer on the inside; room left for the catchlight.
        for(let j=0;j<5;j++){
          H(j%2?'e1e2d9':'f2f1e9',s*(1.09+j*.487),1.41+.14*Math.sin(j*.81),3.87-.07*j,
@@ -370,6 +382,7 @@ function sculpt(id,sit=false){
          db?.7:1.13,db?.41:.28,.19,0,s*.085,s*(to?.21:sh?.174:-.065));
        if(go)H('f9ce77',s*2.13,2.01,3.24,1.54,.48,.51,.07,s*.13,-s*.068);
     }
+    group='head';
     if(db){
        H('b4552b',s*2.71,-1.22,2.87,1.17,1.42,1.51,-.016,s*.23,-s*.13);
        H('df823d',s*2.47,-1.15,3.393,1.13,.74,.63,.14,s*.32,-s*.21);
@@ -465,7 +478,7 @@ function sculpt(id,sit=false){
  group='head';
  const noseY=go?-.70:sa?-.62:to?-.73:db?-.91:sh?-.77:-.68;
  const upper=go?'f9c772':sa?'fffdfa':sh?'3c3536':to?'603d37':db?'26252c':'a1a4a6';
- const lip=to?'2b2024':db||sh?'201c20':'4d2923';
+ const lip=gray?'363338':to?'2b2024':db||sh?'201c20':'4d2923';
  const length=nz-3.1;
  // Graduated bridge with distinct stop, covered smile corners and lip pigment.
  H(upper,0,-.114,3.88,nw*1.34,1.37,2.11,.36);
@@ -473,20 +486,41 @@ function sculpt(id,sit=false){
  H(upper,0,noseY+.27,3.45+length*.454,nw*1.32,.74,length*.93,.052);
  H(bridge,0,noseY-.54,nz-length*.405,nw*1.85,1.43,length*.91,.034);
  H(cream,0,noseY-1.07,nz-length*.351,nw*1.89,1.11,length*.797,.018);
- H(lip,0,-2.13,3.26+length*.5,nw*1.96,1.19,length-.13,.07);
- const smiling=go||sa, gap=smiling?.205:sh?.139:db?.055:.012;
- H('3f2124',0,-2.53,3.85+length*.42,nw*1.77,.98+gap*1.5,length*.85,gap*.47);
+ if(!gray)H(lip,0,-2.13,3.26+length*.5,nw*1.96,1.19,length-.13,.07);
+ const smiling=go||sa, gap=smiling?.098:sh?.075:db?.055:.012;
+ if(!gray)H('3f2124',0,-2.53,3.85+length*.42,nw*1.77,.98+gap*1.5,length*.85,gap*.47);
+ if(gray){
+    // End the closed mouth inside the whiskers. The sides of the muzzle have no raised lip.
+    H('c6c8c7',0,-2.25,5.96,3.68,.77,4.22);
+    group='jaw';
+    H('e6e7e3',0,-2.69,nz+.19,2.45,.55,.57);
+    group='head';
+    H(lip,0,-2.43,nz+.46,1.34,.16,.15);
+    for(const s of sides)H(lip,s*.83,-2.49,nz+.435,.55,.16,.15,0,0,-s*.23);
+ }
  for(const s of sides){
    const cheek=sa?'fffdf2':go?'ffe2a0':sh?'463938':sn?bib:to?'573936':cream;
    const tipColor=sh?'54403b':go?'ffe8b8':sa?'fffcf7':sn?pale:db?'cb6b34':'4c3332';
-   H(lip,s*(nw+.19),-1.73,4.24,.58,.64,2.51,.337,s*-.19);
-   H(lip,s*(nw+.011),-2.22,nz-length*.414,.44,.67,length*.74,.118,-s*.044);
+   if(!gray){
+     H(lip,s*(nw+.19),-1.73,4.24,.58,.64,2.51,.337,s*-.19);
+     H(lip,s*(nw+.011),-2.22,nz-length*.414,.44,.67,length*.74,.118,-s*.044);
+   }
    H(sh?'53403a':go?'fac87a':to?bridge:sa?lit:cream,s*(nw-.094),-1.13,4.19,1.07,1.24,2.28,.216,-s*.235);
    H(cheek,s*nw*.729,noseY-.73,nz-length*.5,nw*.82,1.48,length*.77,.126,-s*.095,-s*.073);
    H(tipColor,s*nw*.568,noseY-1.03,nz-.69,nw*1.07,1.21,1.97,.032,-s*.03,.134*s);
    H(tipColor,s*nw*.419,noseY-1.28,nz+.12,nw*.72,.82,.66,.021,0,s*.155);
-   H(lip,s*nw*.56,-2.41,nz-.218,nw*.86,.24,.83,.063,0,s*.14);
-   if(!sn){
+   if(!gray)H(lip,s*nw*.56,-2.41,nz-.218,nw*.86,.24,.83,.063,0,s*.14);
+   if(gray){
+      // A low, parted moustache. Its longest ends overlap the sides of the chin.
+      for(let j=0;j<6;j++){
+         const x=[.56,1.02,1.51,1.97,2.24,2.48][j], z=[8.23,8.09,7.84,7.29,6.49,5.62][j];
+         const len=[1.12,2.17,3.26,3.44,3.13,2.84][j];
+         lock(head,j%2?'e6e6df':'f0eee7',j%2?'d2d4d0':'dfe2dd',s*x,-1.43+j*.066,z,
+              .92,rest?len*.78:len,1.08,.025+j*.016,s*.09,s*(.27-.031*j));
+         lock(head,j%2?'c4c8c8':'d0d4d2',j%2?'edece5':'e3e5e0',s*x,-2.16, z-.54,
+              1.08,(rest?2.28:3.41)-.20*j,1.55,.12,0,s*.078);
+      }
+   }else if(!sn){
       const c=sa?'dac8bc':go?'dfa764':sh?'241d22':to?'2a2022':'803d25';
       for(const [x,y,r] of [[.816,-.85,.157],[.66,-1.14,.126],[.9,-1.24,.117]]){
          H(c,s*nw*x,noseY+y,nz+.311,r,r,.069,.01);
@@ -529,23 +563,43 @@ function sculpt(id,sit=false){
  J(sh?shade:to?deep:db?shade:sn?bib:cream,0,-.44,length*.336,nw*1.802,1.17,length*.874);
  J(sa?pale:go?'ffdf9c':sh?'69534a':to?'603931':db?cream:sn?bib:lit,0,-.52,length*.562,nw*1.63,.93,length*.704);
  J(smiling?pale:sh?'9c7152':to?'543636':db?'d4773b':'eeeeea',0,-.65,length*.76,nw*1.29,.659,length*.424);
- J(lip,0,-.12,length*.58,nw*1.82,.492,length*.721);
- J('352225',0,-.182,length*.822,nw*1.52,.38,length*.315);
+ if(!gray){
+   J(lip,0,-.12,length*.58,nw*1.82,.492,length*.721);
+   J('352225',0,-.182,length*.822,nw*1.52,.38,length*.315);
+ }
  if(sn)J('d5d5ca',0,-.99,3.63,2.58,1.37,.91,.18);
- if(sn)for(let j=-2;j<=2;j++)lock(jaw,j%2?'eef0eb':'dadcdb',j%2?'dddeda':'eff1ea',j*.529,-.59,2.78-.092*Math.abs(j),.89,3.26-.27*Math.abs(j),1.43,.079,0,j*.023);
- if(smiling||sh){
-    const reach=length-(go?.01:sh?.31:.114), tw=go?2.12:sa?1.93:1.69;
-    J('b94459',0,.09,reach-1.29,tw,.53,2.34);
-    J('e56973',0,.056,reach-.5,tw,.54,1.67);
-    J('f67d82',0,sh?-.265:-.285,reach,tw*.96,sh?.936:1.15,.88);
-    J('fb9092',0,sh?-.70:-.881,reach+.069,tw*.86,sh?.44:.848,.764);
-    J('ffabad',0,sh?-.941:-1.302,reach,tw*.69,.39,.577);
-    J('cc505a',0,-.16,reach+.473,.10,sh?.64:.981,.061);
-    J('ffc5b0',-.31*tw,-.435,reach+.464,.15,.26,.064);
+ if(gray){
+   for(let j=-3;j<=3;j++){
+      const t=Math.abs(j)/3, length=(rest?2.05:3.95)-t*t*.89;
+      lock(jaw,j%2?'cccfcf':'d4d7d6','e8e9e4',j*.576,-.49,3.24-.34*t,.94,length,1.59,.13,0,-j*.03);
+      lock(jaw,j%2?'e7e8e2':'f0f1eb',j%2?'f3f1e9':'dbdeda',j*.49,-.37,4.33-.61*t*t,
+           .76,length-.27+.14*(j%2===0),.97,rest?.25:.082,0,-j*.022);
+   }
+   // The tongue retracts behind the moustache as the jaw shuts.
+   group='tongue';
+   H('38252c',0,-2.91,nz+.39,1.76,1.04,.24);
+   H('b55561',0,-2.89,nz+.61,1.19,.34,.54);
+   H('dd737b',0,-3.16,nz+.9,1.17,.89,.39,.18);
+   H('ea8a8e',0,-3.68,nz+1.01,1.07,.54,.32,.12);
+   H('ed9596',0,-3.97,nz+1.04,.81,.18,.28);
+   H('bf5666',0,-3.21,nz+1.13,.077,.71,.074,.15);
+ }else if(sn)for(let j=-2;j<=2;j++)lock(jaw,j%2?'eef0eb':'dadcdb',j%2?'dddeda':'eff1ea',j*.529,-.59,2.78-.092*Math.abs(j),.89,3.26-.27*Math.abs(j),1.43,.079,0,j*.023);
+ if(!gray){
+    group='tongue';
+    const tw=go?1.86:sa?1.65:to?2.04:sn?1.28:db?1.24:1.49;
+    const tz=nz+(sn?1.07:.87), y=sn?-2.93:to?-3.02:-2.86;
+    const hang=go||sa?1.35:sn?1.02:1.13;
+    H('39212a',0,y,tz-.59,tw*1.3,1.04,.54);
+    H('b64656',0,y,tz-.32,tw,.39,.93);
+    H('e36e79',0,y-.28*hang,tz,tw*.99,.88*hang,.53,.17);
+    H('f48b91',0,y-.82*hang,tz+.113,tw*.91,.53*hang,.47,.1);
+    H('f89897',0,y-1.13*hang,tz+.14,tw*.71,.21*hang,.37);
+    H('c64d62',0,y-.32*hang,tz+.302,.092,.78*hang,.069,.13);
+    H('ffb7a9',-.29*tw,y-.63*hang,tz+.352,.115,.23,.056);
  }
  // The giant has more forechest, a wider stance and a dark iron coat. Leave
  // the tiny eyes, nose, tongue, and DTN's dyeable neckwear alone.
- if(giant)for(const o of out){
+ if(giant&&!gray)for(const o of out){
    const r=o.color>>16,g=o.color>>8&255,b=o.color&255;
    if(o.group==='collar'||o.group.startsWith('eye')||r<36||Math.max(r,g,b)-Math.min(r,g,b)>23)continue;
    const l=Math.round(r<110?10+r*.32:45+(r-110)*.57);

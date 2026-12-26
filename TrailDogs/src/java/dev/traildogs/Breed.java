@@ -59,8 +59,13 @@ public enum Breed {
     }
 
     public static Breed forSkin(Dog dog) {
+        if (isGrayGiant(dog)) return GIANT_SCHNAUZER;
         for (Breed b : values()) if (SkinKeys.hash(b).equals(dog.getSkinData().getHash())) return b;
         return null;
+    }
+
+    public static boolean isGrayGiant(Dog d) {
+        return GrayCoat.HASH.equals(d.getSkinData().getHash());
     }
 
     public static Breed forBiome(Holder<Biome> biome) {
@@ -68,11 +73,15 @@ public enum Breed {
     }
 
     public void assign(Dog dog, boolean setAppearance) {
+        assign(dog,setAppearance,false);
+    }
+
+    void assign(Dog dog, boolean setAppearance, boolean gray) {
         if (dog.level().isClientSide || of(dog) != null) return;
         boolean full = dog.getHealth() >= dog.getMaxHealth();
         ((Carrier)dog).traildogs$setBreed(this);
         if (setAppearance)
-            dog.setDogSkinData(new DogSkinData(SkinKeys.hash(this), DogSkinData.Version.VERSION_1));
+            dog.setDogSkinData(new DogSkinData(gray && this==GIANT_SCHNAUZER ? GrayCoat.HASH : SkinKeys.hash(this), DogSkinData.Version.VERSION_1));
         applyStats(dog);
         if (full) dog.setHealth(dog.getMaxHealth());
     }

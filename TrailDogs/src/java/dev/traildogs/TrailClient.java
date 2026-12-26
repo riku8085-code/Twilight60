@@ -12,6 +12,7 @@ public final class TrailClient {
     public TrailClient(IEventBus bus) {
         bus.addListener(RegisterCustomDogModelsEvent.class, e -> {
             for (Breed b : Breed.values()) DogModelRegistry.register(TrailDogs.key(b.id), context -> new TrailModel(b));
+            DogModelRegistry.register(TrailDogs.key(GrayCoat.MODEL), context -> new TrailModel(Breed.GIANT_SCHNAUZER,GrayCoat.MODEL));
         });
         bus.addListener(RegisterDogSkinJsonPathEvent.class, e -> e.register(TrailDogs.key("skins.json")));
     }

@@ -2,7 +2,7 @@
 import argparse, hashlib, json, os, shutil, struct, subprocess, tempfile, zipfile
 from pathlib import Path
 
-VERSION='1.1.0'
+VERSION='1.2.0'
 SCALE=1.25
 DTN='DoggyTalentsNext-1.21.1-1.19.0.jar'
 DTN_SHA256='2ce6753c4fd9d1e0a0ab725503f26bbe2c78b1b60677be991a35eab64e43d7e1'
@@ -10,7 +10,7 @@ def shoulder(mesh):
     # The first rigid section is the rib cage, excluding the neck, ears, and tail.
     # MC model Y points down. Paws are at 24/16 in a standing pose.
     data = mesh.read_bytes()
-    assert data[:4]==b'TD11'
+    assert data[:4]==b'TD12'
     quads = sum(struct.unpack_from('>HH',data,16))
     ys = [struct.unpack_from('>f',data,20+66*i+22+12*j)[0] for i in range(quads) for j in range(4)]
     high = 1.5-min(ys)
@@ -21,7 +21,8 @@ def assign_scale(main):
     assets=main/'resources/assets/traildogs'
     src=main/'java/dev/traildogs'
     heights = json.loads((base/'art/heights.json').read_bytes())
-    assert set(heights)=={f.stem for f in (assets/'models').glob('*.mesh')}
+    assert set(heights)|{'giant_schnauzer_gray'}=={f.stem for f in (assets/'models').glob('*.mesh')}
+    assert shoulder(assets/'models/giant_schnauzer.mesh')==shoulder(assets/'models/giant_schnauzer_gray.mesh')
     cases=[]
     for breed,(male,female) in heights.items():
         reference_cm = 100 * shoulder(assets/'models'/(breed+'.mesh'))

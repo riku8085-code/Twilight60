@@ -18,16 +18,29 @@ import net.minecraft.util.Mth;
 public final class TrailModel extends DogModel {
     private final Section[][] mesh;
     private final Breed breed;
+    private final boolean upright;
+    private final float earGain, tiltGain, browGain, jawGain;
     private float size=1f;
     private int mode, dye=-1;
     private float time, blink, moving;
     private boolean tame, close;
+    private final java.util.WeakHashMap<Dog,Expression> expressions=new java.util.WeakHashMap<>();
+    private Expression face;
 
     public TrailModel(Breed breed) {
+        this(breed,breed.id);
+    }
+
+    TrailModel(Breed breed,String model) {
         super(DogModel.createBodyLayer().bakeRoot());
         setAccessoryState(AccessoryState.SOME_WILL_FIT);
         this.breed=breed;
-        mesh = Section.load(breed);
+        upright=breed==Breed.SHEPHERD||breed==Breed.SAMOYED||breed==Breed.DOBERMAN;
+        earGain=upright?.65f:breed==Breed.TOSA?.54f:breed==Breed.GOLDEN?.7f:1f;
+        tiltGain=breed==Breed.TOSA?.65f:breed==Breed.SCHNAUZER?1.12f:1f;
+        browGain=breed==Breed.GIANT_SCHNAUZER||breed==Breed.SCHNAUZER?1:.66f;
+        jawGain=breed==Breed.GOLDEN||breed==Breed.SAMOYED?.167f:.215f;
+        mesh = Section.load(model);
     }
 
     // DTN uses this value before setupAnim, both for the mesh and for the ground shadow.
@@ -46,9 +59,11 @@ public final class TrailModel extends DogModel {
         };
         time=age + (dog.getId() & 127);
         moving=Mth.clamp(amount,0,1);
-        blink=mode==2?.075f:Mth.clamp(Math.abs((time%87f)-4f)*.68f,.075f,1f);
         var player=Minecraft.getInstance().player;
         close=player==null || dog.distanceToSqr(player)<144;
+        face=expressions.computeIfAbsent(dog,d->new Expression(d));
+        face.update(dog,mode,moving,close);
+        blink=face.eyes;
         tame=dog.isTame();
         dye=-1;
         for (var a:dog.getAccessories())
@@ -72,6 +87,7 @@ public final class TrailModel extends DogModel {
     private static float delta(float n,float base) {return Mth.clamp(n-base,-2.7f,2.7f)/16f;}
 
     @Override public void renderToBuffer(PoseStack s, VertexConsumer buf, int light, int overlay, int tint) {
+        if(face==null)return;
         if(wetShade<1f)tint=FastColor.ARGB32.multiply(tint, FastColor.ARGB32.colorFromFloat(1,wetShade,wetShade,wetShade));
         Section[] q=mesh[mode];
         boolean rest=mode==2, sit=mode==1;
@@ -84,6 +100,7 @@ public final class TrailModel extends DogModel {
         s.translate(0,-1.5f,0);
         for(int i=0;i<q.length;i++) {
             if(i==2&&!tame)continue;
+            if(i==16&&face.pant<.04f)continue;
             Section p=q[i];
             s.pushPose();
             switch(i) {
@@ -92,14 +109,20 @@ public final class TrailModel extends DogModel {
                     pivot(s,p,drop*.78f,0,Mth.clamp(body.zRot,-.16f,.16f));
                 }
                 case 1,2 -> s.translate(delta(mane.x,mane.getInitialPose().x),drop+breath,0);
-                case 3,4,5,6,7,8 -> {
+                case 3,4,5,6,7,8,14,15,16 -> {
                     if(!rest){
                         var h=head.getInitialPose();
                         s.translate(delta(head.x,h.x),delta(head.y,h.y)+breath,delta(head.z,h.z));
-                        pivot(s,q[3],Mth.clamp(head.xRot,-.86f,.98f),
-                            Mth.clamp(head.yRot,-1.48f,1.48f),Mth.clamp(realHead.zRot+head.zRot,-.83f,.83f));
+                        pivot(s,q[3],Mth.clamp(head.xRot-face.sniff,-.86f,.98f),
+                            Mth.clamp(head.yRot,-1.48f,1.48f),Mth.clamp(realHead.zRot+head.zRot+face.tilt*tiltGain,-.83f,.83f));
                     }
-                    if(i==4)pivot(s,p,rest?-.22f:.04f*Mth.sin(time*.45f),0,0);
+                    if(i==4)pivot(s,p,rest?-.22f:jawGain*face.pant,0,0);
+                    if(i==14||i==15)s.translate(0,-browGain*(i==14?face.left:face.right),0);
+                    if(i==16){
+                        s.translate(0,p.y,.038f*(1-face.pant));
+                        s.scale(1f,face.pant,1f);
+                        s.translate(0,-p.y,0);
+                    }
                     if(i==5||i==6){
                         s.translate(0,p.y,0); s.scale(1f,blink,1f); s.translate(0,-p.y,0);
                     }
@@ -107,7 +130,10 @@ public final class TrailModel extends DogModel {
                         var ear=(i==7?earRight:earLeft).orElse(null);
                         float flick=ear==null?0:ear.zRot-ear.getInitialPose().zRot;
                         float flop=Mth.sin(time*.58f)*(.018f+.105f*moving);
-                        pivot(s,p,flop,0,flick+(i==7?-1:1)*flop*.55f);
+                        float lift=(i==7?face.earL:face.earR)*earGain;
+                        int side=i==7?-1:1;
+                        if(upright)pivot(s,p,flop*.4f+lift*.48f,-side*lift*.8f,flick+side*(flop*.24f+lift*.65f));
+                        else pivot(s,p,flop-lift*.63f,0,flick+side*(flop*.55f+lift));
                     }
                 }
                 case 9 -> {
