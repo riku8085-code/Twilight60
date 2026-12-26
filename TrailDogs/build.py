@@ -1,9 +1,13 @@
-"""Offline Java 21 build for the seven production dog models."""
+"""Offline Java 21 build for Trail Dogs and the optional Jade tooltip integration."""
 import argparse, hashlib, json, os, shutil, struct, subprocess, tempfile, zipfile
 from pathlib import Path
 
-VERSION='1.2.0'
-SCALE=1.25
+VERSION='1.6.1'
+# Apply each row's multiplier once to the sizes shipped in 1.4.0.
+BASELINE=1.25
+TOP_ROW=('schnauzer','beagle','shiba','border_collie','husky','samoyed')
+BOTTOM_ROW=('golden','shepherd','giant_schnauzer','doberman','tosa','borzoi')
+SIZE_CHANGE={**dict.fromkeys(TOP_ROW,1.25), **dict.fromkeys(BOTTOM_ROW,1.10)}
 DTN='DoggyTalentsNext-1.21.1-1.19.0.jar'
 DTN_SHA256='2ce6753c4fd9d1e0a0ab725503f26bbe2c78b1b60677be991a35eab64e43d7e1'
 def shoulder(mesh):
@@ -21,15 +25,18 @@ def assign_scale(main):
     assets=main/'resources/assets/traildogs'
     src=main/'java/dev/traildogs'
     heights = json.loads((base/'art/heights.json').read_bytes())
-    assert set(heights)|{'giant_schnauzer_gray'}=={f.stem for f in (assets/'models').glob('*.mesh')}
+    skins=json.loads((assets/'skins.json').read_bytes())['dog_skins']
+    assert len(TOP_ROW)==len(BOTTOM_ROW)==6 and set(SIZE_CHANGE)==set(heights)
+    assert len(heights)==12 and len(skins)==3*len(heights) and {s['use_model'].split(':')[1] for s in skins}=={f.stem for f in (assets/'models').glob('*.mesh')}
     assert shoulder(assets/'models/giant_schnauzer.mesh')==shoulder(assets/'models/giant_schnauzer_gray.mesh')
     cases=[]
     for breed,(male,female) in heights.items():
         reference_cm = 100 * shoulder(assets/'models'/(breed+'.mesh'))
         # DTN's model-wide default also scales the collar and shadow. The sex
         # ratio in setupAnim divides by that default, so apply the multiplier once.
-        male *= SCALE
-        female *= SCALE
+        ratio=BASELINE*SIZE_CHANGE[breed]
+        male *= ratio
+        female *= ratio
         factors = [round(v / reference_cm,8) for v in (male,female,(male+female)/2)]
         assert all(.3 < x < 1.5 for x in factors)
         a,b,c = (f'{x:.8f}f' for x in factors)
@@ -90,6 +97,9 @@ def compile_jar(project,jar,more=()):
 
 
 dependency=args.mods.resolve()/DTN
+jade=args.mods.resolve()/'Jade-1.21.1-NeoForge-15.10.5.jar'
+if hashlib.sha256(jade.read_bytes()).hexdigest()!='067bb4b007e1d6f6b79f0afe99c91252aa825472b99a76d33a60d24442f9e92d':
+    raise ValueError('Wrong Jade dependency')
 if hashlib.sha256(dependency.read_bytes()).hexdigest()!=DTN_SHA256:
     raise ValueError('Wrong dependency '+DTN)
 main=work/'main'
@@ -97,6 +107,6 @@ shutil.copytree(base/'src',main,dirs_exist_ok=True)
 subprocess.run(['node',str(base/'art/bake.cjs')],check=True,cwd=base)
 assign_scale(main)
 jar=out/f'trail-dogs-{VERSION}-neoforge-1.21.1.jar'
-compile_jar(main,jar,[dependency])
+compile_jar(main,jar,[dependency,jade])
 if args.qa:
-    compile_jar('qa',work/'trailprobe.jar',[jar,dependency])
+    compile_jar('qa',work/'trailprobe.jar',[jar,dependency,jade,args.mods.resolve()/'dog-moods-1.0.0-neoforge-1.21.1.jar'])

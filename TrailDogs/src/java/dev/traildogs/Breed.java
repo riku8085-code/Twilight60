@@ -19,12 +19,25 @@ public enum Breed {
     GIANT_SCHNAUZER("ジャイアント・シュナウザー", 4, 1, 2, 18, 0, "落下ダメージを75%軽減"),
     SAMOYED("サモエド", 10, 2, 2, 6, 10, "凍結ダメージ無効・雪上で加速"),
     TOSA("土佐犬", 16, 6, 6, -5, 50, "重い一撃と高いノックバック耐性"),
-    DOBERMAN("ドーベルマン", 4, 4, 1, 25, 0, "無傷の敵への初撃＋50%");
+    DOBERMAN("ドーベルマン", 4, 4, 1, 25, 0, "無傷の敵への初撃＋50%"),
+    SHIBA("柴犬", 5, 2, 2, 16, 5, "飛び道具のダメージを40%軽減"),
+    BORZOI("ボルゾイ", 6, 3, 1, 28, 0, "残りHPが半分以下の敵に追撃＋25%"),
+    BEAGLE("ビーグル", 5, 1, 2, 14, 5, "攻撃したモンスターを5秒間発光させる"),
+    BORDER_COLLIE("ボーダーコリー", 6, 2, 2, 21, 5, "攻撃したモンスターを3秒間減速させる"),
+    HUSKY("シベリアンハスキー", 9, 3, 2, 13, 15, "凍結ダメージ無効・氷上で加速");
 
     public static final String KEY = "traildogs:breed";
     public interface Carrier {
         Breed traildogs$getBreed();
-        void traildogs$setBreed(Breed value);
+        Coat traildogs$coat();
+        int traildogs$traits();
+        Ability traildogs$ability();
+        Nature traildogs$nature();
+        int traildogs$battleTick();
+        void traildogs$battleTick(int value);
+        long traildogs$readyAt();
+        void traildogs$readyAt(long value);
+        void traildogs$init(Breed value,Coat coat,int traits,Ability ability);
     }
     private static final ResourceLocation BONUS = TrailDogs.key("breed");
     public final String nameJa, trait, id;
@@ -54,14 +67,18 @@ public enum Breed {
             case "samoyed" -> SAMOYED;
             case "tosa" -> TOSA;
             case "doberman" -> DOBERMAN;
+            case "shiba" -> SHIBA;
+            case "borzoi" -> BORZOI;
+            case "beagle" -> BEAGLE;
+            case "border_collie" -> BORDER_COLLIE;
+            case "husky" -> HUSKY;
             default -> null;
         };
     }
 
     public static Breed forSkin(Dog dog) {
-        if (isGrayGiant(dog)) return GIANT_SCHNAUZER;
-        for (Breed b : values()) if (SkinKeys.hash(b).equals(dog.getSkinData().getHash())) return b;
-        return null;
+        var c=Coat.current(dog);
+        return c==null?null:c.breed();
     }
 
     public static boolean isGrayGiant(Dog d) {
@@ -72,27 +89,41 @@ public enum Breed {
         return biome.unwrapKey().map(k -> SkinKeys.habitat(k.location().toString())).orElse(null);
     }
 
-    public void assign(Dog dog, boolean setAppearance) {
-        assign(dog,setAppearance,false);
+    public void assign(Dog dog, int tier) {
+        assign(dog,tier,null);
     }
 
-    void assign(Dog dog, boolean setAppearance, boolean gray) {
+    void assign(Dog dog, int tier, Ability parent) {
         if (dog.level().isClientSide || of(dog) != null) return;
         boolean full = dog.getHealth() >= dog.getMaxHealth();
-        ((Carrier)dog).traildogs$setBreed(this);
-        if (setAppearance)
-            dog.setDogSkinData(new DogSkinData(gray && this==GIANT_SCHNAUZER ? GrayCoat.HASH : SkinKeys.hash(this), DogSkinData.Version.VERSION_1));
+        Coat c=Coat.of(this,tier);
+        int variation = 1+dog.getRandom().nextInt(9*5*5*5);
+        Ability choice = Ability.pick(this,parent,dog.getRandom().nextInt(100));
+        ((Carrier)dog).traildogs$init(this,c,variation,choice);
+        dog.setDogSkinData(c.skin());
         applyStats(dog);
         if (full) dog.setHealth(dog.getMaxHealth());
     }
 
+    // 0 is reserved for existing dogs. The four digits encode independent, bounded rolls.
+    private static int variation(Dog d,int stride,int n){
+        int v=((Carrier)d).traildogs$traits();
+        return v<=0?0:(v-1)/stride%n-n/2;
+    }
+    public static int sizeOffset(Dog d){return variation(d,1,9);}
+    public static int hpOffset(Dog d){return variation(d,9,5);}
+    public static int speedOffset(Dog d){return variation(d,45,5);}
+    public static double attackOffset(Dog d){return variation(d,225,5)*.25;}
+
     // Stable modifier IDs keep upgrades from stacking, without replacing DTN level/talent bonuses.
     public void applyStats(Dog dog) {
-        mod(dog, Attributes.MAX_HEALTH, hp, false);
-        mod(dog, Attributes.ATTACK_DAMAGE, attack, false);
+        mod(dog, Attributes.MAX_HEALTH, hp+hpOffset(dog), false);
+        mod(dog, Attributes.ATTACK_DAMAGE, attack+attackOffset(dog), false);
         mod(dog, Attributes.ARMOR, armor, false);
-        mod(dog, Attributes.MOVEMENT_SPEED, speed / 100.0, true);
+        mod(dog, Attributes.MOVEMENT_SPEED, (speed+speedOffset(dog)) / 100.0, true);
         mod(dog, Attributes.KNOCKBACK_RESISTANCE, resistance / 100.0, false);
+        RareBonus.apply(dog);
+        Nature.apply(dog);
     }
 
     private static void mod(Dog d, Holder<Attribute> attr, double value, boolean percent) {

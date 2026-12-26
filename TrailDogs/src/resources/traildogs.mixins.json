@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "dev.traildogs.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["BreedSaveMixin"],
+  "mixins": ["BreedSaveMixin","DogGoalsMixin","FollowDistanceMixin","ChaseMixin"],
+  "client": ["SkinViewMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -1,0 +1,18 @@
+{
+  "from": "2.11.0",
+  "to": "2.12.0",
+  "remove": {
+    "file": "trail-dogs-1.2.0-neoforge-1.21.1.jar",
+    "sha256": "98c1149d0a511145f2880bb29757352b0ffbe1310e2d4663ce6dda616690d1b8"
+  },
+  "alsoFrom": {
+    "2.10.0": {
+      "file": "trail-dogs-1.1.0-neoforge-1.21.1.jar",
+      "sha256": "97d9df7ec8b371ef48f64a03ab618cdc9d1925a47761c23263200699b1bccdb9"
+    }
+  },
+  "install": {
+    "file": "trail-dogs-1.6.1-neoforge-1.21.1.jar",
+    "sha256": "d5f4b3de0af1b007d2b914465208088e757886d1451745d06b443f8fc22254e2"
+  }
+}

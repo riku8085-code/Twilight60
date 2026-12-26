@@ -6,6 +6,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -25,6 +29,7 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.living.BabyEntitySpawnEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
@@ -33,6 +38,7 @@ public final class TrailDogs {
     public static final String ID = "traildogs";
     static ResourceLocation key(String id) { return ResourceLocation.fromNamespaceAndPath(ID, id); }
     private static final ResourceLocation SNOW = key("snow_run");
+    private static final ResourceLocation ICE = key("ice_run");
 
     public TrailDogs(IEventBus modBus) {
         modBus.addListener(RegisterSpawnPlacementsEvent.class, this::placements);
@@ -41,6 +47,7 @@ public final class TrailDogs {
         bus.addListener(EntityJoinLevelEvent.class, this::join);
         bus.addListener(BabyEntitySpawnEvent.class, this::pup);
         bus.addListener(LivingIncomingDamageEvent.class, this::damage);
+        bus.addListener(LivingDamageEvent.Post.class, this::mark);
         bus.addListener(EntityTickEvent.Post.class, this::tick);
         bus.addListener(PlayerInteractEvent.EntityInteract.class, this::inspect);
     }
@@ -62,13 +69,16 @@ public final class TrailDogs {
         if (!(e.getEntity() instanceof Dog d) || d.isTame() || d.hasCustomSkin()) return;
         if (e.getSpawnType()!=MobSpawnType.NATURAL && e.getSpawnType()!=MobSpawnType.CHUNK_GENERATION) return;
         Breed b = Breed.forBiome(e.getLevel().getBiome(BlockPos.containing(e.getX(), e.getY(), e.getZ())));
-        if (b != null) b.assign(d, true, b==Breed.GIANT_SCHNAUZER && d.getRandom().nextBoolean());
+        if (b != null) b.assign(d,Coat.wildTier(d.getRandom().nextInt(100)));
     }
 
     private void join(EntityJoinLevelEvent e) {
         if (!e.getLevel().isClientSide && e.getEntity() instanceof Dog d) {
             Breed b = Breed.of(d);
-            if (b != null) b.applyStats(d);
+            if (b != null) {
+                b.applyStats(d);
+                ((NatureGoals.Host)d.dogAi).traildogs$attach(d,Nature.of(d));
+            }
         }
     }
 
@@ -76,24 +86,49 @@ public final class TrailDogs {
         if (!(e.getChild() instanceof Dog child) || !(e.getParentA() instanceof Dog a)
             || !(e.getParentB() instanceof Dog b) || child.level().isClientSide) return;
         Breed first = Breed.of(a), second = Breed.of(b);
-        Dog parent = first == null ? b : second == null || child.getRandom().nextBoolean() ? a : b;
+        if(first==null||second==null)return;
+        Dog parent = child.getRandom().nextBoolean()?a:b;
         Breed inherited = Breed.of(parent);
-        if (inherited != null) inherited.assign(child, true, inherited==Breed.GIANT_SCHNAUZER && Breed.isGrayGiant(parent));
+        Coat c=Coat.current(parent);
+        int tier=c!=null&&c.breed()==inherited?c.tier():0;
+        inherited.assign(child,Coat.inherit(tier,child.getRandom().nextInt(100)),Ability.of(parent));
     }
 
     private void damage(LivingIncomingDamageEvent e) {
         var target = e.getEntity();
         if (target.level().isClientSide) return;
+        AbilityEffects.before(e);
+        Nature.incoming(e);
         if (e.getSource().getDirectEntity() instanceof Dog attacker && attacker != target) {
             Breed b = Breed.of(attacker);
             if (b == Breed.SHEPHERD && target instanceof Enemy) e.setAmount(e.getAmount() * 1.25f);
             if (b == Breed.DOBERMAN && target.getHealth() >= target.getMaxHealth())
                 e.setAmount(e.getAmount() * 1.50f);
+            if (b == Breed.BORZOI && target.getHealth()*2 <= target.getMaxHealth())
+                e.setAmount(e.getAmount() * 1.25f);
         }
         if (target instanceof Dog dog) {
             Breed b = Breed.of(dog);
-            if (b == Breed.SAMOYED && e.getSource().is(DamageTypes.FREEZE)) e.setCanceled(true);
+            if ((b == Breed.SAMOYED || b == Breed.HUSKY) && e.getSource().is(DamageTypes.FREEZE)) e.setCanceled(true);
+            if (b == Breed.SHIBA && e.getSource().is(DamageTypeTags.IS_PROJECTILE)) e.setAmount(e.getAmount()*.60f);
             if ((b == Breed.SCHNAUZER || b == Breed.GIANT_SCHNAUZER) && e.getSource().is(DamageTypes.FALL)) e.setAmount(e.getAmount() * .25f);
+        }
+    }
+
+    // Apply tracking and herding only after a successful hit on a hostile mob.
+    private void mark(LivingDamageEvent.Post e) {
+        var target=e.getEntity();
+        if (target.level().isClientSide || e.getNewDamage()<=0) return;
+        // Read existing marks before this hit adds a new one.
+        AbilityEffects.after(e);
+        Nature.battle(e);
+        if (!(target instanceof Enemy) || !target.isAlive()
+                || !(e.getSource().getDirectEntity() instanceof Dog attacker)) return;
+        Breed b=Breed.of(attacker);
+        if (b==Breed.BEAGLE || b==Breed.BORDER_COLLIE) {
+            boolean track=b==Breed.BEAGLE;
+            target.addEffect(new MobEffectInstance(track?MobEffects.GLOWING:MobEffects.MOVEMENT_SLOWDOWN,
+                track?100:60,0,false,false,true),attacker);
         }
     }
 
@@ -103,20 +138,27 @@ public final class TrailDogs {
         if (b == Breed.GOLDEN && d.isTame() && d.isAlive() && !d.isDefeated()
             && (d.tickCount + d.getId()) % 120 == 0 && d.getTarget() == null
             && d.getLastHurtByMob() == null && d.getHealth() < d.getMaxHealth()) d.heal(1);
-        if (b == Breed.SAMOYED) {
+        if (b == Breed.SAMOYED || b == Breed.HUSKY) {
             var speed = d.getAttribute(Attributes.MOVEMENT_SPEED);
             if (speed == null) return;
-            var under = d.level().getBlockState(d.blockPosition().below());
-            var here = d.getBlockStateOn();
-            boolean snow = under.is(Blocks.SNOW_BLOCK) || under.is(Blocks.SNOW) || here.is(Blocks.SNOW)
-                || d.getInBlockState().is(Blocks.SNOW) || d.isInPowderSnow;
-            if (snow && !speed.hasModifier(SNOW)) speed.addTransientModifier(new AttributeModifier(SNOW,
-                .20, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-            if (!snow && speed.hasModifier(SNOW)) speed.removeModifier(SNOW);
+            boolean sled = b==Breed.HUSKY;
+            boolean active = onTrail(d,sled);
+            var key=sled?ICE:SNOW;
+            if (active && !speed.hasModifier(key)) speed.addTransientModifier(new AttributeModifier(key,
+                sled?.30:.20, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            if (!active && speed.hasModifier(key)) speed.removeModifier(key);
         }
     }
 
-    // Only an owner can register an existing companion. Paper is an inspection tool, never consumed.
+    static boolean onTrail(Dog d, boolean ice) {
+        var under = d.level().getBlockState(d.blockPosition().below());
+        var here = d.getBlockStateOn();
+        return ice ? under.is(BlockTags.ICE) || here.is(BlockTags.ICE)
+            : under.is(Blocks.SNOW_BLOCK) || under.is(Blocks.SNOW) || here.is(Blocks.SNOW)
+            || d.getInBlockState().is(Blocks.SNOW) || d.isInPowderSnow;
+    }
+
+    // Paper is read-only, including while sneaking.
     private void inspect(PlayerInteractEvent.EntityInteract e) {
         if (e.getHand()!=InteractionHand.MAIN_HAND || !e.getItemStack().is(Items.PAPER)
             || !(e.getTarget() instanceof Dog dog)) return;
@@ -126,27 +168,34 @@ public final class TrailDogs {
         var p = e.getEntity();
         Breed b = Breed.of(dog);
         if (b == null) {
-            var chosen = Breed.forSkin(dog);
-            if (!dog.isTame() || !p.getUUID().equals(dog.getOwnerUUID())) {
-                p.sendSystemMessage(Component.literal("犬種未登録。飼い主だけが登録できます。"));
-                return;
-            }
-            if (chosen == null) {
-                p.sendSystemMessage(Component.literal("スタイルで Trail Dogs のスキンを選び、紙を持って Shift＋右クリックで犬種を登録できます。"));
-                return;
-            }
-            if (!p.isShiftKeyDown()) {
-                p.sendSystemMessage(Component.literal("未登録  ｜  "+chosen.nameJa+"にするには紙で Shift＋右クリック（登録は一度だけ）"));
-                return;
-            }
-            chosen.assign(dog, false);
-            b = chosen;
-            p.sendSystemMessage(Component.literal("犬種を登録しました。今後の着せ替えで能力は変わりません。"));
+            p.sendSystemMessage(Component.literal("犬種未登録 ｜ 専用犬は野生で探すか、専用犬同士の繁殖で迎えられます。"));
+            return;
         }
-        p.sendSystemMessage(Component.literal("◆ "+b.nameJa+"  ｜  "+b.trait).withStyle(ChatFormatting.GOLD));
-        p.sendSystemMessage(Component.literal("犬種補正  HP +"+b.hp+"   攻撃 +"+b.attack+"   防御 +"+b.armor
-            +"   移動 "+(b.speed>0?"+":"")+b.speed+"%   ノックバック耐性 +"+b.resistance+"%").withStyle(ChatFormatting.AQUA));
-        p.sendSystemMessage(Component.literal("現在の最大HP "+Math.round(dog.getMaxHealth())+"   攻撃 "
-            +Math.round(dog.getAttributeValue(Attributes.ATTACK_DAMAGE))+"   防御 "+dog.getArmorValue()));
+        var c=Coat.current(dog);
+        boolean rare=RareBonus.active(dog);
+        String rank=rare?"レア":c!=null&&c.tier()==1?"準レア":"通常";
+        p.sendSystemMessage(Component.literal(rank+" ｜ "+b.nameJa+(c!=null?"（"+c.label()+"）":""))
+            .withStyle(rare?ChatFormatting.GOLD:ChatFormatting.YELLOW));
+        if(rare)p.sendSystemMessage(Component.literal("レア補正  最大HP +"+RareBonus.HP
+            +"   攻撃 +"+RareBonus.ATTACK+"   防御 +"+RareBonus.ARMOR).withStyle(ChatFormatting.GOLD));
+        p.sendSystemMessage(Component.literal("犬種の特徴  "+b.trait));
+        Ability ability=Ability.of(dog);
+        if (ability!=null) {
+            p.sendSystemMessage(ability.label().append(Component.literal("  "+ability.description)
+                .withStyle(ChatFormatting.WHITE)));
+        }
+        var nature=Nature.of(dog);
+        if(nature!=null){
+            p.sendSystemMessage(Component.literal((dog.isTame()?"性格  ":"性格（仲間になると有効）  ")+nature.label+"  "+nature.stats)
+                .withStyle(ChatFormatting.YELLOW));
+            p.sendSystemMessage(Component.literal("行動  "+nature.behavior).withStyle(ChatFormatting.WHITE));
+        }
+        p.sendSystemMessage(Component.literal("犬種補正  HP+"+b.hp+" 攻撃+"+b.attack+" 防御+"+b.armor
+            +" 移動"+(b.speed>0?"+":"")+b.speed+"% ノックバック耐性+"+b.resistance+"%").withStyle(ChatFormatting.AQUA));
+        p.sendSystemMessage(Component.literal("個体差  HP "+Breed.hpOffset(dog)+"   攻撃 "+Breed.attackOffset(dog)
+            +"   移動 "+Breed.speedOffset(dog)+"%   体格 "+(100+Breed.sizeOffset(dog))+"%"));
+        p.sendSystemMessage(Component.literal("合計  最大HP "+Math.round(dog.getMaxHealth())+"   攻撃 "
+            +Math.round(dog.getAttributeValue(Attributes.ATTACK_DAMAGE)*100)/100.0
+            +"   防御 "+dog.getArmorValue()).withStyle(ChatFormatting.GREEN));
     }
 }

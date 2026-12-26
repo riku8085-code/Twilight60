@@ -35,8 +35,11 @@ public final class TrailModel extends DogModel {
         super(DogModel.createBodyLayer().bakeRoot());
         setAccessoryState(AccessoryState.SOME_WILL_FIT);
         this.breed=breed;
-        upright=breed==Breed.SHEPHERD||breed==Breed.SAMOYED||breed==Breed.DOBERMAN;
-        earGain=upright?.65f:breed==Breed.TOSA?.54f:breed==Breed.GOLDEN?.7f:1f;
+        upright=switch(breed){
+            case SHEPHERD, SAMOYED, DOBERMAN, SHIBA, HUSKY, BORDER_COLLIE -> true;
+            default -> false;
+        };
+        earGain=upright?.65f:breed==Breed.TOSA?.54f:breed==Breed.GOLDEN||breed==Breed.BEAGLE?.7f:1f;
         tiltGain=breed==Breed.TOSA?.65f:breed==Breed.SCHNAUZER?1.12f:1f;
         browGain=breed==Breed.GIANT_SCHNAUZER||breed==Breed.SCHNAUZER?1:.66f;
         jawGain=breed==Breed.GOLDEN||breed==Breed.SAMOYED?.167f:.215f;
@@ -51,7 +54,7 @@ public final class TrailModel extends DogModel {
 
     @Override public void setupAnim(Dog dog, float walk, float amount, float age, float yaw, float pitch) {
         super.setupAnim(dog,walk,amount,age,yaw,pitch);
-        size=LifeSize.factor(breed,dog.getGender())/getDefaultScale();
+        size=LifeSize.factor(breed,dog.getGender())/getDefaultScale()*(1+Breed.sizeOffset(dog)*.01f);
         mode = switch (dog.getDogPose()) {
             case REST, LYING_2, FAINTED, FAINTED_2, REST_BELLY -> 2;
             case SIT -> 1;

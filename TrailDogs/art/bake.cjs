@@ -2,6 +2,25 @@
 const fs=require('node:fs'), path=require('node:path'), zlib=require('node:zlib');
 const {createHash}=require('node:crypto');
 const make=require('./sculpt.cjs').sculpt;
+const {profiles}=require('./field.cjs');
+const coats=require('./coats.cjs');
+function paint(id,o,palette){
+ if(!palette||profiles[id]||o.group==='collar'||o.group==='tongue'||o.group.startsWith('eye')||o.nose)return o.color;
+ const r=o.color>>16,g=o.color>>8&255,b=o.color&255;
+ if((o.group==='head'||o.group==='jaw')&&['4d2923','201c20','2b2024','3f2124','352225'].includes(o.color.toString(16)))return o.color;
+ let v=(r*.28+g*.56+b*.16)/255;
+ if(id==='samoyed')v=(v-.69)*2.77;
+ if(id==='doberman'&&r>g*1.3&&r>80)return o.color;
+ if(id==='tosa'&&palette[0]===0x422519){
+    const [x,y,z]=o.b.slice(9);
+    if(Math.sin(z*2.21+x*.42-y*.69)>.21)v*=.38;
+ }
+ const levels={golden:[.23,.65,1],shepherd:[.06,.45,.89],schnauzer:[.19,.46,.94],
+     giant_schnauzer:[.065,.155,.52],tosa:[.13,.35,.65],doberman:[.05,.154,.58],samoyed:[0,.46,.9]};
+ const a=levels[id],i=v<a[1]?0:1,t=Math.min(1,Math.max(0,(v-a[i])/(a[i+1]-a[i])));
+ const ch=n=>Math.round(((palette[i]>>n)&255)*(1-t)+((palette[i+1]>>n)&255)*t);
+ return ch(16)<<16|ch(8)<<8|ch(0);
+}
 const {vec,pos,I,joint,state}=require('./rig.cjs');
 const root=path.resolve(__dirname,'../.build/main');
 function write(p,data){
@@ -10,13 +29,18 @@ function write(p,data){
   fs.writeFileSync(file,data);
 }
 const breeds={
- golden:   ['ゴールデンレトリバー','Golden Retriever','168980','e8a753',1,'plains sunflower_plains flower_forest birch_forest old_growth_birch_forest'],
+ golden:   ['ゴールデンレトリバー','Golden Retriever','168980','e8a753',1,'plains'],
  shepherd: ['ジャーマンシェパード','German Shepherd','b13e35','bb773c',1.015,'forest taiga old_growth_pine_taiga old_growth_spruce_taiga windswept_forest'],
- schnauzer:['ミニチュア・シュナウザー','Miniature Schnauzer','3559a4','737980',.744,'meadow'],
- samoyed:  ['サモエド','Samoyed','2f92bd','f3f0ea',.945,'snowy_plains snowy_taiga grove snowy_slopes ice_spikes'],
- tosa:     ['土佐犬','Tosa Inu','732b37','a85530',1.105,'cherry_grove bamboo_jungle'],
+ schnauzer:['ミニチュア・シュナウザー','Miniature Schnauzer','3559a4','737980',.744,'flower_forest'],
+ samoyed:  ['サモエド','Samoyed','2f92bd','f3f0ea',.945,'snowy_plains grove snowy_slopes ice_spikes'],
+ tosa:     ['土佐犬','Tosa Inu','732b37','a85530',1.105,'bamboo_jungle jungle'],
  doberman: ['ドーベルマン','Doberman','ad7035','282833',1.012,'savanna savanna_plateau windswept_savanna sparse_jungle'],
- giant_schnauzer:['ジャイアント・シュナウザー','Giant Schnauzer','ab4832','303641',1,'windswept_hills windswept_gravelly_hills']
+ giant_schnauzer:['ジャイアント・シュナウザー','Giant Schnauzer','ab4832','303641',1,'windswept_hills windswept_gravelly_hills'],
+ shiba:['柴犬','Shiba Inu','af3930','de782f',.84,'cherry_grove'],
+ borzoi:['ボルゾイ','Borzoi','2c7087','ce9b61',1.10,'sunflower_plains'],
+ beagle:['ビーグル','Beagle','2b8764','a65824',.83,'birch_forest old_growth_birch_forest'],
+ border_collie:['ボーダーコリー','Border Collie','b12e3d','22222a',.96,'meadow'],
+ husky:['シベリアンハスキー','Siberian Husky','365b96','596372',1,'snowy_taiga']
 };
 const sections=['trunk','ruff','collar','head','jaw','eye-1','eye1','ear-1','ear1','tail','front-1','front1','back-1','back1'];
 function section(g){
@@ -24,13 +48,13 @@ function section(g){
  if(g.startsWith('plume'))return 'tail';
  return g.replace(/^(shoulder|foreleg|paw)/,'front').replace('haunch','back');
 }
-function art(id,mode,gray=false) {
+function art(id,mode,gray=false,palette=null) {
  const sit=mode===1,rest=mode===2,def=breeds[id],unit=.057*def[4];
  state.gear.golden.color='#'+def[2];
- const a=make(id,sit,gray,rest);
+ const a=make(id,sit,gray,rest,palette);
  // Reuse the seated hocks and grounded tail when resting on the belly.
  if(rest){
-   const bent=make(id,true,gray).filter(o=>/^(haunch|plume)/.test(o.group));
+   const bent=make(id,true,gray,false,palette).filter(o=>/^(haunch|plume)/.test(o.group));
    for(let i=a.length-1;i>=0;i--)if(/^(haunch|plume)/.test(a[i].group))a.splice(i,1);
    a.push(...bent);
  }
@@ -87,7 +111,10 @@ function art(id,mode,gray=false) {
  }
  pivots.push(...[14,15,16].map(i=>groups[i][0].b.slice(9)));
  pivots[16][1]+=.5;
- if(id.endsWith('schnauzer')){
+ if(profiles[id]){
+   const [w,y,z]=profiles[id].hinge;
+   for(const s of [-1,1])pivots[s<0?7:8]=[s*w,hy+y,hz+z];
+ }else if(id.endsWith('schnauzer')){
    pivots[7]=[-3.17,hy+2.52,hz+.9];
    pivots[8]=[3.17,hy+2.52,hz+.9];
  }else if(['shepherd','samoyed','doberman'].includes(id)){
@@ -119,7 +146,7 @@ function art(id,mode,gray=false) {
             return true;
          })))continue;
          const rec=Buffer.alloc(66);
-         rec.writeUInt32BE(o.color);if(o.dye)rec.set(o.dye,4);
+         rec.writeUInt32BE(paint(id,o,palette));if(o.dye)rec.set(o.dye,4);
          [nx,-ny,-nz,...corners.flatMap(point)].forEach((v,j)=>rec.writeFloatBE(v,6+j*4));
          (lod?detail:near).push(rec);
        }
@@ -172,5 +199,29 @@ write('resources/assets/traildogs/textures/entity/dog/'+gray+'.png',patch);
 write('resources/assets/traildogs/models/'+gray+'.mesh',Buffer.concat([be(0x54443132),...[0,1,2].flatMap(m=>art(base,m,true))]));
 entries.push({skin_name:'ジャイアント・シュナウザー（グレー）',skin_id:'traildogs:textures/entity/dog/'+gray,use_model:'traildogs:'+gray,author:'Trail Dogs',tags:'Trail Dogs, Giant Schnauzer, Gray, Pepper and Salt, ジャイアント・シュナウザー, グレー, ソルト＆ペッパー',description:'Giant Schnauzer / Pepper and Salt'});
 write('java/dev/traildogs/GrayCoat.java','package dev.traildogs;\nfinal class GrayCoat { static final String MODEL="'+gray+'", HASH="'+grayHash+'"; }\n');
+let rows=[],unique=new Set();
+for(const [id,[normal,...variants]] of Object.entries(coats)){
+  const key=id.toUpperCase(), def=breeds[id];
+  function row(tier,name,label,png){
+    const hash=createHash('sha1').update(png).digest('hex');
+    if(unique.has(hash))throw Error('duplicate '+name);
+    unique.add(hash);
+    rows.push('        new Coat(Breed.'+key+', '+tier+', "'+name+'", "'+label+'", "'+hash+'")');
+  }
+  row(0,id,normal,swatch(def[3]));
+  for(const [idx,[suffix,label,stops]] of variants.entries()){
+    const model=id+'_'+suffix;
+    if(model===gray){row(1,gray,label,patch);continue}
+    const palette=stops.split(' ').map(s=>parseInt(s,16));
+    const png=swatch(stops.split(' ')[1]);
+    row(idx+1,model,label,png);
+    const path='resources/assets/traildogs/';
+    write(path+'textures/entity/dog/'+model+'.png',png);
+    write(path+'models/'+model+'.mesh',Buffer.concat([be(0x54443132),...[0,1,2].flatMap(m=>art(id,m,false,palette))]));
+    entries.push({skin_name:def[0]+'（'+label+'）',skin_id:'traildogs:textures/entity/dog/'+model,
+       use_model:'traildogs:'+model,author:'Trail Dogs',tags:'Trail Dogs, '+def[1]+', '+label,description:def[1]+' / '+suffix});
+  }
+}
+write('java/dev/traildogs/CoatTable.java','package dev.traildogs;\nfinal class CoatTable {\n    static final Coat[] ALL={\n'+rows.join(',\n')+'\n    };\n}\n');
 write('resources/assets/traildogs/skins.json',JSON.stringify({dog_skins:entries},null,2)+'\n');
 write('java/dev/traildogs/SkinKeys.java','package dev.traildogs;\n\n// Generated by art/bake.cjs together with the DTN skins and biome modifiers.\nfinal class SkinKeys {\n    static String hash(Breed b) {\n        return switch (b) {\n'+cases.join('\n')+'\n        };\n    }\n    static Breed habitat(String id) {\n        return switch (id) {\n'+zones.join('\n')+'\n            default -> null;\n        };\n    }\n}\n');

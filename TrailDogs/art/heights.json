@@ -5,5 +5,10 @@
   "giant_schnauzer": [65,65],
   "samoyed": [57,53],
   "tosa": [70,65],
-  "doberman": [70,65.5]
+  "doberman": [70,65.5],
+  "shiba": [39.5,36.5],
+  "borzoi": [80,73],
+  "beagle": [38,35],
+  "border_collie": [53,49],
+  "husky": [57,53]
 }

@@ -11,8 +11,8 @@ import net.neoforged.fml.common.Mod;
 public final class TrailClient {
     public TrailClient(IEventBus bus) {
         bus.addListener(RegisterCustomDogModelsEvent.class, e -> {
-            for (Breed b : Breed.values()) DogModelRegistry.register(TrailDogs.key(b.id), context -> new TrailModel(b));
-            DogModelRegistry.register(TrailDogs.key(GrayCoat.MODEL), context -> new TrailModel(Breed.GIANT_SCHNAUZER,GrayCoat.MODEL));
+            for (Coat c : CoatTable.ALL)
+                DogModelRegistry.register(TrailDogs.key(c.model()), context -> new TrailModel(c.breed(),c.model()));
         });
         bus.addListener(RegisterDogSkinJsonPathEvent.class, e -> e.register(TrailDogs.key("skins.json")));
     }

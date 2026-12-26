@@ -48,12 +48,29 @@ public final class Probe {
     private Dog black;
     private volatile int posed=-1;
     private int frameIndex=-1,settle;
+    private int paperLines, passiveLines;
+    private String natureLine="", behaviorLine="";
+    private int breedWidth;
     private final UUID[] ids=new UUID[Breed.values().length];
-    private double offset(int i){return (i-(ids.length-1)*.5)*(ids.length==7?1.50:1.68);}
+    private double offset(int i){return (i-(ids.length-1)*.5)*(ids.length==12?1.32:1.68);}
     public Probe(){
         if(!Boolean.getBoolean("traildogs.demo"))return;
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class,this::client);
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class,this::server);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderGuiEvent.Pre.class,e->{
+            if(PORTRAITS && ready && frameIndex>=12 && (frameIndex<30 || frameIndex>=34))e.setCanceled(true);
+        });
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.RenderHandEvent.class,e->{
+            if(PORTRAITS && ready && frameIndex>=12 && (frameIndex<30 || frameIndex>=34))e.setCanceled(true);
+        });
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientChatReceivedEvent.class,e->{
+            var msg=e.getMessage().getString();
+            if(msg.startsWith("性格  "))natureLine=msg;
+            if(msg.startsWith("行動  "))behaviorLine=msg;
+            if(msg.startsWith("犬種補正  "))breedWidth=Minecraft.getInstance().font.width(e.getMessage());
+            if(msg.contains("隠れ特性  吹雪") && msg.contains("移動速度低下Ⅱ") && msg.contains("10秒"))passiveLines++;
+            if(msg.contains("レア補正") && msg.contains("最大HP +6") && msg.contains("攻撃 +1") && msg.contains("防御 +1"))paperLines++;
+        });
     }
     private static void check(boolean b,String msg){if(!b)throw new AssertionError(msg);}
     private static void log(Object o){System.out.println("TRAIL_TEST "+o);}
@@ -76,7 +93,10 @@ public final class Probe {
             if(change!=0){
                 int view=change; change=0;
                 if(PORTRAITS && view>=10){
-                    pose(l,player,view-10);
+                    if(view>=44)huskyView(l,player,view-10);
+                    else if(view>=40)inspectRare(l,player,view-10);
+                    else if(view>=34)extraPose(l,player,view-10);
+                    else if(view>=22)galleryPose(l,player,view-22);else pose(l,player,view-10);
                     return;
                 }
                 if(view==5){
@@ -146,13 +166,155 @@ public final class Probe {
             if(sample==152&&(int)field(model,"mode")==2&&eyes<.1f&&pant==0&&tilt==0)seen[i]|=32;
         }
     }
+    private final Dog[][] gallery=new Dog[Breed.values().length][3];
+    // Park the 36 models on a grid behind the camera, away from the staging area.
+    private void park(Dog d,int i,int k){
+        d.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        d.teleportTo(mid.getX()-8+i*1.5,mid.getY(),mid.getZ()+7.5+k*1.55);
+    }
+    private void extraPose(ServerLevel l,ServerPlayer p,int frame){
+        boolean pack=frame==24;
+        double[] x={-2.31,-1.10,.08,1.18,2.34};
+        for(int i=0;i<gallery.length;i++)for(int k=0;k<3;k++){
+            var d=gallery[i][k];
+            boolean visible=pack?i>=7&&k==0:i==frame-18;
+            if(!visible){park(d,i,k);continue;}
+            double dx=pack?x[i-7]:(k-1)*(i==8?2.27:1.75);
+            double dz=pack?(i==7||i==9?.53:i==8?-.42:0):i==8?-.54:0;
+            boolean sit=visible&&!pack&&k==1,rest=visible&&!pack&&k==2;
+            d.setOrderedToSit(sit);d.setInSittingPose(sit);
+            d.setDogRestingState(rest?Dog.RestingState.LYING:Dog.RestingState.values()[0]);
+            d.teleportTo(mid.getX()+.5+dx,mid.getY(),mid.getZ()+.5+dz);
+            float rot=pack?(float)(dx*9.1+(i==7?-23:i==8?-31:i==9?29:i==10?19:12)):k==0?-83:k==1?23:48;
+            d.setYRot(rot);d.setYBodyRot(rot);d.setYHeadRot(rot);
+        }
+        p.teleportTo(l,mid.getX()+.5,mid.getY(),mid.getZ()+(pack?5.89:6.43),180,pack?11:12);
+        posed=frame;
+    }
+    private void huskyView(ServerLevel l,ServerPlayer p,int frame){
+        p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        int row=Breed.HUSKY.ordinal();
+        boolean sleep=frame==36,solo=frame==35;
+        for(int k=0;k<3;k++){
+            var d=gallery[row][k];
+            if(solo && k!=0){park(d,row,k);continue;}
+            float yaw=solo?0:(k-1)*14;
+            d.setOrderedToSit(sleep);d.setInSittingPose(sleep);
+            d.setDogRestingState(sleep?Dog.RestingState.LYING:Dog.RestingState.NONE);
+            d.teleportTo(mid.getX()+.5+(solo?0:(k-1)*.86),mid.getY(),mid.getZ()+.5);
+            d.setYRot(yaw);d.setYBodyRot(yaw);d.setYHeadRot(yaw);
+        }
+        p.teleportTo(l,mid.getX()+.5,mid.getY(),mid.getZ()+.5+(solo?2.65:3.57),180,solo?17:sleep?21:12);
+        posed=frame;
+    }
+    private boolean huskyEyesReady(Minecraft mc,int frame)throws Exception{
+        int row=Breed.HUSKY.ordinal();
+        for(int k=0;k<(frame==35?1:3);k++){
+            var d=(Dog)mc.level.getEntity(gallery[row][k].getId());
+            if(d==null)return false;
+            Object model=d.getClientSkin().getCustomModel().getValue();
+            float blink=(float)field(model,"blink");
+            if(frame==36?blink>.09f:blink<.98f)return false;
+        }
+        return true;
+    }
+    private void inspectRare(ServerLevel l,ServerPlayer p,int frame){
+        var target=gallery[Breed.HUSKY.ordinal()][Math.min(2,frame-30)];
+        if(frame<=32){
+            for(int i=0;i<gallery.length;i++)for(int k=0;k<3;k++)park(gallery[i][k],i,k);
+            target.setOrderedToSit(false);target.setInSittingPose(false);
+            target.setDogRestingState(Dog.RestingState.values()[0]);
+            target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            target.teleportTo(mid.getX()+.5,mid.getY(),mid.getZ()+.5);
+            log("aim "+frame+" dead="+target.isRemoved()+" box="+target.getBoundingBox());
+            target.setYRot(0);target.setYBodyRot(0);target.setYHeadRot(0);
+            p.teleportTo(l,mid.getX()+.5,mid.getY(),mid.getZ()+3.06,180,23);
+        }else{
+            target.tame(p);
+            target.setDogCustomName(net.minecraft.network.chat.Component.literal("コハク"));
+            target.setHealth(target.getMaxHealth());
+            p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER));
+            var e=new PlayerInteractEvent.EntityInteract(p,InteractionHand.MAIN_HAND,target);
+            NeoForge.EVENT_BUS.post(e);
+            check(e.isCanceled()&&p.getMainHandItem().getCount()==1,"paper used");
+            check(target.getCustomName()!=null&&"コハク".equals(target.getCustomName().getString()),"name");
+            checkStats(target,Breed.HUSKY,2);
+            for(var row:gallery)for(var model:row)check(!model.isRemoved()&&model.isAlive()&&!model.isDefeated(),"roster health "+model);
+        }
+        posed=frame;
+    }
+
+    private void checkStats(Dog d,Breed b,int tier){
+        boolean rare=tier==2;
+        check(RareBonus.active(d)==rare,"rare state "+b+" "+tier);
+        double hp=d.getAttributeBaseValue(Attributes.MAX_HEALTH)+b.hp+Breed.hpOffset(d)+(rare?6:0);
+        double attack=d.getAttributeBaseValue(Attributes.ATTACK_DAMAGE)+b.attack+Breed.attackOffset(d)+(rare?1:0);
+        if(d.isTame())attack*=1+Nature.of(d).attack*.01;
+        double armor=d.getAttributeBaseValue(Attributes.ARMOR)+b.armor+(rare?1:0);
+        check(Math.abs(d.getMaxHealth()-hp)<.01,"HP "+b+" "+d.getMaxHealth()+" expected "+hp);
+        check(Math.abs(d.getAttributeValue(Attributes.ATTACK_DAMAGE)-attack)<.01,"attack "+b+" "+tier);
+        check(Math.abs(d.getAttributeValue(Attributes.ARMOR)-armor)<.01,"armor "+b+" "+tier);
+    }
+    // Independent 1.4.0 reference scales in breed enum order.
+    private static final double[] OLD={.79621274,.81707640,.64328110,.91034191,.83317852,.84561858,
+        .86652292,.67165804,.82817565,.65045596,.71625070,.75145426};
+    private static double ratio(int i) {
+        return switch (Breed.values()[i]) {
+            case SCHNAUZER,BEAGLE,SHIBA,BORDER_COLLIE,HUSKY,SAMOYED -> 1.25;
+            default -> 1.10;
+        };
+    }
+    private static void checkModel(int i,float scale){
+        check(Math.abs(scale-OLD[i]*ratio(i))<.000001,"scale "+Breed.values()[i]+" "+scale);
+    }
+    private void galleryPose(ServerLevel l,ServerPlayer p,int row){
+        black.teleportTo(mid.getX()-10,mid.getY(),mid.getZ());
+        for(var id:ids)l.getEntity(id).teleportTo(mid.getX()-10,mid.getY(),mid.getZ());
+        for(int i=0;i<gallery.length;i++)for(int k=0;k<3;k++){
+            var d=gallery[i][k];boolean mini=i==2||i==7||i==9;
+            if(i!=row){park(d,i,k);continue;}
+            double x=(k-1)*(mini?1.01:i==8?1.52:1.29)*ratio(i);
+            float rot=(k-1)*18+(i>=7?(k==2?28:-26):0);
+            d.teleportTo(mid.getX()+.5+x,mid.getY(),mid.getZ()+.5+(mini?.83:i==8?-.69:0)*ratio(i));
+            d.setYRot(rot);d.setYBodyRot(rot);d.setYHeadRot(rot);
+        }
+        p.teleportTo(l,mid.getX()+.5,mid.getY(),mid.getZ()+.5+4.34*ratio(row),180,row==2||row==7||row==9?14:row==8?7:ratio(row)>1.2?8:10);
+        posed=row+12;
+    }
+    private void galleryCheck(Minecraft mc,int row)throws Exception{
+        int n=0;
+        var tm=doggytalents.client.DogTextureManager.INSTANCE;
+        var view=doggytalents.client.screen.DogNewInfoScreen.element.view.StyleView.view.SkinView.SkinView.class;
+        var filter=view.getDeclaredMethod("filterValidDogSkin",List.class);filter.setAccessible(true);
+        if(row==0){
+            var plain=DoggyEntityTypes.DOG.get().create(mc.level);
+            var ui=new doggytalents.client.screen.DogNewInfoScreen.element.view.StyleView.view.SkinView.SkinView(null,new TitleScreen(),plain);
+            var options=(List<?>)filter.invoke(ui,tm.getAll());
+            check(options.size()>1&&options.size()==tm.getAll().size()-36,"ordinary skin menu "+options.size());
+        }
+        for(var e:mc.level.entitiesForRendering())if(e instanceof Dog d){
+            for(int k=0;k<3;k++)if(d.getUUID().equals(gallery[row][k].getUUID())){
+                var c=Coat.of(Breed.values()[row],k);
+                check(Coat.current(d)==c&&d.getClientSkin().getCustomModel().getValue() instanceof TrailModel,"client skin "+c);
+                checkModel(row,d.getClientSkin().getCustomModel().getValue().getDefaultScale());
+                check(RareBonus.active(d)==(k==2),"synced rare modifier "+c);
+                check(((Breed.Carrier)d).traildogs$traits()==((Breed.Carrier)gallery[row][k]).traildogs$traits(),"sync "+c);
+                check(Ability.of(d)!=null && Ability.of(d)==Ability.of(gallery[row][k]),"ability sync "+c);
+                var ui=new doggytalents.client.screen.DogNewInfoScreen.element.view.StyleView.view.SkinView.SkinView(null,new TitleScreen(),d);
+                var options=(List<?>)filter.invoke(ui,tm.getAll());
+                check(options.size()==1&&options.getFirst()==d.getClientSkin(),"menu "+c);
+                n++;
+            }
+        }
+        check(n==3,"gallery roster "+n);log("coats visible and picker locked "+Breed.values()[row]);
+    }
     private void camera(ServerLevel l,ServerPlayer p,int view){
         if(view>=5){
             p.teleportTo(l,mid.getX()+.5,mid.getY(),mid.getZ()+.5+(view==5?3.25:2.35),180,view==5?2:4);
             return;
         }
         boolean single=view==1||view==2;
-        p.teleportTo(l,mid.getX()+.5+(single?offset(0)-.16:0),mid.getY(),mid.getZ()+.5+(single?(ids.length==7?1.99:2.18):5.26),180,single?(ids.length==7?32:24):12);
+        p.teleportTo(l,mid.getX()+.5+(single?offset(0)-.16:0),mid.getY(),mid.getZ()+.5+(single?(ids.length==12?1.99:2.18):5.26),180,single?(ids.length==12?32:24):12);
     }
 
     // Temporarily put each habitat into one isolated demo section. Exercise the real spawn path
@@ -204,12 +366,12 @@ public final class Probe {
                 check(Breed.of(d)==breed && Breed.forSkin(d)==breed && !d.isTame(),"wild breed "+b.key());
                 if(breed==Breed.GIANT_SCHNAUZER){
                     Dog gray=null, dark=null;
-                    for(int attempt=0;attempt<64&&(gray==null||dark==null);attempt++){
+                    for(int attempt=0;attempt<140&&(gray==null||dark==null);attempt++){
                         Dog animal=type.create(l);
                         animal.moveTo(mid.getX()+.5,mid.getY(),mid.getZ()+.5,0,0);
                         EventHooks.finalizeMobSpawn(animal,l,l.getCurrentDifficultyAt(mid),MobSpawnType.NATURAL,null);
                         check(Breed.of(animal)==breed&&Breed.forSkin(animal)==breed,"giant coat identity");
-                        if(Breed.isGrayGiant(animal))gray=animal;else dark=animal;
+                        if(Breed.isGrayGiant(animal))gray=animal;else if(Coat.current(animal).tier()==0)dark=animal;
                     }
                     check(gray!=null&&dark!=null,"both natural coats");
                     log("gray and black giants "+b.key());
@@ -221,18 +383,29 @@ public final class Probe {
         } finally{
             for(int k=0;k<64;k++)pal.getAndSet(k&3,k>>4,(k>>2)&3,old.get(k));
         }
-        check(tested==24&&picked.size()==ids.length,"biomes "+tested);
+        check(tested==25&&picked.size()==ids.length,"biomes "+tested);
         log("habitats="+tested+" breeds="+picked.size()+"; spawn tables, ground check and natural/chunk spawn events OK");
         player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(DoggyItems.TRAINING_TREAT.get(),16));
         for(Breed b:Breed.values()){
             Dog d=picked.get(b);
+            check(Ability.of(d)!=null && Ability.of(d).breed==b,"wild ability "+b);
+            // Pin unrelated passives so the original breed-only damage checks stay deterministic.
+            switch (b) {
+                case GOLDEN -> AbilityProbe.give(d,Ability.SECOND_WIND);
+                case SHIBA -> AbilityProbe.give(d,Ability.GRIT);
+                case BORZOI -> AbilityProbe.give(d,Ability.LONG_STRIDE);
+                case DOBERMAN -> AbilityProbe.give(d,Ability.AMBUSH);
+                default -> {}
+            }
             int i=b.ordinal();
+            Ability wild=Ability.of(d);
             d.mobInteract(player,InteractionHand.MAIN_HAND);
+            check(wild==Ability.of(d),"tame reroll");
             check(d.isTame()&&Breed.forSkin(d)==b,"tame "+b);
             d.setHealth(d.getMaxHealth());
             d.setPersistenceRequired();
             d.setNoAi(true);
-            if(ids.length==7){
+            if(ids.length==12){
                 d.setAge(0);
                 d.setGender(doggytalents.api.feature.DogGender.MALE);
                 log("model "+b+" age="+d.getAge()+" gender="+d.getGender()+" size="+d.getDogSize()+" scale="+d.getScale());
@@ -248,34 +421,59 @@ public final class Probe {
             copy.load(n);
             NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(copy,l,true));
             check(Breed.of(copy)==b && Breed.forSkin(copy)==b,"NBT identity "+b);
+            check(Ability.of(copy)==wild,"save/load ability "+b);
             if(b==Breed.GIANT_SCHNAUZER)check(Breed.isGrayGiant(copy),"gray persisted");
             check(copy.getMaxHealth()==d.getMaxHealth() && copy.getHealth()==d.getHealth(),"NBT HP "+b);
-            check(Math.abs(copy.getAttributeValue(Attributes.ATTACK_DAMAGE)-(4+b.attack))<.01,"attack "+b);
+            checkStats(copy,b,Coat.current(d).tier());
             log(b+" HP="+copy.getMaxHealth()+" atk="+copy.getAttributeValue(Attributes.ATTACK_DAMAGE)
                 +" def="+copy.getArmorValue()+" speed="+copy.getAttributeValue(Attributes.MOVEMENT_SPEED));
         }
         Dog golden=picked.get(Breed.GOLDEN),tosa=picked.get(Breed.TOSA);
-        Dog older=type.create(l);older.tame(player);
-        older.setDogSkinData(golden.getSkinData().copy());
-        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER));
-        NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player,InteractionHand.MAIN_HAND,older));
-        check(Breed.of(older)==null,"automatic registration");
-        player.setShiftKeyDown(true);
-        NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player,InteractionHand.MAIN_HAND,older));
-        check(Breed.of(older)==Breed.GOLDEN,"paper");
-        older.setDogSkinData(tosa.getSkinData().copy());
-        NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player,InteractionHand.MAIN_HAND,older));
-        check(Breed.of(older)==Breed.GOLDEN && Breed.forSkin(older)==Breed.TOSA,"cosmetic independence");
+        // A real DTN wolf conversion must never grant a Trail Dogs coat, including by paper.
+        var wolf=EntityType.WOLF.create(l);
+        wolf.moveTo(mid.getX()+10.5,mid.getY(),mid.getZ()+.5,0,0);wolf.tame(player);
+        check(l.addFreshEntity(wolf),"wolf");
+        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(DoggyItems.TRAINING_TREAT.get(),2));
+        doggytalents.common.event.EventHandler.checkAndTrainWolf(player,wolf,0,0);
+        var normal=l.getEntitiesOfClass(Dog.class,wolf.getBoundingBox().inflate(1.5)).getFirst();
+        check(normal.isTame()&&Breed.of(normal)==null&&Breed.forSkin(normal)==null&&!RareBonus.active(normal),"trained wolf");
+        var hash=normal.getSkinData().getHash();
+        for(Breed b:Breed.values())for(int k=0;k<3;k++){
+            normal.setDogSkinData(Coat.of(b,k).skin());
+            check(normal.getSkinData().getHash().equals(hash),"wolf reskin");
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER));player.setShiftKeyDown(true);
+        NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player,InteractionHand.MAIN_HAND,normal));
         player.setShiftKeyDown(false);player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        check(Breed.of(normal)==null,"paper");
+        var mixed=type.create(l);NeoForge.EVENT_BUS.post(new BabyEntitySpawnEvent(normal,golden,mixed));
+        check(Breed.of(mixed)==null&&Coat.current(mixed)==null,"mixed wolf");
+        check(Ability.of(normal)==null && Ability.of(mixed)==null,"wolf got passive");
+        check(!normal.saveWithoutId(new CompoundTag()).contains(Ability.KEY),"wolf data");
+        normal.discard();
+        log("real DTN wolf conversion, 36 skin blocks, paper and mixed pup OK");
+        int[] counts=new int[3];int mutations=0;
+        for(int n=0;n<100;n++){counts[Coat.wildTier(n)]++;if(Coat.inherit(0,n)==2)mutations++;}
+        check(Arrays.equals(counts,new int[]{85,14,1})&&mutations==1,"tier weights");
+        var oldTag=golden.saveWithoutId(new CompoundTag());
+        oldTag.remove("traildogs:traits");oldTag.remove("traildogs:coat");oldTag.remove(Ability.KEY);
+        Coat.of(Breed.GOLDEN,0).skin().save(oldTag);
+        var older=type.create(l);older.load(oldTag);
+        check(Breed.of(older)==Breed.GOLDEN&&Coat.current(older)==Coat.of(Breed.GOLDEN,0)&&((Breed.Carrier)older).traildogs$traits()==0,"legacy");
+        check(older.getMaxHealth()==48,"legacy HP");
+        check(Ability.of(older)!=null && Ability.of(older).breed==Breed.GOLDEN,"legacy ability");
         var child=(Dog)golden.getBreedOffspring(l,tosa);
         NeoForge.EVENT_BUS.post(new BabyEntitySpawnEvent(golden,tosa,child));
         check((Breed.of(child)==Breed.GOLDEN||Breed.of(child)==Breed.TOSA)&&Breed.forSkin(child)==Breed.of(child),"pup");
-        log("taming, NBT reload, paper registration, reskin independence and pup inheritance OK");
-        var record=DogRespawnStorage.get(l).putData(older);
+        log("legacy, pup, 85/14/1 and mutation OK");
+        var record=DogRespawnStorage.get(l).putData(golden);
         Dog revived=record.respawn(l,player,mid.offset(10,0,-2));
-        check(Breed.of(revived)==Breed.GOLDEN&&Breed.forSkin(revived)==Breed.TOSA,"DTN revival");
+        check(Breed.of(revived)==Breed.GOLDEN&&Coat.current(revived)==Coat.current(golden),"DTN revival");
+        check(Ability.of(revived)==Ability.of(golden),"DTN revival ability");
+        check(((Breed.Carrier)revived).traildogs$traits()==((Breed.Carrier)golden).traildogs$traits(),"revival traits");
         check(revived.getMaxHealth()==golden.getMaxHealth(),"revival stats");
         revived.discard();
+
         Dog snow=picked.get(Breed.SAMOYED);
         check(hit(snow,l.damageSources().freeze())==0,"freeze");
         for(Breed b:Breed.values())if(b.id.endsWith("schnauzer"))
@@ -286,65 +484,132 @@ public final class Probe {
         zombie.setHealth(4);
         check(hit(zombie,l.damageSources().mobAttack(picked.get(Breed.DOBERMAN)))==8,"second strike");
         check(tosa.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE)>=.5,"tosa resistance");
+        double baseSnow=snow.getAttributeValue(Attributes.MOVEMENT_SPEED);
         var floor=snow.blockPosition().below();
         int ticks0=snow.tickCount;
         snow.tickCount=1000-(snow.getId()%10);
         l.setBlockAndUpdate(floor,Blocks.SNOW_BLOCK.defaultBlockState());
         NeoForge.EVENT_BUS.post(new EntityTickEvent.Post(snow));
-        check(snow.getAttributeValue(Attributes.MOVEMENT_SPEED)>.37,"snow acceleration");
+        check(Math.abs(snow.getAttributeValue(Attributes.MOVEMENT_SPEED)-baseSnow-.2*snow.getAttributeBaseValue(Attributes.MOVEMENT_SPEED)*(1+Nature.of(snow).speed*.01))<.001,"snow acceleration");
         l.setBlockAndUpdate(floor,Blocks.GRASS_BLOCK.defaultBlockState());
         NeoForge.EVENT_BUS.post(new EntityTickEvent.Post(snow));
-        check(snow.getAttributeValue(Attributes.MOVEMENT_SPEED)<.32,"snow speed reset");
+        check(Math.abs(snow.getAttributeValue(Attributes.MOVEMENT_SPEED)-baseSnow)<.001,"snow speed reset");
         snow.tickCount=ticks0;
         ticks0=golden.tickCount;golden.tickCount=1200-(golden.getId()%120);
         golden.setHealth(golden.getMaxHealth()-2);
         NeoForge.EVENT_BUS.post(new EntityTickEvent.Post(golden));
         check(golden.getHealth()==golden.getMaxHealth()-1,"heal");
         golden.setHealth(golden.getMaxHealth());golden.tickCount=ticks0;
+        var husky=picked.get(Breed.HUSKY);
+        check(hit(husky,l.damageSources().freeze())==0,"husky frost");
+        var speed=husky.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        int saved=husky.tickCount;
+        husky.tickCount=1000-husky.getId()%10;
+        var ice=husky.blockPosition().below();
+        l.setBlockAndUpdate(ice,Blocks.BLUE_ICE.defaultBlockState());
+        NeoForge.EVENT_BUS.post(new EntityTickEvent.Post(husky));
+        check(Math.abs(husky.getAttributeValue(Attributes.MOVEMENT_SPEED)-speed-.30*husky.getAttributeBaseValue(Attributes.MOVEMENT_SPEED)*(1+Nature.of(husky).speed*.01))<.001,"ice boost");
+        l.setBlockAndUpdate(ice,Blocks.GRASS_BLOCK.defaultBlockState());
+        NeoForge.EVENT_BUS.post(new EntityTickEvent.Post(husky));
+        check(Math.abs(husky.getAttributeValue(Attributes.MOVEMENT_SPEED)-speed)<.001,"ice reset");
+        husky.tickCount=saved;
+        check(hit(zombie,l.damageSources().mobAttack(picked.get(Breed.BORZOI)))==10,"borzoi finish");
+        zombie.setHealth(zombie.getMaxHealth());
+        check(hit(zombie,l.damageSources().mobAttack(picked.get(Breed.BORZOI)))==8,"borzoi initial");
+        var arrow=l.damageSources().arrow(EntityType.ARROW.create(l),EntityType.SKELETON.create(l));
+        float baseArrow=hit(golden,arrow),shibaArrow=hit(picked.get(Breed.SHIBA),arrow);
+        log("arrow "+baseArrow+" -> "+shibaArrow+" tag="+arrow.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE));
+        double shibaIncoming=1+Nature.of(picked.get(Breed.SHIBA)).taken*.01;
+        check(baseArrow>0 && Math.abs(shibaArrow-8*shibaIncoming*.6)<.001,"shiba projectile "+shibaArrow);
+        check(Math.abs(hit(picked.get(Breed.SHIBA),l.damageSources().mobAttack(zombie))-8*shibaIncoming)<.001,"shiba melee");
+        for(var breed:List.of(Breed.BEAGLE,Breed.BORDER_COLLIE)){
+            var effect=breed==Breed.BEAGLE?net.minecraft.world.effect.MobEffects.GLOWING:net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN;
+            var enemy=EntityType.ZOMBIE.create(l);
+            var attack=l.damageSources().mobAttack(picked.get(breed));
+            check(enemy.hurt(attack,2f)&&enemy.hasEffect(effect),"hit "+breed);
+            check(enemy.getEffect(effect).getDuration()==(breed==Breed.BEAGLE?100:60),"duration "+breed);
+            var cow=EntityType.COW.create(l);cow.hurt(attack,2f);check(!cow.hasEffect(effect),"passive "+breed);
+        }
         log("DTN respawn and all breed traits OK");
+        AbilityProbe.test(l,player,mid);
+        NatureProbe.test(l,player,mid,normal,mixed);
         black.tame(player);black.setNoAi(true);black.setAge(0);
         black.setGender(doggytalents.api.feature.DogGender.MALE);
-        black.moveTo(mid.getX()-8,mid.getY(),mid.getZ()+.5,0,0);
+        black.moveTo(mid.getX()-11,mid.getY(),mid.getZ()+.5,0,0);
         check(l.addFreshEntity(black),"black spawn");
         Dog gray=picked.get(Breed.GIANT_SCHNAUZER);
-        check(!Breed.isGrayGiant(black)&&Breed.isGrayGiant(gray)&&black.getMaxHealth()==gray.getMaxHealth(),"compare coats");
-        var g2=type.create(l);g2.tame(player);g2.setDogSkinData(gray.getSkinData().copy());
-        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER));player.setShiftKeyDown(true);
-        NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player,InteractionHand.MAIN_HAND,g2));
-        player.setShiftKeyDown(false);player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
-        check(Breed.of(g2)==Breed.GIANT_SCHNAUZER&&Breed.isGrayGiant(g2),"register gray");
-        Dog gc=type.create(l);
-        NeoForge.EVENT_BUS.post(new BabyEntitySpawnEvent(gray,g2,gc));
-        check(Breed.of(gc)==Breed.GIANT_SCHNAUZER&&Breed.isGrayGiant(gc),"gray pup");
-        log("gray skin registration, NBT, gray pup and identical HP OK");
-        snowEncounter(l);
+        check(Breed.isGrayGiant(gray),"gray");
+        for(Breed b:Breed.values())for(int k=0;k<3;k++){
+            var a=type.create(l);
+            a.setAge(0);if(b!=Breed.GOLDEN&&b!=Breed.SAMOYED&&b!=Breed.HUSKY)a.tame(player);
+            a.setNoAi(true);a.setGender(doggytalents.api.feature.DogGender.MALE);
+            b.assign(a,k);
+            if (b==Breed.HUSKY && k==2) AbilityProbe.give(a,Ability.BLIZZARD);
+            a.setHealth(a.getMaxHealth());
+            b.applyStats(a);b.applyStats(a);
+            checkStats(a,b,k);
+            Coat c=Coat.of(b,k);
+            int v=((Breed.Carrier)a).traildogs$traits();
+            check(v>0&&v<=1125&&Math.abs(Breed.sizeOffset(a))<=4,"traits");
+            a.setDogSkinData(Coat.of(b,(k+1)%3).skin());
+            a.setDogSkinData(null);a.setDogSkinData(doggytalents.common.entity.texture.DogSkinData.NULL);
+            check(Coat.current(a)==c,"locked "+c);
+            var tag=a.saveWithoutId(new CompoundTag());
+            tag.putFloat("Health",7f);
+            Coat.of(b,(k+1)%3).skin().save(tag);
+            Dog same=type.create(l);same.load(tag);
+            check(Coat.current(same)==c&&((Breed.Carrier)same).traildogs$traits()==v,"saved "+c);
+            check(Ability.of(same)!=null && Ability.of(same)==Ability.of(a),"saved ability "+c);
+            b.applyStats(same);checkStats(same,b,k);
+            check(same.getHealth()==7f,"wounds retained");
+            if(k==2&&b==Breed.GIANT_SCHNAUZER){
+                var r=DogRespawnStorage.get(l).putData(same).respawn(l,player,mid.offset(10,0,-2));
+                check(Coat.current(r)==c,"rare revival coat");
+                checkStats(r,b,2);r.discard();log("rare revival without stacking OK");
+            }
+            var puppy=type.create(l);NeoForge.EVENT_BUS.post(new BabyEntitySpawnEvent(a,same,puppy));
+            check(Ability.of(puppy)!=null && Ability.of(puppy).breed==b,"puppy ability "+c);
+            check(Breed.of(puppy)==b&&(Coat.current(puppy)==c||Coat.current(puppy).tier()==2),"inherit "+c);
+            checkStats(puppy,b,Coat.current(puppy).tier());
+            a.moveTo(mid.getX()-8+b.ordinal()*1.5,mid.getY(),mid.getZ()+7.5+k*1.55,0,0);
+            check(l.addFreshEntity(a),"model "+c);
+            gallery[b.ordinal()][k]=a;
+        }
+        log("36 coats locked, saved and inherited OK");
+        log("12 breeds, 36 coats: rare HP +6, ATK +1, armor +1, wounds and pups OK");
+        String[] habitats={"snowy_plains","cherry_grove","sunflower_plains","birch_forest","old_growth_birch_forest","meadow","snowy_taiga"};
+        Breed[] wanted={Breed.SAMOYED,Breed.SHIBA,Breed.BORZOI,Breed.BEAGLE,Breed.BEAGLE,Breed.BORDER_COLLIE,Breed.HUSKY};
+        for(int n=0;n<habitats.length;n++)encounter(l,habitats[n],wanted[n]);
+        log("NaturalSpawner 7 habitats OK");
         ready=true;
     }
-    private void snowEncounter(ServerLevel l) {
+    private void encounter(ServerLevel l,String habitat,Breed wanted) {
         var base=mid.offset(32,0,0);
         var cp=new net.minecraft.world.level.ChunkPos(base);
         var sky=l.registryAccess().registryOrThrow(Registries.BIOME)
-            .getHolderOrThrow(net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS);
+            .getHolderOrThrow(net.minecraft.resources.ResourceKey.create(Registries.BIOME,net.minecraft.resources.ResourceLocation.withDefaultNamespace(habitat)));
+        check(Breed.forBiome(sky)==wanted,"biome mapping "+habitat);
         var sec=l.getChunkAt(base).getSection(l.getSectionIndex(base.getY()));
         var pal=(PalettedContainer<Holder<Biome>>)sec.getBiomes();
         var prev=new ArrayList<Holder<Biome>>();
         for(int k=0;k<64;k++)prev.add(pal.getAndSet(k&3,k>>4,(k>>2)&3,sky));
         try {
             for(int x=-8;x<8;x++)for(int z=-8;z<8;z++)
-                l.setBlockAndUpdate(base.offset(x,-1,z),Blocks.SNOW_BLOCK.defaultBlockState());
+                l.setBlockAndUpdate(base.offset(x,-1,z),(wanted==Breed.SAMOYED||wanted==Breed.HUSKY?Blocks.SNOW_BLOCK:Blocks.GRASS_BLOCK).defaultBlockState());
             var rng=net.minecraft.util.RandomSource.create(170121L);
             int attempts=0;
             for(;attempts<400;attempts++){
                 net.minecraft.world.level.NaturalSpawner.spawnMobsForChunkGeneration(l,sky,cp,rng);
                 var list=l.getEntitiesOfClass(Dog.class,new net.minecraft.world.phys.AABB(base).inflate(9));
                 for(Dog d:list)if(l.getBiome(d.blockPosition()).is(sky.key())){
-                    check(!d.isTame() && Breed.of(d)==Breed.SAMOYED && Breed.forSkin(d)==Breed.SAMOYED,
+                    check(!d.isTame() && Breed.of(d)==wanted && Breed.forSkin(d)==wanted,
                         "natural spawner identity "+Breed.of(d));
-                    log("NaturalSpawner spawned a wild Samoyed on snow after "+(attempts+1)+" chunk rolls");
+                    log("NaturalSpawner "+habitat+" -> "+wanted+" after "+(attempts+1)+" chunk rolls");
+                    for(Dog wild:list)wild.discard();
                     return;
                 }
             }
-            throw new AssertionError("no natural snow encounter, light="+l.getRawBrightness(base,0)+" sky="+l.canSeeSky(base));
+            throw new AssertionError("no natural encounter in "+habitat+", light="+l.getRawBrightness(base,0)+" sky="+l.canSeeSky(base));
         }finally{
             for(int k=0;k<64;k++)pal.getAndSet(k&3,k>>4,(k>>2)&3,prev.get(k));
         }
@@ -433,7 +698,11 @@ public final class Probe {
             }
             if(mc.screen instanceof DemoIntroScreen)mc.setScreen(null);
             if(!ready||mc.level==null||mc.player==null||mc.getOverlay()!=null)return;
-            mc.options.hideGui=true;
+            mc.options.hideGui=false;
+            if(PORTRAITS){
+                mc.getToasts().clear();
+                if(frameIndex<30)mc.gui.getChat().clearMessages(false);
+            }
             ticks++;
             if(ticks==44){
                 int n=0;
@@ -445,9 +714,10 @@ public final class Probe {
                         "model "+i+" "+skin.getName()+" "+d.getSkinData().getHash());
                     check(Breed.forSkin(d)==Breed.values()[i],"skin order");
                     if(i==Breed.GIANT_SCHNAUZER.ordinal())check(Breed.isGrayGiant(d)&&skin.getName().contains("グレー"),"gray client "+skin.getName());
-                    if(ids.length==7){
+                    if(ids.length==12){
                         var model=skin.getCustomModel().getValue();
-                        check(model.hasDefaultScale() && model.getDefaultScale()>0 && model.getDefaultScale()<1,"scale "+i);
+                        check(model.hasDefaultScale(),"no scale "+i);
+                        checkModel(i,model.getDefaultScale());
                         check(d.getScale()==1f, "expected standard adult for measurement");
                         log("client "+Breed.values()[i]+" body/shadow scale="+model.getDefaultScale());
                     }
@@ -456,16 +726,72 @@ public final class Probe {
                 check(n==ids.length,"render count "+n);
                 log(n+" synchronized client models OK");
                 if(PORTRAITS){
-                    check(n==7,"portrait roster");
+                    check(n==12,"portrait roster");
                     log("demo player "+mc.player.getSkin().texture());
                     mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
                     mc.options.fov().set(32);
-                    frameIndex=0;change=10;return;
+                    frameIndex=12;change=22;return;
                 }
-                snap(mc,n==7?"seven":"six");
+                snap(mc,"twelve");
             }
             if(PORTRAITS){
-                if(frameIndex<0||posed!=frameIndex||++settle<24)return;
+                if(frameIndex<0||posed!=frameIndex||++settle<(frameIndex>=12&&frameIndex<30?19:27))return;
+                if(frameIndex>=12){
+                    int row=frameIndex-12;
+                    if(frameIndex>=34){
+                        if(!huskyEyesReady(mc,frameIndex)){
+                            check(settle<100,"husky blink pose "+frameIndex);
+                            return;
+                        }
+                        snap(mc,new String[]{"husky-three","husky-close","husky-rest"}[frameIndex-34]);
+                        if(frameIndex==36){
+                            log("Husky 3 coats, open and resting eyelids, close-up OK");
+                            log("PASS");mc.stop();return;
+                        }
+                        frameIndex++;change=frameIndex+10;settle=0;return;
+                    }
+                    if(frameIndex>=30){
+                        var focus=mc.crosshairPickEntity;
+                        snap(mc,new String[]{"normal","uncommon","wild-rare","paper-rare"}[frameIndex-30]);
+                        log("Jade "+frameIndex+" "+JadeProbe.title+" target="+mc.hitResult+" aim="+mc.player.getXRot());
+                        check(focus instanceof Dog,"dog focus "+focus);
+                        var d=(Dog)focus;
+                        boolean rare=frameIndex>=32;
+                        check(RareBonus.active(d)==rare,"rare focus "+d);
+                        check(JadeProbe.lastId==d.getId(),"Jade focus "+JadeProbe.lastId+" "+d.getId());
+                        String suffix="（レア）";
+                        check(JadeProbe.title.endsWith(suffix)==rare && !JadeProbe.title.contains("★") &&
+                            !JadeProbe.title.contains(suffix+suffix),"Jade title "+JadeProbe.title);
+                        if(frameIndex==32) check(JadeProbe.ability.contains("隠れ特性  吹雪"),"Jade details "+JadeProbe.ability);
+                        else check(JadeProbe.ability.isEmpty(),"unexpected details "+JadeProbe.ability);
+                        if(frameIndex<=32){
+                            snownee.jade.JadeClient.showDetails.setDown(frameIndex==31);
+                            check(paperLines==0,"paper initial");frameIndex++;change=frameIndex+10;settle=0;return;
+                        }
+                        check(JadeProbe.title.contains("コハク"+suffix),"named suffix "+JadeProbe.title);
+                        check(paperLines==1,"paper bonus lines "+paperLines);
+                        check(passiveLines==1,"paper passive "+passiveLines);
+                        Nature mood=Nature.fromId(d.getUUID());
+                        check(natureLine.equals("性格  "+mood.label+"  "+mood.stats) &&
+                            behaviorLine.equals("行動  "+mood.behavior),"personality paper "+natureLine+" "+behaviorLine);
+                        check(breedWidth>0 && breedWidth<=mc.gui.getChat().getWidth(),"breed line wraps "+breedWidth);
+                        log("Personality, behavior and breed line fit in the client chat OK");
+                        log("Ability sync, Jade details and paper description OK");
+                        log("Jade ordinary, uncommon, wild rare and named rare OK");
+                        log("rare client sync, wild focus, paper and custom name OK");
+                        mc.options.fov().set(30);frameIndex=34;change=44;settle=0;return;
+                    }
+                    if(frameIndex>=24){
+                        snap(mc,frameIndex==24?"new-five":"side-"+(frameIndex-18));
+                        if(frameIndex==24)mc.options.fov().set(36);
+                        if(frameIndex==29)mc.options.fov().set(54);
+                        frameIndex++;change=frameIndex+10;settle=0;return;
+                    }
+                    galleryCheck(mc,row);
+                    snap(mc,"coats-"+row);
+                    if(row==11){log("36 client models, traits, picker OK");log("36 scale ratios vs 1.4.0 OK");mc.options.fov().set(41);}
+                    frameIndex++;change=frameIndex+10;settle=0;return;
+                }
                 int group=frameIndex%4;
                 if(frameIndex<4){
                     int sample=settle-24;
@@ -501,13 +827,13 @@ public final class Probe {
             if(ticks==159)snap(mc,"rest");
             if(ticks==165)change=4;
             if(ticks==199)snap(mc,"side");
-            if(ids.length==7){
+            if(ids.length==12){
                 if(ticks==205){mc.options.fov().set(45);change=5;}
                 if(ticks==242)snap(mc,"block");
                 if(ticks==247){mc.options.fov().set(41);change=6;}
                 if(ticks==286)snap(mc,"pair");
             }
-            if(ticks>=(ids.length==7?303:216)){
+            if(ticks>=(ids.length==12?303:216)){
                 var loaded=net.neoforged.fml.ModList.get();
                 if(loaded.isLoaded("cutallsmp")||loaded.isLoaded("mineallsmp")){
                     check(loaded.isLoaded("cutallsmp")&&loaded.isLoaded("mineallsmp")&&!loaded.isLoaded("oreexcavation"),"harvest mod set");

@@ -1,22 +1,30 @@
 # Twilight60
 
-**[v2.11.0 差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/Twilight60-2.10.0-to-2.11.0-TrailDogs.zip)**　Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21
+**v2.12.0 ／ Trail Dogs 1.6.1**
 
-Trail Dogs 1.2.0 で、7犬種・8スキンにまばたき、耳の動き、首かしげ、走った後の息遣いを追加しました。飼い主が近くで骨を持つと反応します。ジャイアント・シュナウザーは黒とグレーから選べます。体格と能力値は従来どおりです。
+**[v2.12.0 差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-2.11.0-to-2.12.0-TrailDogs.zip)**　[MOD照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/SHA256SUMS.txt)
 
-| 今の環境 | 更新方法 |
-| --- | --- |
-| IC2入りの v2.10.0（54個版） | 下の手順で犬MODを1個交換 |
-| v2.9.0（53個版） | [IC2とCuriosの差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.10.0) で54個にしてから犬MODを交換 |
-| 新しいプロファイル | [v2.10.0の新規用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) をCurseForgeにインポートしてから犬MODを交換 |
-| すでに Trail Dogs 1.2.0 を導入済み | [照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/Twilight60-Check.html) で **54 / 54** なら作業不要 |
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 54個
 
-## v2.10.0 から更新する
+## 犬種が7種から12種に増えました
 
-1. ゲームを終了してプロファイルとワールドをバックアップします。[差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/Twilight60-2.10.0-to-2.11.0-TrailDogs.zip) はプロファイルの外で展開してください。
-2. プレイ用の `mods` から `trail-dogs-1.1.0-neoforge-1.21.1.jar` を外に退避します。
-3. 展開した `mods` 内の **`trail-dogs-1.2.0-neoforge-1.21.1.jar` だけ** をプレイ用の `mods` にコピーします。残り53個と設定はそのまま使えます。
-4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、プレイ用の `mods` を選びます。マルチプレイではホストと参加者の双方で **54 / 54** を確認します。
+- 柴犬、ボルゾイ、ビーグル、ボーダーコリー、シベリアンハスキーが仲間入り。12犬種が合計25のバイオームに分かれて出現します。体格を犬種別に調整し、ハスキーは3色とも丸い目にしました。
+- 各犬種に3つの毛色があります。野生では通常色85%、準レア14%、レア1%です。レア犬はJadeに「（レア）」と表示され、最大HP＋6、攻撃＋1、防御＋1の補正が付きます。
+- 1匹ごとに犬種固有の特性3種類から1つと、性格5種類から1つが決まります。性格によって行動と能力値が変わり、お座りや笛の指示が優先されます。
+- 12犬種は野生で仲間にするか、繁殖で迎えます。犬種と毛色は固定です。普通の狼から育てた犬は従来どおりで、12犬種への着せ替えはできません。
+
+**紙を持って右クリック**すると、仲間になる前でも性格や特性の効果が分かります。紙は消費しません。
+
+[出現場所・仲間にする方法・繁殖](TrailDogs/犬種と出現場所.txt)　[性格と全36特性の効果](TrailDogs/12犬種の特性.md)
+
+## v2.11.0 または v2.10.0 から更新する
+
+1. ゲームを終了し、プロファイルとワールドをバックアップします。[差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-2.11.0-to-2.12.0-TrailDogs.zip) をプロファイルの外で展開します。
+2. 遊ぶプロファイルの `mods` から、古い `trail-dogs-*.jar` を外へ移して保管します。v2.11.0 は 1.2.0、v2.10.0 は 1.1.0 が対象です。
+3. 展開した `mods` から **`trail-dogs-1.6.1-neoforge-1.21.1.jar` だけ**を入れます。ほかの53個と設定はそのままです。v2.10.0 からも直接更新できます。
+4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、遊ぶプロファイルの `mods` を選びます。ホストと参加者の両方で **「全54個のMODが一致しました」** と表示されたら完了です。すでに一致している場合は交換不要です。
+
+新規の場合は [v2.10.0 新規用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) をCurseForgeにインポートし、上の手順で更新します。v2.9.0 の53個版は先に [IC2とCuriosの差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.10.0) を適用してください。
 
 ## 53個版から v2.10.0 に更新する
 
@@ -37,7 +45,7 @@ JEIで `@ic2` を検索します。石炭を入れた Generator（発電機）�
 
 新規用ZIPには16個のMODを同梱し、CurseForgeから38個のMODとBSLを取得します。初回の取り込みにはインターネット接続が必要です。メモリ割当の目安は5120 MBです。初期設定は60fps上限、描画6チャンク、シェーダーオフです。
 
-どちらの方法でも、最後に上の「v2.10.0 から更新する」を実行します。
+どちらの方法でも、最後に上の「v2.11.0 または v2.10.0 から更新する」を実行します。
 
 ## 旧版と照合方法
 
@@ -62,21 +70,17 @@ v2.8.0の45個版を更新する場合は、[v2.9.0の手順](https://github.com
 
 建築物の原木や黒曜石も対象です。花崗岩、閃緑岩、安山岩と各磨き版は一括採掘から除外しています。拠点の修繕前にはオフを確認してください。建築メニューのMは従来どおり使えます。
 
-## 犬の追加要素
-
-[犬種ごとの出現場所・能力・操作](TrailDogs/犬種と出現場所.txt) を参照してください。成犬の見た目は実寸モデルの1.25倍です。旧版のシュナウザーはミニとして引き継ぎます。棒を持って飼い犬を右クリックし、スタイルのスキン一覧から Trail Dogs を探すと7犬種・8スキンを選べます。
-
 ## 開発
 
-犬MODと差分ZIPをビルドします。v2.10.0の新規用ZIPをリポジトリのルートに置いてください。旧45個版の `build_pack.py` を使う場合は [v2.8.0のソース](https://github.com/riku8085-code/Twilight60/tree/v2.8.0) を参照してください。
+犬MODと差分ZIPをビルドします。[v2.11.0 の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/Twilight60-2.10.0-to-2.11.0-TrailDogs.zip)をリポジトリのルートに置いてください。旧45個版の `build_pack.py` を使う場合は [v2.8.0のソース](https://github.com/riku8085-code/Twilight60/tree/v2.8.0) を参照してください。
 
-JDK 21、Python 3.10以降、Node.js、指定版のNeoForgeが入ったMinecraftフォルダーを使います。`--mods` は Doggy Talents Next 1.19.0 の入ったフォルダーです。
+リリースは Windows、JDK 25.0.4（`--release 21`）、Python 3.10、Node.js でビルドしました。プレイ時は Java 21 を使用します。`--mc` には指定版のNeoForgeを導入したMinecraftフォルダー、`--mods` には Doggy Talents Next 1.19.0 と Jade 15.10.5 のあるフォルダーを指定します。検証用の `--qa` では Dog Moods 1.0.0 も必要です。
 
 ```powershell
-python TrailDogs/build.py --mc "<librariesとversionsがあるフォルダー>" --jdk "<JDK21>" --mods "<modsフォルダー>"
-python updates/2.11.0/pack.py Twilight60-54-CurseForge.zip
+python TrailDogs/build.py --mc "<librariesとversionsがあるフォルダー>" --jdk "<JDK25>" --mods "<modsフォルダー>"
+python updates/2.12.0/pack.py Twilight60-2.10.0-to-2.11.0-TrailDogs.zip
 ```
 
-`TrailDogs/out` に犬MOD、`dist/2.11.0` に差分ZIP、照合ページ、チェックサムができます。[変更情報](updates/2.11.0/changes.json) に記録したSHA-256と照合します。`--qa` で生成される動作確認用MODをプレイ環境に入れないでください。
+`TrailDogs/out` に犬MOD、`dist/2.12.0` に差分ZIP、照合ページ、チェックサムができます。[変更情報](updates/2.12.0/changes.json) に記録したSHA-256と照合します。`--qa` で生成される動作確認用MODをプレイ環境に入れないでください。
 
 モデルは `TrailDogs/art`、犬種と描画の処理は `TrailDogs/src` にあります。StorageBox移植版のクレジットは [変更記録](pack/StorageBox-NOTICE.txt) と [ライセンス](pack/StorageBox-LICENSE.txt) にあります。

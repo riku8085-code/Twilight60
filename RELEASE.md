@@ -1,4 +1,34 @@
-# Twilight60 v2.11.0 ／ Trail Dogs 1.2.0
+# Twilight60 v2.12.0 ／ Trail Dogs 1.6.1
+
+**[v2.12.0 差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-2.11.0-to-2.12.0-TrailDogs.zip)**　[MOD照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/SHA256SUMS.txt)
+
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 54個
+
+## 犬種が7種から12種に増えました
+
+- 柴犬、ボルゾイ、ビーグル、ボーダーコリー、シベリアンハスキーが仲間入り。12犬種が合計25のバイオームに分かれて出現します。体格を犬種別に調整し、ハスキーは3色とも丸い目にしました。
+- 各犬種に3つの毛色があります。野生では通常色85%、準レア14%、レア1%です。レア犬はJadeに「（レア）」と表示され、最大HP＋6、攻撃＋1、防御＋1の補正が付きます。
+- 1匹ごとに犬種固有の特性3種類から1つと、性格5種類から1つが決まります。性格によって行動と能力値が変わり、お座りや笛の指示が優先されます。
+- 12犬種は野生で仲間にするか、繁殖で迎えます。犬種と毛色は固定です。普通の狼から育てた犬は従来どおりで、12犬種への着せ替えはできません。
+
+**紙を持って右クリック**すると、仲間になる前でも性格や特性の効果が分かります。紙は消費しません。
+
+[出現場所・仲間にする方法・繁殖](https://github.com/riku8085-code/Twilight60/blob/v2.12.0/TrailDogs/犬種と出現場所.txt)　[性格と全36特性の効果](https://github.com/riku8085-code/Twilight60/blob/v2.12.0/TrailDogs/12犬種の特性.md)
+
+## v2.11.0 または v2.10.0 から更新する
+
+1. ゲームを終了し、プロファイルとワールドをバックアップします。[差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-2.11.0-to-2.12.0-TrailDogs.zip) をプロファイルの外で展開します。
+2. 遊ぶプロファイルの `mods` から、古い `trail-dogs-*.jar` を外へ移して保管します。v2.11.0 は 1.2.0、v2.10.0 は 1.1.0 が対象です。
+3. 展開した `mods` から **`trail-dogs-1.6.1-neoforge-1.21.1.jar` だけ**を入れます。ほかの53個と設定はそのままです。v2.10.0 からも直接更新できます。
+4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、遊ぶプロファイルの `mods` を選びます。ホストと参加者の両方で **「全54個のMODが一致しました」** と表示されたら完了です。すでに一致している場合は交換不要です。
+
+新規の場合は [v2.10.0 新規用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) をCurseForgeにインポートし、上の手順で更新します。v2.9.0 の53個版は先に [IC2とCuriosの差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.10.0) を適用してください。
+
+別ワールドで12犬種の表示、繁殖、特性、性格、レア表示、ハスキーの目元を確認しました。ノート実機での更新と2台同時接続は未検証です。
+
+---
+
+## Twilight60 v2.11.0 ／ Trail Dogs 1.2.0
 
 **[v2.11.0 差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.11.0/Twilight60-2.10.0-to-2.11.0-TrailDogs.zip)**　Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21
 
