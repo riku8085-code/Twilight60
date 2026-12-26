@@ -101,6 +101,8 @@ public final class TrailDogs {
         Nature.incoming(e);
         if (e.getSource().getDirectEntity() instanceof Dog attacker && attacker != target) {
             Breed b = Breed.of(attacker);
+            if (b == Breed.WOLFDOG && target instanceof Enemy && attacker.level().isNight()
+                    && e.getSource().is(DamageTypes.MOB_ATTACK)) e.setAmount(e.getAmount()*1.20f);
             if (b == Breed.SHEPHERD && target instanceof Enemy) e.setAmount(e.getAmount() * 1.25f);
             if (b == Breed.DOBERMAN && target.getHealth() >= target.getMaxHealth())
                 e.setAmount(e.getAmount() * 1.50f);
@@ -109,6 +111,9 @@ public final class TrailDogs {
         }
         if (target instanceof Dog dog) {
             Breed b = Breed.of(dog);
+            if (b == Breed.DACHSHUND && e.getSource().getEntity() instanceof Enemy
+                    && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                    && !dog.level().canSeeSky(dog.blockPosition())) e.setAmount(e.getAmount()*.80f);
             if ((b == Breed.SAMOYED || b == Breed.HUSKY) && e.getSource().is(DamageTypes.FREEZE)) e.setCanceled(true);
             if (b == Breed.SHIBA && e.getSource().is(DamageTypeTags.IS_PROJECTILE)) e.setAmount(e.getAmount()*.60f);
             if ((b == Breed.SCHNAUZER || b == Breed.GIANT_SCHNAUZER) && e.getSource().is(DamageTypes.FALL)) e.setAmount(e.getAmount() * .25f);
@@ -179,6 +184,11 @@ public final class TrailDogs {
         if(rare)p.sendSystemMessage(Component.literal("レア補正  最大HP +"+RareBonus.HP
             +"   攻撃 +"+RareBonus.ATTACK+"   防御 +"+RareBonus.ARMOR).withStyle(ChatFormatting.GOLD));
         p.sendSystemMessage(Component.literal("犬種の特徴  "+b.trait));
+        if (b==Breed.WOLFDOG) {
+            p.sendSystemMessage(Component.literal((dog.isTame()?"絆補正":"仲間になると")+"  HP+4 攻撃+2 防御+1 移動+3%")
+                .withStyle(ChatFormatting.GOLD));
+            if(!dog.isTame())p.sendSystemMessage(Component.literal(WildWolfdog.HINT).withStyle(ChatFormatting.YELLOW));
+        }
         Ability ability=Ability.of(dog);
         if (ability!=null) {
             p.sendSystemMessage(ability.label().append(Component.literal("  "+ability.description)

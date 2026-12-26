@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// Filter only this dog's picker. The global atlas must still resolve all 36 saved hashes.
+// Filter only this dog's picker. The global atlas must still resolve all saved hashes.
 @Mixin(value=SkinView.class,remap=false)
 public abstract class SkinViewMixin {
     @Shadow Dog dog;

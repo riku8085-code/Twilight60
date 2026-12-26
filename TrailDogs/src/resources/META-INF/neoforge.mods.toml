@@ -3,9 +3,9 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="traildogs"
-version="1.6.1"
+version="1.8.0"
 displayName="Trail Dogs"
-description="""Twelve regional breeds, custom models and individual stats for Doggy Talents Next."""
+description="""Fourteen regional breeds, custom models and individual stats for Doggy Talents Next."""
 [[mixins]]
 config="traildogs.mixins.json"
 [[dependencies.traildogs]]

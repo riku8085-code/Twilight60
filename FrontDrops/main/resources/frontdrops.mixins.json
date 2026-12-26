@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.dropgather.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["CutAllHook", "MineAllHook", "ItemMerge"],
+  "injectors": {"defaultRequire": 1}
+}

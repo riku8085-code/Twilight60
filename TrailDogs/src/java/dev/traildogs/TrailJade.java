@@ -13,13 +13,20 @@ import snownee.jade.api.ui.IElementHelper;
 public final class TrailJade implements IWailaPlugin {
     private static final ResourceLocation SUFFIX=TrailDogs.key("rare_suffix");
     private static final ResourceLocation ABILITY=TrailDogs.key("ability");
+    private static final ResourceLocation WILD=TrailDogs.key("wild");
 
     @Override public void registerClient(IWailaClientRegistration registration) {
         registration.addTooltipCollectedCallback((box, accessor) -> {
             if (!(accessor instanceof EntityAccessor entity) || !(entity.getEntity() instanceof Dog dog)) return;
             if (RareBonus.active(dog)) appendSuffix(box.getTooltip());
+            Ability a=Ability.of(dog);
+            if(a!=null && a.breed==Breed.WOLFDOG && !dog.isTame()){
+                boolean hostile=dog.level().getDifficulty()!=net.minecraft.world.Difficulty.PEACEFUL;
+                String hint=dog.isAggressive()?"追跡中　視線を4秒切る":"しゃがんで骨か訓練おやつを持つ";
+                box.getTooltip().add(Component.literal((hostile?"野生・敵対　":"野生　")+hint)
+                    .withStyle(hostile?ChatFormatting.RED:ChatFormatting.YELLOW),WILD);
+            }
             if (entity.showDetails()) {
-                Ability a=Ability.of(dog);
                 if (a!=null) box.getTooltip().add(a.label(),ABILITY);
             }
         });

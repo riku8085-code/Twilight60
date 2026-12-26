@@ -40,7 +40,9 @@ const breeds={
  borzoi:['ボルゾイ','Borzoi','2c7087','ce9b61',1.10,'sunflower_plains'],
  beagle:['ビーグル','Beagle','2b8764','a65824',.83,'birch_forest old_growth_birch_forest'],
  border_collie:['ボーダーコリー','Border Collie','b12e3d','22222a',.96,'meadow'],
- husky:['シベリアンハスキー','Siberian Husky','365b96','596372',1,'snowy_taiga']
+ husky:['シベリアンハスキー','Siberian Husky','365b96','596372',1,'snowy_taiga'],
+ dachshund:['ミニチュアダックスフンド','Miniature Dachshund','158778','282224',.83,'swamp'],
+ wolfdog:['ウルフドッグ','Wolfdog','8d2e32','807971',1.04,'dark_forest stony_peaks']
 };
 const sections=['trunk','ruff','collar','head','jaw','eye-1','eye1','ear-1','ear1','tail','front-1','front1','back-1','back1'];
 function section(g){
@@ -71,7 +73,7 @@ function art(id,mode,gray=false,palette=null) {
    parts[i].dye=[night[i].color&255,day[i].color&255];
  const r=a.rig;
  const headY=r?r.hy:sit?16.57:17.02,headZ=r?r.hz:sit?3.79:8.71;
- const sleepHeight=r?(id.endsWith('schnauzer')?6.32:id==='tosa'?5.84:5.54):5.51;
+ const sleepHeight=r?(id.endsWith('schnauzer')?6.32:id==='dachshund'?6.43:id==='tosa'?5.84:5.54):5.51;
  const armY=r?r.sy:8.86;
  for(const o of a){
     const sec=section(o.group),bucket=names.indexOf(sec);
@@ -79,7 +81,7 @@ function art(id,mode,gray=false,palette=null) {
     if(rest && sec==='jaw' && (o.color>>16)>165 && ((o.color>>8)&255)<165)continue;
     if(rest){
        const b=o.b;
-       if(sec==='tail'||sec.startsWith('back'))b[11]-=3.25;
+       if(sec==='tail'||sec.startsWith('back'))b[11]-=id==='dachshund'?2.69:3.25;
        if(sec==='trunk'){b[10]=4.12+(b[10]-(r?(r.yf+r.hyb+2.29)/2:10.31))*.82;o.size[1]*=.82}
        if(sec==='ruff'||sec==='collar'){b[10]=4.25+(b[10]-(r?r.yf+.69:11.5))*.62;b[11]-=1.32;o.size[1]*=.67}
        if(sec.startsWith('front')){
@@ -104,6 +106,7 @@ function art(id,mode,gray=false,palette=null) {
  if(r){
    pivots[4]=[r.jaw[0],r.jaw[1]+hy-r.hy,r.jaw[2]+hz-r.hz];
    if(!rest)pivots[9]=r.tailBase;
+   if(rest && id==='dachshund')pivots[9]=[-1.51,3.91,-12.26];
    pivots[10]=[-r.xx,r.sy,r.zf];pivots[11]=[r.xx,r.sy,r.zf];
    pivots[12]=[-r.hh,r.hyb,r.hzb];pivots[13]=[r.hh,r.hyb,r.hzb];
    if(groups.some(g=>g.length===0)||a.some(o=>o.size.some(d=>!Number.isFinite(d)||d<=0)))

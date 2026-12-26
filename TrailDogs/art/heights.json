@@ -10,5 +10,7 @@
   "borzoi": [80,73],
   "beagle": [38,35],
   "border_collie": [53,49],
-  "husky": [57,53]
+  "husky": [57,53],
+  "dachshund": [21,19],
+  "wolfdog": [83,77]
 }

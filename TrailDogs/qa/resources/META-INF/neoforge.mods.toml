@@ -8,6 +8,6 @@ displayName="Trail Dogs isolated demo"
 [[dependencies.trailprobe]]
 modId="traildogs"
 type="required"
-versionRange="[1.6.1]"
+versionRange="[1.8.0]"
 ordering="AFTER"
 side="CLIENT"

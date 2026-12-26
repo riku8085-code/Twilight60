@@ -23,7 +23,7 @@ public final class TrailModel extends DogModel {
     private float size=1f;
     private int mode, dye=-1;
     private float time, blink, moving;
-    private boolean tame, close;
+    private boolean tame, close, hunting;
     private final java.util.WeakHashMap<Dog,Expression> expressions=new java.util.WeakHashMap<>();
     private Expression face;
 
@@ -36,10 +36,10 @@ public final class TrailModel extends DogModel {
         setAccessoryState(AccessoryState.SOME_WILL_FIT);
         this.breed=breed;
         upright=switch(breed){
-            case SHEPHERD, SAMOYED, DOBERMAN, SHIBA, HUSKY, BORDER_COLLIE -> true;
+            case SHEPHERD, SAMOYED, DOBERMAN, SHIBA, HUSKY, BORDER_COLLIE, WOLFDOG -> true;
             default -> false;
         };
-        earGain=upright?.65f:breed==Breed.TOSA?.54f:breed==Breed.GOLDEN||breed==Breed.BEAGLE?.7f:1f;
+        earGain=upright?.65f:breed==Breed.TOSA?.54f:breed==Breed.GOLDEN||breed==Breed.BEAGLE||breed==Breed.DACHSHUND?.7f:1f;
         tiltGain=breed==Breed.TOSA?.65f:breed==Breed.SCHNAUZER?1.12f:1f;
         browGain=breed==Breed.GIANT_SCHNAUZER||breed==Breed.SCHNAUZER?1:.66f;
         jawGain=breed==Breed.GOLDEN||breed==Breed.SAMOYED?.167f:.215f;
@@ -68,6 +68,7 @@ public final class TrailModel extends DogModel {
         face.update(dog,mode,moving,close);
         blink=face.eyes;
         tame=dog.isTame();
+        hunting=breed==Breed.WOLFDOG && !tame && mode==0 && dog.isAggressive();
         dye=-1;
         for (var a:dog.getAccessories())
             if(a.ofType(DoggyAccessoryTypes.COLLAR) && a instanceof DyeableAccessoryInstance c)
@@ -103,7 +104,7 @@ public final class TrailModel extends DogModel {
         s.translate(0,-1.5f,0);
         for(int i=0;i<q.length;i++) {
             if(i==2&&!tame)continue;
-            if(i==16&&face.pant<.04f)continue;
+            if(i==16&&(hunting||face.pant<.04f))continue;
             Section p=q[i];
             s.pushPose();
             switch(i) {
@@ -119,8 +120,8 @@ public final class TrailModel extends DogModel {
                         pivot(s,q[3],Mth.clamp(head.xRot-face.sniff,-.86f,.98f),
                             Mth.clamp(head.yRot,-1.48f,1.48f),Mth.clamp(realHead.zRot+head.zRot+face.tilt*tiltGain,-.83f,.83f));
                     }
-                    if(i==4)pivot(s,p,rest?-.22f:jawGain*face.pant,0,0);
-                    if(i==14||i==15)s.translate(0,-browGain*(i==14?face.left:face.right),0);
+                    if(i==4)pivot(s,p,rest?-.22f:hunting?.245f+.025f*Mth.sin(time*.48f):jawGain*face.pant,0,0);
+                    if(i==14||i==15)s.translate(0,(hunting?.005f:0)-browGain*(i==14?face.left:face.right),0);
                     if(i==16){
                         s.translate(0,p.y,.038f*(1-face.pant));
                         s.scale(1f,face.pant,1f);
@@ -135,7 +136,8 @@ public final class TrailModel extends DogModel {
                         float flop=Mth.sin(time*.58f)*(.018f+.105f*moving);
                         float lift=(i==7?face.earL:face.earR)*earGain;
                         int side=i==7?-1:1;
-                        if(upright)pivot(s,p,flop*.4f+lift*.48f,-side*lift*.8f,flick+side*(flop*.24f+lift*.65f));
+                        if(hunting)pivot(s,p,-.32f+flop*.35f,-side*.18f,-side*.22f+lift*.37f);
+                        else if(upright)pivot(s,p,flop*.4f+lift*.48f,-side*lift*.8f,flick+side*(flop*.24f+lift*.65f));
                         else pivot(s,p,flop-lift*.63f,0,flick+side*(flop*.55f+lift));
                     }
                 }

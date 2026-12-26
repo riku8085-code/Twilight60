@@ -19,6 +19,11 @@ public final class NatureGoals {
     public interface Host {void traildogs$attach(Dog dog,Nature mood);}
 
     public static void install(Dog dog,Nature mood,List<WrappedGoal> goals,List<WrappedGoal> targets){
+        if(Breed.of(dog)==Breed.WOLFDOG){
+            int i=0;
+            while(i<goals.size() && goals.get(i).getPriority()<=2)i++;
+            goals.add(i,new WrappedGoal(3,new WildWolfdog(dog)));
+        }
         if(mood==Nature.AFFECTIONATE)return; // uses the existing follow goal
         if(mood==Nature.LOYAL){
             targets.add(0,new WrappedGoal(0,new Protect(dog)));
@@ -83,7 +88,7 @@ public final class NatureGoals {
     }
 
     /** For new destinations, require loaded, dry ground and a complete navigable path. */
-    private static Path safePath(Dog d,BlockPos destination){
+    static Path safePath(Dog d,BlockPos destination){
         var l=d.level();
         if(!l.isLoaded(destination) || !d.getNavigation().isStableDestination(destination)
             || !l.getFluidState(destination).isEmpty() || !d.isWithinRestriction(destination)

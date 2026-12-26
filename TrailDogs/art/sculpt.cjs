@@ -21,7 +21,8 @@ const cut={
  doberman:  [3.12,11.1,12.14,7.88,3.23,18.64,8.43,1.51,1.80,12.24]
 };
 function sculpt(id,sit=false,gray=false,rest=false,palette=null){
- const f=field.markings(id,palette), long=f?.borzoi, soft=f?.collie||long||f?.husky;
+ const f=field.markings(id,palette), long=f?.borzoi, soft=f?.collie||long||f?.husky||f?.wolf;
+ const low=f?.dach;
  const select=name=>{group=name};
  const giant=id==='giant_schnauzer', kind=giant?'schnauzer':id;
  const go=id==='golden',sh=id==='shepherd',sn=kind==='schnauzer',sa=id==='samoyed',to=id==='tosa',db=id==='doberman';
@@ -29,10 +30,10 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
  const [coat,lit,mid,deep,bib,pale,shade,bridge,cream,ear]=(f?f.pigments:gray?silver:pigments[kind]).split(' ');
  const [w,hip,withers,rib,wide,level,nz,nw,fore,baseY]=f?f.def.cut:cut[id];
  const hairy=sa||go||sn||soft, sleek=db||to, sides=[-1,1], out=[];
- const zf=sit?2.62:6.08,zb=sit?-3.82:f?f.def.hipZ:sh?-6.84:giant?-5.93:sn?-5.37:-6.18;
- const yb=sit?3.79:hip,yf=withers-(sit?.23:0);
- const hy=level-(sit?.47:0), hz=zf+(sit?1.17:2.63)+(long?.62:db?.08:sh?.51:sa?-.28:0);
- const tailBase=[sit?-1.51:0,sit?3.91:baseY,sit?-4.94:zb-.95];
+ const zf=sit?2.62:6.08,zb=sit?(low?-8.45:-3.82):f?f.def.hipZ:sh?-6.84:giant?-5.93:sn?-5.37:-6.18;
+ const yb=sit?3.79:hip,yf=withers-(sit?(f?.wolf?1.03:.23):0);
+ const hy=level-(sit?(f?.wolf?1.27:.47):0), hz=zf+(sit?1.17:2.63)+(long?.62:f?.wolf?(rest?2.21:sit?.88:1.49):low?.46:db?.08:sh?.51:sa?-.28:0);
+ const tailBase=[sit?-1.51:0,sit?3.91:baseY,sit?(low?zb-1.12:-4.94):zb-.95];
  const spineLen=Math.hypot(zf-zb,yf-yb);
  const axis=joint(I,0,(yb+yf)*.5,(zf+zb)*.5,-Math.atan2(yf-yb,zf-zb));
  let group='trunk';
@@ -74,7 +75,7 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
  B(coat,0,-.24,-L*.41,w*1.8,h*1.57,L*.41,.06);
  B(mid,0,h*.53,-L*.43,w*1.62,h*.86,L*.38,.11);
  B(coat,0,0,-L*.548,w*1.41,rib*.68,2.10);
- const tuck=long?2.79:db?2.12:sh?1.19:to?1.06:.61;
+ const tuck=long?2.79:f?.wolf?1.55:db?2.12:sh?1.19:to?1.06:.61;
  B(coat,0,-h*.38+tuck*.59,-L*.175,w*1.61,h*1.32,L*.55,.18*tuck);
  B(hairy?bib:deep,0,-h*.81+tuck,-L*.115,w*1.31,1.53,L*.59,.23*tuck);
  if(f)field.saddle(f,B,w,h,L);
@@ -145,7 +146,7 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
  }
  for(const s of sides){
     if(f){
-       const chestLength=long?4.88:f.collie?5.55:4.11;
+       const chestLength=long?4.88:f.collie?5.55:f.wolf?5.10:4.11;
        if(s===1)C(bib,0,-1.92,3.67,w*1.66,4.87,1.27,-.14);
        if(s===1)C(pale,0,-2.56,4.13,w*1.25,4.06,.86,-.15);
        if(soft)for(let j=0;j<5;j++){
@@ -212,12 +213,12 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
    if(sn||sa)for(const s of sides)P(bib,s*width*.34,-.12,.81,.81,1.03,1.72,.41,0,.104*s);
  }
  const xx=f?f.def.stance:to?2.75:db?2.06:giant?2.38:sn?2.18:2.37, hh=f?f.def.stance:to?2.76:db?2.05:giant?2.42:sn?2.22:2.38;
- const sy=yf-1.92,hyb=sit?3.48:yb-2.29, hzb=sit?-2.72:zb+.38;
+ const sy=yf-(low?1.31:1.92),hyb=sit?3.48:yb-(low?1.57:2.29), hzb=sit?(low?zb+.84:-2.72):zb+.38;
  for(const s of sides){
    group='haunch'+s;
    const x=s*(sit?hh+.54:hh),thick=fore*(db?1.56:sh?1.61:1.55);
    const seat=joint(I,x,hyb,hzb,sit?-.42:-.29),R=on(seat);
-   const hu=sit?5.04:6.51;
+   const hu=sit?5.04:low?5.15:f?.wolf?7.01:6.51;
    R(coat,0,.43,.05,thick,hu,4.62);
    R(mid,s*.24,1.28,.45,thick*.91,hu*.84,3.92,-.04);
    R(lit,s*.43,1.99,.23,thick*.80,hu*.55,3.67,.12);
@@ -232,12 +233,13 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
      if(sa||go)for(let k=0;k<3;k++)lock(seat,sa?mid:'f9c57c',bib,s*(.23+.46*k),1.18,-2.81+.25*k,1.11,(sit?3.02:4.61)-.56*k,1.47,sit?1.02:.37,0,s*(sit?.253:.051));
    }
    if(sit){
-     F(coat,x,1.58,-2.42,thick*.89,2.71,4.37);
-     F(db?bib:hairy?bib:lit,x,1.19,-1.63,thick*.73,2.09,3.66);
-     foot(joint(I,x+.092*s,1.13,-.48,0,s*.13),true);
+     const shift=low?hzb+2.72:0;
+     F(coat,x,1.58,-2.42+shift,thick*.89,2.71,4.37);
+     F(db||low?bib:hairy?bib:lit,x,1.19,-1.63+shift,thick*.73,2.09,3.66);
+     foot(joint(I,x+.092*s,1.13,-.48+shift,0,s*.13),true);
    }else{
-     const knee=zb+(sh?2.02:db?1.62:1.29), hk=zb-(sh?1.84:db?1.34:.86);
-     const legY=hyb*.73, ankle=long?4.16:sh?3.43:db?3.91:3.22;
+     const knee=zb+(sh?2.02:f?.wolf?1.85:db?1.62:1.29), hk=zb-(sh?1.84:f?.wolf?1.56:db?1.34:.86);
+     const legY=hyb*.73, ankle=long?4.16:f?.wolf?4.71:low?2.41:sh?3.43:db?3.91:3.22;
      beam(I,coat,[x,hyb,zb],[x,legY,knee],fore*1.25,3.51,.76);
      beam(I,db?shade:mid,[x,legY,knee],[x,ankle,hk],fore*1.03,fore*1.17,.92);
      beam(I,db?bib:lit,[x-s*.097,legY-.72,knee+.33],[x,ankle-.21,hk+.57],fore*.91,fore*.76,.52);
@@ -248,6 +250,17 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
    }
    group='shoulder'+s;
    const P=on(joint(I,s*xx,sy,zf));
+   if(low){
+     P(coat,0,.27,0,fore*1.38,4.65,3.52,.157);
+     P(lit,s*.65,.81,.12,fore*.85,3.22,2.72,.16);
+     P(coat,s*.28,-.38,-.17,fore*1.23,3.8,3.14,.19);
+     group='foreleg'+s;
+     P(bib,0,-2.29,.08,fore*1.12,2.67,2.38,-.13);
+     P(pale,s*.19,-2.97,.54,fore*.79,2.09,1.87,-.21);
+     group='paw'+s;
+     foot(joint(I,s*(xx+.13),1.13,zf+.64,0,s*.17),false);
+     continue;
+   }
    P(coat,0,.13,0,fore*1.37,5.44,3.55,.204);
    P(mid,s*.35,.31,.07,fore*1.16,4.86,3.04,.148);
    P(lit,s*.71,.95,.18,fore*.83,3.45,2.63,.183);
@@ -504,7 +517,7 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
  group='head';
  const noseY=long?-.91:go?-.70:sa?-.62:to?-.73:db?-.91:sh?-.77:-.68;
  const upper=f?bridge:go?'f9c772':sa?'fffdfa':sh?'3c3536':to?'603d37':db?'26252c':'a1a4a6';
- const lip=f?'362328':gray?'363338':to?'2b2024':db||sh?'201c20':'4d2923';
+ const lip=f?.wolf?'211a20':f?'362328':gray?'363338':to?'2b2024':db||sh?'201c20':'4d2923';
  const length=nz-3.1;
  // Graduated bridge with distinct stop, covered smile corners and lip pigment.
  if(long){
@@ -532,14 +545,26 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
    const cheek=sa?'fffdf2':go?'ffe2a0':sh?'463938':sn?bib:to?'573936':cream;
    const tipColor=f?pale:sh?'54403b':go?'ffe8b8':sa?'fffcf7':sn?pale:db?'cb6b34':'4c3332';
    if(!gray){
-     H(lip,s*(nw+.19),-1.73,4.24,.58,.64,2.51,.337,s*-.19);
-     H(lip,s*(nw+.011),-2.22,nz-length*.414,.44,.67,length*.74,.118,-s*.044);
+     H(lip,s*(nw+.19),f?.wolf?-2.23:-1.73,4.24,.58,.64,2.51,f?.wolf?.015:.337,s*-.19);
+     H(lip,s*(nw+.011),-2.22,nz-length*.414,.44,.67,length*.74,f?.wolf?.014:.118,-s*.044);
    }
    H(sh?'53403a':go?'fac87a':to?bridge:sa?lit:cream,s*(nw-.094),-1.13,4.19,1.07,1.24,2.28,.216,-s*.235);
    H(cheek,s*nw*.729,noseY-.73,nz-length*.5,nw*.82,1.48,length*.77,.126,-s*.095,-s*.073);
    H(tipColor,s*nw*.568,noseY-1.03,nz-.69,nw*1.07,1.21,1.97,.032,-s*.03,.134*s);
    H(tipColor,s*nw*.419,noseY-1.28,nz+.12,nw*.72,.82,.66,.021,0,s*.155);
    if(!gray)H(lip,s*nw*.56,-2.41,nz-.218,nw*.86,.24,.83,.063,0,s*.14);
+   if(f?.wolf){
+      H(shade,s*.61,-.17,5.16,1.35,1.04,3.43,.16,-s*.065);
+      H(coat,s*.89,-.49,6.94,1.33,.93,2.72,.084,-s*.097);
+      H(cream,s*1.83,-1.34,4.64,1.11,1.39,2.95,.12,-s*.16);
+      H(cream,s*1.87,-1.66,5.82,.69,.83,2.12,-.08,-s*.054);
+      H('393033',s*1.69,-1.55,7.51,.56,.79,1.61,-.17,-s*.098);
+      // Upper canine stays fixed as the lower jaw opens.
+      H('d3bda0',s*1.73,-2.31,nz-.27,.58,.49,.72,.08,0,-s*.12);
+      H('f3e1c2',s*1.69,-2.64,nz-.29,.48,.37,.56,.09,0,-s*.12);
+      H('fff2d7',s*1.63,-2.93,nz-.34,.32,.32,.39,.17,0,-s*.15);
+      H('fff6df',s*1.57,-3.17,nz-.42,.16,.23,.21,.24,0,-s*.16);
+   }
    if(gray){
       // A low, parted moustache. Its longest ends overlap the sides of the chin.
       for(let j=0;j<6;j++){
@@ -573,7 +598,7 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
       H('8c4a34',s*2.79,-.82,4.42,1.24,1.05,1.86,.17,-.136*s,.24*s);
    }
  }
- const noseWidth=f?long?1.99:f.beagle?2.69:f.shiba?2.24:2.36:to?3.34:db?2.34:sh?2.47:sn?2.83:sa?2.53:2.76;
+ const noseWidth=f?long?1.99:f.beagle?2.69:f.shiba?2.24:f.wolf?2.93:2.36:to?3.34:db?2.34:sh?2.47:sn?2.83:sa?2.53:2.76;
  const noseBox=on(joint(head,0,noseY,nz+.19));
  const N=(...args)=>{noseBox(...args).nose=true};
  N('34282a',0,.02,0,noseWidth,1.27,1.13);
@@ -593,7 +618,7 @@ function sculpt(id,sit=false,gray=false,rest=false,palette=null){
  const J=on(jaw);
  J(sh?shade:to?deep:db?shade:sn?bib:cream,0,-.44,length*.336,nw*1.802,1.17,length*.874);
  J(f?pale:sa?pale:go?'ffdf9c':sh?'69534a':to?'603931':db?cream:sn?bib:lit,0,-.52,length*.562,nw*1.63,.93,length*.704);
- J(smiling?pale:sh?'9c7152':to?'543636':db?'d4773b':'eeeeea',0,-.65,length*.76,nw*1.29,.659,length*.424);
+ J(smiling||low||f?.wolf?pale:sh?'9c7152':to?'543636':db?'d4773b':'eeeeea',0,-.65,length*.76,nw*1.29,.659,length*.424);
  if(!gray){
    J(lip,0,-.12,length*.58,nw*1.82,.492,length*.721);
    J('352225',0,-.182,length*.822,nw*1.52,.38,length*.315);

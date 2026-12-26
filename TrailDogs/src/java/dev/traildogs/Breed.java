@@ -24,7 +24,9 @@ public enum Breed {
     BORZOI("ボルゾイ", 6, 3, 1, 28, 0, "残りHPが半分以下の敵に追撃＋25%"),
     BEAGLE("ビーグル", 5, 1, 2, 14, 5, "攻撃したモンスターを5秒間発光させる"),
     BORDER_COLLIE("ボーダーコリー", 6, 2, 2, 21, 5, "攻撃したモンスターを3秒間減速させる"),
-    HUSKY("シベリアンハスキー", 9, 3, 2, 13, 15, "凍結ダメージ無効・氷上で加速");
+    HUSKY("シベリアンハスキー", 9, 3, 2, 13, 15, "凍結ダメージ無効・氷上で加速"),
+    DACHSHUND("ミニチュアダックスフンド", 4, 1, 2, 12, 5, "空が見えない場所でモンスターからの被ダメージ−20%"),
+    WOLFDOG("ウルフドッグ", 10, 4, 2, 17, 15, "夜間はモンスターへの与ダメージ＋20%");
 
     public static final String KEY = "traildogs:breed";
     public interface Carrier {
@@ -72,6 +74,8 @@ public enum Breed {
             case "beagle" -> BEAGLE;
             case "border_collie" -> BORDER_COLLIE;
             case "husky" -> HUSKY;
+            case "dachshund" -> DACHSHUND;
+            case "wolfdog" -> WOLFDOG;
             default -> null;
         };
     }
@@ -117,10 +121,18 @@ public enum Breed {
 
     // Stable modifier IDs keep upgrades from stacking, without replacing DTN level/talent bonuses.
     public void applyStats(Dog dog) {
-        mod(dog, Attributes.MAX_HEALTH, hp+hpOffset(dog), false);
-        mod(dog, Attributes.ATTACK_DAMAGE, attack+attackOffset(dog), false);
-        mod(dog, Attributes.ARMOR, armor, false);
-        mod(dog, Attributes.MOVEMENT_SPEED, (speed+speedOffset(dog)) / 100.0, true);
+        applyStats(dog,false);
+    }
+
+    public void applyStats(Dog dog,boolean readingHealth) {
+        boolean bonded=this==WOLFDOG && dog.isTame();
+        // LivingEntity clamps the saved HP before TamableAnimal reads the owner.
+        // Reserve only that capacity during read. The return hook sets the actual cap.
+        boolean reserve=bonded || this==WOLFDOG && readingHealth;
+        mod(dog, Attributes.MAX_HEALTH, hp+hpOffset(dog)+(reserve?4:0), false);
+        mod(dog, Attributes.ATTACK_DAMAGE, attack+attackOffset(dog)+(bonded?2:0), false);
+        mod(dog, Attributes.ARMOR, armor+(bonded?1:0), false);
+        mod(dog, Attributes.MOVEMENT_SPEED, (speed+speedOffset(dog)+(bonded?3:0)) / 100.0, true);
         mod(dog, Attributes.KNOCKBACK_RESISTANCE, resistance / 100.0, false);
         RareBonus.apply(dog);
         Nature.apply(dog);

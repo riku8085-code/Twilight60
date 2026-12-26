@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="frontdrops"
+version="1.0.0"
+displayName="Front Drops"
+description="""Gather drops from a CutAll or MineAll chain in front of the player."""
+
+[[mixins]]
+config="frontdrops.mixins.json"
+[[dependencies.frontdrops]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.frontdrops]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.frontdrops]]
+modId="cutallsmp"
+type="required"
+versionRange="[2.5.2]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.frontdrops]]
+modId="mineallsmp"
+type="required"
+versionRange="[2.6.6,2.6.8)"
+ordering="AFTER"
+side="BOTH"

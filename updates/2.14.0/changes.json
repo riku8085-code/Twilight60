@@ -1,0 +1,18 @@
+{
+  "from": "2.13.0",
+  "to": "2.14.0",
+  "remove": {
+    "file": "trail-dogs-1.6.1-neoforge-1.21.1.jar",
+    "sha256": "d5f4b3de0af1b007d2b914465208088e757886d1451745d06b443f8fc22254e2"
+  },
+  "install": [
+    {
+      "file": "trail-dogs-1.8.0-neoforge-1.21.1.jar",
+      "sha256": "a2eed6a3b2a867554f2ed151bee5a7207efad54df9314103dfc997419b0170c1"
+    },
+    {
+      "file": "front-drops-1.0.0-neoforge-1.21.1.jar",
+      "sha256": "91b709efd81b65c81a3da492aa44694b71faabbf785cb0ce3fe172bb5513947c"
+    }
+  ]
+}

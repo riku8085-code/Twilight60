@@ -8,6 +8,12 @@ import dev.traildogs.Coat;
 import doggytalents.common.entity.texture.DogSkinData;
 import net.minecraft.network.syncher.*;
 import doggytalents.common.entity.Dog;
+import dev.traildogs.WildWolfdog;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraft.nbt.CompoundTag;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -35,7 +41,20 @@ public abstract class BreedSaveMixin implements Breed.Carrier {
     @Inject(method="setTame",at=@At("RETURN"))
     private void traildogs$refresh(boolean tame,boolean apply,CallbackInfo ci){
         Dog dog=(Dog)(Object)this;
-        if(!dog.level().isClientSide && traildogs$breed!=null) Nature.apply(dog);
+        if(dog.level().isClientSide || traildogs$breed==null)return;
+        if(traildogs$breed==Breed.WOLFDOG){
+            if(tame)WildWolfdog.disengage(dog);
+            traildogs$breed.applyStats(dog);
+        }else Nature.apply(dog);
+    }
+
+    @Inject(method="handleTameDogIfNotTamed",at=@At("HEAD"),cancellable=true)
+    private void traildogs$offer(Player player,ItemStack food,InteractionHand hand,CallbackInfoReturnable<InteractionResult> ci){
+        Dog dog=(Dog)(Object)this;
+        if(!dog.isTame() && !dog.level().isClientSide && traildogs$breed==Breed.WOLFDOG && WildWolfdog.bait(food)){
+            WildWolfdog.offer(dog,player,food);
+            ci.setReturnValue(InteractionResult.SUCCESS);
+        }
     }
 
     @Override public Breed traildogs$getBreed() { return traildogs$breed; }
@@ -106,12 +125,17 @@ public abstract class BreedSaveMixin implements Breed.Carrier {
             long next=tag.getLong(Ability.READY);
             if (next>now) traildogs$next=Math.min(next,now+20L*ability.cooldown);
         }
-        if(b!=null)b.applyStats(dog);
+        if(b!=null)b.applyStats(dog,true);
     }
     @Inject(method="readAdditionalSaveData",at=@At("RETURN"))
     private void traildogs$restore(CompoundTag tag,CallbackInfo ci){
         Dog dog=(Dog)(Object)this;
-        if(!dog.level().isClientSide) Nature.apply(dog);
+        if(!dog.level().isClientSide){
+            if(traildogs$breed==Breed.WOLFDOG){
+                traildogs$breed.applyStats(dog);
+                if(dog.getHealth()>dog.getMaxHealth())dog.setHealth(dog.getMaxHealth());
+            }else Nature.apply(dog);
+        }
         if(!dog.level().isClientSide&&traildogs$locked!=null&&Coat.current(dog)!=traildogs$locked)
             dog.setDogSkinData(traildogs$locked.skin());
     }

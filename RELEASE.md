@@ -1,3 +1,37 @@
+# Twilight60 v2.14.0 ／ Trail Dogs 1.8.0・Front Drops 1.0.0
+
+**[55個 → 56個の差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/Twilight60-2.13.0-to-2.14.0.zip)**　[56個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/SHA256SUMS.txt)
+
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 56個
+
+## 55個版から更新する
+
+1. ゲームを終了し、プロファイルとワールドをバックアップします。差分ZIPをプロファイルの外に展開します。
+2. 遊ぶプロファイルの `mods` から **`trail-dogs-1.6.1-neoforge-1.21.1.jar` を外に退避**します。先に1.7.0を導入した場合は1.7.0を退避します。Doggy Talents Nextは残します。
+3. 展開先の `mods` にある **2個のJAR** をプレイ用の `mods` にコピーします。ほかの54個と設定はそのまま使います。
+4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、プレイ用の `mods` を選びます。ホストと参加者の全員に **「全56個のMODが一致しました」** と表示されれば完了です。
+
+| 変更 | 対象ファイル |
+| --- | --- |
+| 入れ替え | `trail-dogs-1.8.0-neoforge-1.21.1.jar` |
+| 追加 | `front-drops-1.0.0-neoforge-1.21.1.jar` |
+
+## 今回の変更
+
+- **一括破壊**　Front Drops 1.0.0で、F6の一括伐採とF7の一括採掘のドロップが足元の約1ブロック前に集まります。単独で壊したブロック、以前から落ちていたアイテム、経験値はそのままです。
+- **ミニチュアダックスフンド**　沼地の水辺にある草地で出会えます。空が見えない洞窟や屋根の下では、モンスターから受けるダメージが20%減ります。
+- **ウルフドッグ**　暗い森や石だらけの山頂に出現します。野生では先回りや側面からの攻撃を狙います。見つかる前から骨を持ってしゃがみ、1秒以上あけて3本与えると仲間になります。仲間になると絆補正で最大HP＋4、攻撃＋2、防御＋1、移動速度＋3%が付きます。
+
+[一括破壊の使い方](https://github.com/riku8085-code/Twilight60/blob/v2.14.0/FrontDrops/一括破壊の使い方.txt)　[14犬種の出現場所と繁殖](https://github.com/riku8085-code/Twilight60/blob/v2.14.0/TrailDogs/犬種と出現場所.txt)　[性格と全42特性](https://github.com/riku8085-code/Twilight60/blob/v2.14.0/TrailDogs/14犬種の特性.md)
+
+## 54個版以前からの更新
+
+Warp Pipesが入っていない v2.12.0 は、先に [55個版の差分](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/Twilight60-2.12.0-to-2.13.0-WarpPipes.zip) を適用します。v2.10.0 と v2.11.0 はその前に [v2.12.0 の差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.12.0) を適用します。新規の場合は [v2.10.0 新規用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) をCurseForgeにインポートしてから順に更新してください。
+
+別ワールドで一括破壊時のドロップ集約、14犬種の出現設定と42種類の外見、ウルフドッグの追跡・噛みつき・手なずけを確認しました。ノート実機との2台同時接続は未検証です。
+
+---
+
 # Twilight60 v2.13.0 ／ Warp Pipes 1.0.0
 
 **[54個 → 55個の差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/Twilight60-2.12.0-to-2.13.0-WarpPipes.zip)**　[55個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.13.0/SHA256SUMS.txt)

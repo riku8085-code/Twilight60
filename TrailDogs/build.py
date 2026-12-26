@@ -2,11 +2,11 @@
 import argparse, hashlib, json, os, shutil, struct, subprocess, tempfile, zipfile
 from pathlib import Path
 
-VERSION='1.6.1'
+VERSION='1.8.0'
 # Apply each row's multiplier once to the sizes shipped in 1.4.0.
 BASELINE=1.25
-TOP_ROW=('schnauzer','beagle','shiba','border_collie','husky','samoyed')
-BOTTOM_ROW=('golden','shepherd','giant_schnauzer','doberman','tosa','borzoi')
+TOP_ROW=('schnauzer','beagle','shiba','border_collie','husky','samoyed','dachshund')
+BOTTOM_ROW=('golden','shepherd','giant_schnauzer','doberman','tosa','borzoi','wolfdog')
 SIZE_CHANGE={**dict.fromkeys(TOP_ROW,1.25), **dict.fromkeys(BOTTOM_ROW,1.10)}
 DTN='DoggyTalentsNext-1.21.1-1.19.0.jar'
 DTN_SHA256='2ce6753c4fd9d1e0a0ab725503f26bbe2c78b1b60677be991a35eab64e43d7e1'
@@ -26,8 +26,8 @@ def assign_scale(main):
     src=main/'java/dev/traildogs'
     heights = json.loads((base/'art/heights.json').read_bytes())
     skins=json.loads((assets/'skins.json').read_bytes())['dog_skins']
-    assert len(TOP_ROW)==len(BOTTOM_ROW)==6 and set(SIZE_CHANGE)==set(heights)
-    assert len(heights)==12 and len(skins)==3*len(heights) and {s['use_model'].split(':')[1] for s in skins}=={f.stem for f in (assets/'models').glob('*.mesh')}
+    assert len(TOP_ROW)==len(BOTTOM_ROW)==7 and set(SIZE_CHANGE)==set(heights)
+    assert len(heights)==14 and len(skins)==3*len(heights) and {s['use_model'].split(':')[1] for s in skins}=={f.stem for f in (assets/'models').glob('*.mesh')}
     assert shoulder(assets/'models/giant_schnauzer.mesh')==shoulder(assets/'models/giant_schnauzer_gray.mesh')
     cases=[]
     for breed,(male,female) in heights.items():

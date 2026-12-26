@@ -23,10 +23,10 @@ final class AbilityEffects {
         return a!=null && a.breed==Breed.of(dog) ? a : null;
     }
 
-    private static boolean packMate(Dog dog) {
+    private static java.util.List<Dog> packMates(Dog dog) {
         var owner=dog.getOwnerUUID();
-        return owner!=null && !dog.level().getEntitiesOfClass(Dog.class,dog.getBoundingBox().inflate(8),
-            d->d!=dog && d.distanceToSqr(dog)<=64 && owner.equals(d.getOwnerUUID()) && active(d)!=null).isEmpty();
+        return owner==null ? java.util.List.of() : dog.level().getEntitiesOfClass(Dog.class,dog.getBoundingBox().inflate(8),
+            d->d!=dog && d.distanceToSqr(dog)<=64 && owner.equals(d.getOwnerUUID()) && active(d)!=null);
     }
 
     static void before(LivingIncomingDamageEvent e) {
@@ -50,7 +50,9 @@ final class AbilityEffects {
                 case TRACK -> target.hasEffect(MobEffects.GLOWING)?1.15f:1;
                 case HERD -> target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)?1.15f:1;
                 case ICE_FANG -> TrailDogs.onTrail(d,true)?1.25f:1;
-                case PACK -> packMate(d)?1.15f:1;
+                case PACK -> !packMates(d).isEmpty()?1.15f:1;
+                case BURROW_HUNTER -> d.getY()<d.level().getSeaLevel()?1.20f:1;
+                case BLOOD_TRAIL -> target.getHealth()<target.getMaxHealth()?1.12f:1;
                 default -> 1;
             };
             if (factor!=1) e.setAmount(e.getAmount()*factor);
@@ -69,6 +71,7 @@ final class AbilityEffects {
                 case HOMING -> d.getOwner()!=null && d.distanceToSqr(d.getOwner())>=64?.82f:1;
                 case INSTINCT -> d.getHealth()>=d.getMaxHealth()?.50f:1;
                 case OUTFLANK -> enemy.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)?.8f:1;
+                case MOON_GUARD -> d.level().isNight()?.85f:1;
                 default -> 1;
             };
             if (factor!=1) e.setAmount(e.getAmount()*factor);
@@ -95,6 +98,13 @@ final class AbilityEffects {
                 if (d.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,120,0),d)) spend(d,a);
                 return;
             }
+            if (a==Ability.PACK_HOWL) {
+                spend(d,a);
+                d.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,80,0),d);
+                for (Dog ally : packMates(d))
+                    ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,80,0),d);
+                return;
+            }
             if (!target.isAlive()) return;
             boolean first=target.getHealth()+e.getNewDamage()>=target.getMaxHealth()-.001f;
             MobEffectInstance effect=switch(a) {
@@ -104,6 +114,7 @@ final class AbilityEffects {
                 case FIND_WEAKNESS -> target.hasEffect(MobEffects.GLOWING)?new MobEffectInstance(MobEffects.WEAKNESS,80,0):null;
                 case SIGNAL -> new MobEffectInstance(MobEffects.GLOWING,120,0);
                 case BLIZZARD -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,80,1);
+                case HEEL_NIP -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,0);
                 default -> null;
             };
             if (effect!=null && target.addEffect(effect,d)) spend(d,a);
@@ -120,6 +131,9 @@ final class AbilityEffects {
                 }
                 case SCENT -> {
                     if (enemy.isAlive()) enemy.addEffect(new MobEffectInstance(MobEffects.GLOWING,120,0),d);
+                }
+                case SNAP_BACK -> {
+                    if (enemy.isAlive() && enemy.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,60,1),d)) spend(d,a);
                 }
                 default -> {}
             }

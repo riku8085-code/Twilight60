@@ -93,7 +93,7 @@ final class NatureProbe {
                 }
                 copy.setTame(false,true);modifiers(copy,null);
             }
-            log("60 breed and personality combinations match Dog Moods, 5 revival, stat stacking, wounds, wild and ordinary dogs OK");
+            log("70 breed and personality combinations match Dog Moods, 5 revival, stat stacking, wounds, wild and ordinary dogs OK");
             var errors=new ArrayList<String>();
             for(Nature n:Nature.values())try{exercise(l,owner,n);}
             catch(Throwable failure){log("AI failed "+n+" "+failure);errors.add(n+" "+failure);failure.printStackTrace();}

@@ -57,7 +57,15 @@ public enum Ability {
 
     ICE_FANG(HUSKY,0,"氷の牙","氷の上で攻撃＋25%"),
     PACK(HUSKY,1,"群れの絆","8ブロック以内に同じ飼い主の専用犬がいると攻撃＋15%"),
-    BLIZZARD(HUSKY,2,"吹雪","攻撃した敵に移動速度低下Ⅱを4秒",10);
+    BLIZZARD(HUSKY,2,"吹雪","攻撃した敵に移動速度低下Ⅱを4秒",10),
+
+    BURROW_HUNTER(DACHSHUND,0,"穴ぐらの猟師","海面より低い場所で攻撃＋20%"),
+    HEEL_NIP(DACHSHUND,1,"足首狙い","攻撃した敵に移動速度低下Ⅰを2秒",4),
+    SNAP_BACK(DACHSHUND,2,"小さな反撃","自分を傷つけた敵に弱体化Ⅱを3秒",12),
+
+    BLOOD_TRAIL(WOLFDOG,0,"血の匂い","傷を負った敵への攻撃＋12%"),
+    MOON_GUARD(WOLFDOG,1,"月夜の守り","夜間は被ダメージ−15%"),
+    PACK_HOWL(WOLFDOG,2,"群れの遠吠え","攻撃が当たると自分と周囲8ブロックの同じ飼い主の専用犬に耐性Ⅰを4秒",24);
 
     public static final String KEY="traildogs:ability", READY="traildogs:ability_ready";
     private static final Ability[] ALL=values();

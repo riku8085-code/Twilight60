@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="frontprobe"
+version="1.0.0"
+displayName="Front Drops isolated demo"
+[[dependencies.frontprobe]]
+modId="frontdrops"
+type="required"
+versionRange="[1.0.0]"
+ordering="AFTER"
+side="CLIENT"

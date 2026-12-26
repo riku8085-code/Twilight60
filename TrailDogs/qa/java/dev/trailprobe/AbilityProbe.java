@@ -73,7 +73,7 @@ final class AbilityProbe {
     static void test(ServerLevel l, ServerPlayer p,BlockPos mid){
         BlockPos at=mid.offset(0,0,4);
         var type=DoggyEntityTypes.DOG.get();
-        check(Ability.values().length==36 && Breed.values().length==12,"roster");
+        check(Ability.values().length==42 && Breed.values().length==14,"roster");
         var found=new HashSet<String>();
         for(Breed b:Breed.values()){
             chances(b,null,45,45,10);
@@ -113,7 +113,7 @@ final class AbilityProbe {
             var breed=Breed.of(pup);
             check((breed==Breed.HUSKY||breed==Breed.SHEPHERD) && Ability.of(pup).breed==breed,"cross");
         }
-        log("12 pools, 108 ability/coat combinations, 45/45/10 and breeding weights, legacy IDs and exclusion OK");
+        log("14 pools, 126 ability/coat combinations, 45/45/10 and breeding weights, legacy IDs and exclusion OK");
         var hostile=EntityType.ZOMBIE.create(l);
         var wild=newDog(l);Breed.SHIBA.assign(wild,0);give(wild,Ability.INSTINCT);
         factor(wild,l.damageSources().mobAttack(hostile),1);
@@ -145,7 +145,7 @@ final class AbilityProbe {
             }
         }
         check(failures.isEmpty(),failures.toString());
-        log("36 passive effects, conditions, cooldowns, PvP, passive mob and untamed guards OK");
+        log("42 passive effects, conditions, cooldowns, PvP, passive mob and untamed guards OK");
         var test=fixture(l,p,at,Ability.BLIZZARD);
         var hit=l.damageSources().mobAttack(test);
         land(EntityType.ZOMBIE.create(l),hit);
@@ -235,6 +235,60 @@ final class AbilityProbe {
                 try {factor(z,attack,1);}finally{plain.discard();}
             }
             case BLIZZARD -> {land(z,attack);effect(z,MOVEMENT_SLOWDOWN,4,1);}
+            case BURROW_HUNTER -> {
+                factor(d,incoming,1);
+                // A newly placed roof has no skylight update in the same server tick.
+                // Open a pocket deep under the existing terrain and restore it afterwards.
+                var cave=at.atY(l.getMinBuildHeight()+20);
+                var low=l.getBlockState(cave);var high=l.getBlockState(cave.above());
+                try {
+                    l.setBlockAndUpdate(cave,Blocks.AIR.defaultBlockState());
+                    l.setBlockAndUpdate(cave.above(),Blocks.AIR.defaultBlockState());
+                    d.setPos(d.getX(),cave.getY(),d.getZ());
+                    check(!l.canSeeSky(d.blockPosition()),"sheltered dog");
+                    factor(d,incoming,.8);
+                    factor(d,ds.fall(),1);
+                } finally {
+                    d.setPos(d.getX(),at.getY(),d.getZ());
+                    l.setBlockAndUpdate(cave,low);l.setBlockAndUpdate(cave.above(),high);
+                }
+                factor(d,incoming,1);
+                d.setPos(d.getX(),l.getSeaLevel(),d.getZ());factor(z,attack,1);
+                d.setPos(d.getX(),l.getSeaLevel()-1,d.getZ());factor(z,attack,1.2);
+            }
+            case HEEL_NIP -> {land(z,attack);effect(z,MOVEMENT_SLOWDOWN,2,0);}
+            case SNAP_BACK -> {land(d,incoming);effect(z,WEAKNESS,3,1);}
+            case BLOOD_TRAIL -> {factor(z,attack,1);z.setHealth(z.getMaxHealth()-1);factor(z,attack,1.12);}
+            case MOON_GUARD -> {
+                long day=l.getDayTime();
+                try {
+                    l.updateSkyBrightness();factor(z,attack,1);factor(d,incoming,1);
+                    l.setDayTime(18000);l.updateSkyBrightness();
+                    factor(z,attack,1.2);factor(d,incoming,.85);
+                    factor(EntityType.COW.create(l),attack,1);
+                } finally {l.setDayTime(day);l.updateSkyBrightness();}
+            }
+            case PACK_HOWL -> {
+                d.setPos(d.getX(),d.getY()+18,d.getZ());
+                var ally=fixture(l,p,at.above(18).east(8),Ability.HEEL_NIP);
+                var far=fixture(l,p,at.above(18).east(9),Ability.HEEL_NIP);
+                // DTN protects existing ownership. Assign a separate owner from the outset.
+                var stranger=newDog(l);
+                Breed.DACHSHUND.assign(stranger,0);
+                stranger.setOwnerUUID(UUID.randomUUID());stranger.setTame(true,true);
+                stranger.setPos(d.getX()-2,d.getY(),d.getZ());
+                check(stranger.isTame() && !d.getOwnerUUID().equals(stranger.getOwnerUUID()),"independent owner");
+                var plain=newDog(l);plain.tame(p);plain.setPos(d.position());
+                var group=List.of(ally,far,stranger,plain);
+                try {
+                    for(Dog member:group)check(l.addFreshEntity(member),"group fixture");
+                    land(z,attack);
+                    effect(d,DAMAGE_RESISTANCE,4,0);effect(ally,DAMAGE_RESISTANCE,4,0);
+                    for(Dog excluded:List.of(far,stranger,plain))check(!excluded.hasEffect(DAMAGE_RESISTANCE),"pack exclusion");
+                    ally.removeEffect(DAMAGE_RESISTANCE);
+                    land(z,attack);check(!ally.hasEffect(DAMAGE_RESISTANCE),"howl cooldown");
+                } finally {for(Dog member:group)member.discard();}
+            }
         }
     }
 }
