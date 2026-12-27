@@ -1,0 +1,24 @@
+Twilight60　56個版 v2.14.0 → 58個版 v2.15.0
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21
+
+1　ゲームを閉じ、プロファイルとワールドをバックアップしてください。
+2　差分ZIPをゲームフォルダーの外の新しいフォルダーに展開します。
+3　展開先の Get-Mods.cmd を実行します。「Verified 2 of 2」が出たら準備完了です。
+　　同封のTwilight Railを照合し、Create 6.0.10をModrinthから展開先の mods に取得します。
+　　ゲーム本体やセーブへの自動書き込みはありません。
+4　展開先の mods の中から次の2個を、遊ぶプロファイルの mods にコピーします。
+　　create-1.21.1-6.0.10.jar
+　　twilight-rail-1.0.0-neoforge-1.21.1.jar
+　　既存の56個と設定はそのまま使います。すでに58個ある場合は先に照合してください。
+5　Twilight60-Check.html をEdgeやChromeで開き、プレイ用の mods を選びます。
+　　ホストも参加者も「全58個のMODが一致しました」と出れば完了です。
+
+手動で入れる場合
+Create 6.0.10（NeoForge 1.21.1）を次のページで入手し、同封のTwilight Railと一緒に入れて照合します。
+https://modrinth.com/mod/create/version/UjX6dr61
+ファイル名とSHA-256は changes.json にあります。
+
+最初の1両
+「鉄道の作り方.txt」に作業台レシピと組み立ての手順があります。
+図入りのレシピは https://github.com/riku8085-code/Twilight60/blob/v2.15.0/TwilightRail/README.md
+更新後のセーブを古い構成で開くのは避けてください。元に戻す場合は更新前のセーブと構成を使います。

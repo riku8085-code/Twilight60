@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="twilightrail"
+version="1.0.0"
+displayName="Twilight Rail"
+description="""Build Create railways at a crafting table and fit a traction unit for 80, 120 or 160 km/h."""
+[[mixins]]
+config="twilightrail.mixins.json"
+[[dependencies.twilightrail]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+[[dependencies.twilightrail]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.219,21.2)"
+side="BOTH"
+[[dependencies.twilightrail]]
+modId="create"
+type="required"
+versionRange="[6.0.10]"
+ordering="AFTER"
+side="BOTH"

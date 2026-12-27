@@ -1,0 +1,18 @@
+{
+  "from": "2.14.0",
+  "to": "2.15.0",
+  "remove": [],
+  "install": [
+    {
+      "file": "create-1.21.1-6.0.10.jar",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+      "source": "https://modrinth.com/mod/create/version/UjX6dr61",
+      "download": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar"
+    },
+    {
+      "file": "twilight-rail-1.0.0-neoforge-1.21.1.jar",
+      "sha256": "1230d628e2bb95d7aa22dc5c21b6d4878c177d939016f74f6b1b3a85d58a9311",
+      "bundled": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="railbench"
+version="1.0.0"
+displayName="Rail Benchmark isolated demo"

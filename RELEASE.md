@@ -1,3 +1,41 @@
+# Twilight60 v2.15.0 ／ 自作列車と3種類の動力
+
+**[56個 → 58個の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.15.0/Twilight60-2.14.0-to-2.15.0.zip)**　[作業台の配置図と車両の作り方](https://github.com/riku8085-code/Twilight60/blob/v2.15.0/TwilightRail/README.md)　[58個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.15.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.15.0/SHA256SUMS.txt)
+
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 58個
+
+## 56個版から更新する
+
+1. ゲームを閉じ、プロファイルとワールドをバックアップします。**差分ZIPをゲームフォルダー外に展開**します。
+2. 展開先の **`Get-Mods.cmd`** を実行します。自作のTwilight Railは同封済みです。Create 6.0.10をModrinthから取得し、両方のSHA-256が一致すると `Verified 2 of 2` と表示します。[手動でCreateを取得する](https://modrinth.com/mod/create/version/UjX6dr61)こともできます。
+3. 展開先の `mods` から次の2個を、プレイ用プロファイルの `mods` に追加します。元の56個と設定はそのまま使います。
+   - `create-1.21.1-6.0.10.jar`
+   - `twilight-rail-1.0.0-neoforge-1.21.1.jar`
+4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、遊ぶプロファイルの `mods` を選びます。ホスト・参加者ともに **全58個のMODが一致しました** と出れば完了です。
+
+すでに58個版の場合は照合のみで確認できます。55個版からは先に [v2.14.0 の差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.14.0) を適用してください。
+
+## 最初の列車を作る
+
+JEIで `@twilightrail` を検索し、作りたいユニットにカーソルを合わせて **R** を押します。線路・駅・運転台・シート・超粘着剤を作業台で用意し、駅で台車を2つ置きます。自作した車体に動力を接着し、組み立てを確定すると運転できます。
+
+| 動力 | 直線最高速度 | 強化に使う主な材料 |
+| --- | ---: | --- |
+| 動力なし | 40 km/h | 試運転用 |
+| 蒸気 | 80 km/h | 鉄道用ケーシング、溶鉱炉、銅ブロック |
+| ディーゼル | 120 km/h | 蒸気機関ユニット、BuildCraftの燃焼エンジン |
+| 電気 | 160 km/h | ディーゼル機関ユニット、IC2の発展回路と電動モーター |
+
+編成内の最速の動力を採用します。燃料は任意で、消費中は加速度が25%上がります。駅で分解して動力を載せ替えられます。時刻表と村人を使えば自動運転もできます。
+
+CreateとIC2 Nostalgiaの連携レシピを調整しました。スズと銀はこの構成のインゴットを出力し、存在しない品物を出力するレシピは読み込みません。
+
+[取得ツールの内容](https://github.com/riku8085-code/Twilight60/blob/v2.15.0/updates/2.15.0/Get-Mods.cmd)　[変更ファイルとハッシュ](https://github.com/riku8085-code/Twilight60/blob/v2.15.0/updates/2.15.0/changes.json)
+
+別ワールドで14通りのクラフト、手動・自動運転での3種類の最高速度、自動停車、保存と再起動を確認しました。ノート実機との2台同時接続は未検証です。
+
+---
+
 # Twilight60 v2.14.0 ／ Trail Dogs 1.8.0・Front Drops 1.0.0
 
 **[55個 → 56個の差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/Twilight60-2.13.0-to-2.14.0.zip)**　[56個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/SHA256SUMS.txt)

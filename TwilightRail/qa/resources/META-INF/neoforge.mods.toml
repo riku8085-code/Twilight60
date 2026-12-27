@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="railprobe"
+version="1.0.0"
+displayName="Twilight Rail isolated demo"
+
+[[dependencies.railprobe]]
+modId="twilightrail"
+type="required"
+versionRange="[1.0.0]"
+ordering="AFTER"
+side="CLIENT"

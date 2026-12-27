@@ -1,12 +1,42 @@
 # Twilight60
 
-**v2.14.0 ／ Trail Dogs 1.8.0・Front Drops 1.0.0**
+**v2.15.0 ／ Create 6.0.10・Twilight Rail 1.0.0**
 
-**[55個 → 56個の差分ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/Twilight60-2.13.0-to-2.14.0.zip)**　[56個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/SHA256SUMS.txt)
+**[56個 → 58個の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.15.0/Twilight60-2.14.0-to-2.15.0.zip)**　[作業台の配置図と車両の作り方](https://github.com/riku8085-code/Twilight60/blob/v2.15.0/TwilightRail/README.md)　[58個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.15.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.15.0/SHA256SUMS.txt)
 
-Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 56個
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 58個
 
-## 55個版から更新する
+## 56個版から更新する
+
+1. ゲームを閉じ、プロファイルとワールドをバックアップします。**差分ZIPをゲームフォルダー外に展開**します。
+2. 展開先の **`Get-Mods.cmd`** を実行します。自作のTwilight Railは同封済みです。Create 6.0.10をModrinthから取得し、両方のSHA-256が一致すると `Verified 2 of 2` と表示します。[手動でCreateを取得する](https://modrinth.com/mod/create/version/UjX6dr61)こともできます。
+3. 展開先の `mods` から次の2個を、プレイ用プロファイルの `mods` に追加します。元の56個と設定はそのまま使います。
+   - `create-1.21.1-6.0.10.jar`
+   - `twilight-rail-1.0.0-neoforge-1.21.1.jar`
+4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、遊ぶプロファイルの `mods` を選びます。ホスト・参加者ともに **全58個のMODが一致しました** と出れば完了です。
+
+すでに58個版の場合は照合のみで確認できます。55個版からは先に [v2.14.0 の差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.14.0) を適用してください。
+
+## 最初の列車を作る
+
+JEIで `@twilightrail` を検索し、作りたいユニットにカーソルを合わせて **R** を押します。線路・駅・運転台・シート・超粘着剤を作業台で用意し、駅で台車を2つ置きます。自作した車体に動力を接着し、組み立てを確定すると運転できます。
+
+| 動力 | 直線最高速度 | 強化に使う主な材料 |
+| --- | ---: | --- |
+| 動力なし | 40 km/h | 試運転用 |
+| 蒸気 | 80 km/h | 鉄道用ケーシング、溶鉱炉、銅ブロック |
+| ディーゼル | 120 km/h | 蒸気機関ユニット、BuildCraftの燃焼エンジン |
+| 電気 | 160 km/h | ディーゼル機関ユニット、IC2の発展回路と電動モーター |
+
+編成内の最速の動力を採用します。燃料は任意で、消費中は加速度が25%上がります。駅で分解して動力を載せ替えられます。時刻表と村人を使えば自動運転もできます。
+
+CreateとIC2 Nostalgiaの連携レシピを調整しました。スズと銀はこの構成のインゴットを出力し、存在しない品物を出力するレシピは読み込みません。
+
+[取得ツールの内容](https://github.com/riku8085-code/Twilight60/blob/v2.15.0/updates/2.15.0/Get-Mods.cmd)　[変更ファイルとハッシュ](https://github.com/riku8085-code/Twilight60/blob/v2.15.0/updates/2.15.0/changes.json)
+
+## 55個版から56個版に更新する
+
+[55個 → 56個の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/Twilight60-2.13.0-to-2.14.0.zip) を使います。完了後に冒頭の58個版の手順に進んでください。
 
 1. ゲームを終了し、プロファイルとワールドをバックアップします。差分ZIPをプロファイルの外に展開します。
 2. 遊ぶプロファイルの `mods` から **`trail-dogs-1.6.1-neoforge-1.21.1.jar` を外に退避**します。先に1.7.0を導入した場合は1.7.0を退避します。Doggy Talents Nextは残します。
@@ -18,7 +48,7 @@ Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 56個
 | 入れ替え | `trail-dogs-1.8.0-neoforge-1.21.1.jar` |
 | 追加 | `front-drops-1.0.0-neoforge-1.21.1.jar` |
 
-## 今回の変更
+## 56個版の変更
 
 - **一括破壊**　Front Drops 1.0.0で、F6の一括伐採とF7の一括採掘のドロップが足元の約1ブロック前に集まります。単独で壊したブロック、以前から落ちていたアイテム、経験値はそのままです。
 - **ミニチュアダックスフンド**　沼地の水辺にある草地で出会えます。空が見えない洞窟や屋根の下では、モンスターから受けるダメージが20%減ります。
@@ -61,7 +91,7 @@ MJ送信側は最大 **10,000 MJ** を蓄えられます。「蓄電する」で
 1. ゲームを終了し、プロファイルとワールドをバックアップします。[差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.12.0/Twilight60-2.11.0-to-2.12.0-TrailDogs.zip) をプロファイルの外で展開します。
 2. 遊ぶプロファイルの `mods` から、古い `trail-dogs-*.jar` を外へ移して保管します。v2.11.0 は 1.2.0、v2.10.0 は 1.1.0 が対象です。
 3. 展開した `mods` から **`trail-dogs-1.6.1-neoforge-1.21.1.jar` だけ**を入れます。ほかの53個と設定はそのままです。v2.10.0 からも直接更新できます。
-4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、遊ぶプロファイルの `mods` を選びます。ホストと参加者の両方で **「全54個のMODが一致しました」** と表示されたら完了です。次に [Warp Pipes](https://github.com/riku8085-code/Twilight60/releases/tag/v2.13.0) を追加し、冒頭の手順で56個版へ更新します。
+4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、遊ぶプロファイルの `mods` を選びます。ホストと参加者の両方で **「全54個のMODが一致しました」** と表示されたら完了です。次に [Warp Pipes](https://github.com/riku8085-code/Twilight60/releases/tag/v2.13.0) を追加し、[56個版](https://github.com/riku8085-code/Twilight60/releases/tag/v2.14.0)、続いて冒頭の手順で58個版へ更新します。
 
 新規の場合は [v2.10.0 新規用ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.10.0/Twilight60-54-CurseForge.zip) をCurseForgeにインポートし、上の手順で更新します。v2.9.0 の53個版は先に [IC2とCuriosの差分](https://github.com/riku8085-code/Twilight60/releases/tag/v2.10.0) を適用してください。
 
@@ -84,11 +114,11 @@ JEIで `@ic2` を検索します。石炭を入れた Generator（発電機）�
 
 新規用ZIPには16個のMODを同梱し、CurseForgeから38個のMODとBSLを取得します。初回の取り込みにはインターネット接続が必要です。メモリ割当の目安は5120 MBです。初期設定は60fps上限、描画6チャンク、シェーダーオフです。
 
-続けて v2.12.0、v2.13.0、v2.14.0 の差分を順に適用します。
+続けて v2.12.0、v2.13.0、v2.14.0、v2.15.0 の差分を順に適用します。
 
 ## 旧版と照合方法
 
-v2.8.0の45個版を更新する場合は、[v2.9.0の手順](https://github.com/riku8085-code/Twilight60/releases/tag/v2.9.0) で53個に揃えてから、v2.10.0、v2.12.0、v2.13.0、v2.14.0 の順に差分を適用してください。旧版を残して54個版を別のプロファイルにインポートする方法もあります。
+v2.8.0の45個版を更新する場合は、[v2.9.0の手順](https://github.com/riku8085-code/Twilight60/releases/tag/v2.9.0) で53個に揃えてから、v2.10.0、v2.12.0、v2.13.0、v2.14.0、v2.15.0 の順に差分を適用してください。旧版を残して54個版を別のプロファイルにインポートする方法もあります。
 
 照合ページはJARの中身をSHA-256で比較します。ファイル名を変えていても照合できます。通信や自動更新は行いません。MinecraftとNeoForgeのバージョンはCurseForgeで確認してください。設定9件の照合値は配布ファイルの `Twilight60-Sync.json` にあります。
 
@@ -110,6 +140,21 @@ v2.8.0の45個版を更新する場合は、[v2.9.0の手順](https://github.com
 建築物の原木や黒曜石も対象です。花崗岩、閃緑岩、安山岩と各磨き版は一括採掘から除外しています。拠点の修繕前にはオフを確認してください。建築メニューのMは従来どおり使えます。
 
 ## 開発
+
+### 58個版の差分をビルドする
+
+WindowsでPython 3.10とJDK 25.0.4（`--release 21`）を使用。プレイ時のJavaは21です。
+
+1. リポジトリのルートに [v2.14.0 の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.14.0/Twilight60-2.13.0-to-2.14.0.zip) を置きます。
+2. [Create 6.0.10](https://modrinth.com/mod/create/version/UjX6dr61) を `TwilightRail/.build/deps/create-1.21.1-6.0.10.jar` として配置します。
+3. NeoForge 21.1.268を導入したMinecraftフォルダーを指定し、次の順で実行します。
+
+```powershell
+python TwilightRail/build.py --mc "<librariesとversionsがあるフォルダー>" --jdk "<JDK25>"
+python updates/2.15.0/pack.py Twilight60-2.13.0-to-2.14.0.zip
+```
+
+JARは `TwilightRail/out` に出力されます。[差分作成スクリプト](updates/2.15.0/pack.py) は旧版ZIPとJARのハッシュを照合して `dist/2.15.0` に差分ZIP・照合ページ・SHA-256一覧を作ります。`--qa` と `--bench` の出力は検証専用です。
 
 ### 56個版の差分をビルドする
 

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "MDM",
+    "GRG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "item": "ic2:advanced_circuit"
+    },
+    "M": {
+      "item": "ic2:electric_motor"
+    },
+    "D": {
+      "item": "twilightrail:diesel"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "twilightrail:electric",
+    "count": 1
+  }
+}

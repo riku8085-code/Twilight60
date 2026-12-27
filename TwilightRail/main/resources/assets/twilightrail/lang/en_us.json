@@ -1,0 +1,9 @@
+{
+  "tooltip.twilightrail.limit": "Maximum line speed  %s km/h",
+  "tooltip.twilightrail.mount": "Glue to the train before assembling it at the station.",
+  "tooltip.twilightrail.rule": "Fastest engine wins. Fuel improves acceleration.",
+  "block.twilightrail.steam": "Steam Engine Unit",
+  "block.twilightrail.diesel": "Diesel Engine Unit",
+  "block.twilightrail.electric": "Electric Traction Unit",
+  "tab.twilightrail.workshop": "Railway Workshop"
+}

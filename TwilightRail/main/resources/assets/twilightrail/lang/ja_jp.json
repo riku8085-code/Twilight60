@@ -1,0 +1,9 @@
+{
+  "tooltip.twilightrail.limit": "直線最高速度  %s km/h",
+  "tooltip.twilightrail.mount": "車体に接着してから駅で組み立てる",
+  "tooltip.twilightrail.rule": "編成内で最速の動力を採用。燃料は加速用。",
+  "block.twilightrail.steam": "蒸気機関ユニット",
+  "block.twilightrail.diesel": "ディーゼル機関ユニット",
+  "block.twilightrail.electric": "電気機関ユニット",
+  "tab.twilightrail.workshop": "鉄道工房"
+}
