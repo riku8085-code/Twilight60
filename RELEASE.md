@@ -1,3 +1,40 @@
+# Twilight60 v2.16.1 ／ ちょこクエ復元 1.1.0
+
+**[61個版の更新ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.1/Twilight60-2.16.0-to-2.16.1.zip)**　[MOD照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.1/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.1/SHA256SUMS.txt)
+
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 61個
+
+**v2.16.0 から入れ替えるのは `twilightcqr` の1個だけです。** 58個版を使っている場合は、先に [v2.16.0 の手順](https://github.com/riku8085-code/Twilight60/releases/tag/v2.16.0) で61個版に更新してください。
+
+## 61個版を更新する
+
+1. ゲームを終了してセーブとプロファイルをバックアップし、上のZIPをゲームフォルダーの外に展開します。
+2. プレイ用の `mods` から **`twilightcqr-1.0.0-mc1.21.1.jar`** を別フォルダーに移します。ちょこクエ本体の `cqrepoured` と既存の `config` は残します。
+3. ZIP内の `mods` にある **`twilightcqr-1.1.0-mc1.21.1.jar`** をプレイ用の `mods` にコピーします。追加のダウンロードは不要です。
+4. 今回の `Twilight60-Check.html` をEdgeかChromeで開き、プレイ用の `mods` を選びます。ホストと参加者に **全61個のMODが一致しました** と表示されれば完了です。
+
+すでにこの版で61個すべて一致する場合、入れ替えは不要です。照合ページはMODを検査します。同期対象の設定9件に変更はありません。旧版へ戻す場合はセーブとMODを更新前の状態にそろえてください。
+
+## 新しい建物と戦闘
+
+構造物の生成を有効にして、**まだ生成されていない地域**を探索します。復元MODの自然生成は8種類から20種類になりました。
+
+| 場所 | 見つかるもの |
+| --- | --- |
+| 凍っていない海と上空 | [海賊島、砲艦、クロー型飛行船、小型船4種類](https://github.com/riku8085-code/Twilight60/blob/v2.16.1/updates/2.16.1/%E6%B5%B7%E8%B3%8A%E5%B3%B6%E3%81%A8%E8%88%B9.md) |
+| 平原、森林、湿地、サバンナ | [石工ギルドとホテル](https://github.com/riku8085-code/Twilight60/blob/v2.16.1/updates/2.16.1/%E7%9F%B3%E5%B7%A5%E3%82%AE%E3%83%AB%E3%83%89%E3%81%AE%E5%8F%96%E5%BC%95.md)。商人25人と延べ340件の取引。上空には天空宮殿 |
+| 雪原や雪のタイガなど | ハードストーン要塞、灯台都市 |
+
+ウォーカーの剣と王の盾を組み合わせる防御転移、盾25種類の耐久、対象ボスの人数補正を追加しました。亡霊の王に回転レーザーと呪いを追加し、巨大亀・海賊船長・シェロブの技を調整しました。罠と宝箱の抽選も更新し、魔法のベルを使うと本人だけに対象の枠が見えます。
+
+[攻略・取引・罠の解除](https://github.com/riku8085-code/Twilight60/blob/v2.16.1/updates/2.16.1/%E3%81%A1%E3%82%87%E3%81%93%E3%82%AF%E3%82%A8%E5%BE%A9%E5%85%83%E3%81%AE%E9%81%8A%E3%81%B3%E6%96%B9.md)　[ボスの戦い方](https://github.com/riku8085-code/Twilight60/blob/v2.16.1/updates/2.16.1/%E3%83%9C%E3%82%B9%E3%81%AE%E6%88%A6%E3%81%84%E6%96%B9.md)　[宝箱の中身](https://github.com/riku8085-code/Twilight60/blob/v2.16.1/updates/2.16.1/%E5%AE%9D%E7%AE%B1.md)　[差分の一覧](https://github.com/riku8085-code/Twilight60/blob/v2.16.1/updates/2.16.1/changes.json)
+
+新規の試験ワールド2件で、保存と再起動、自然生成、取引、戦闘、王冠の重複防止を確認しました。試験では移動や戦闘の補助を使っています。PC2台での通信と60fps維持は未確認です。
+
+ちょこクエ復元は [TeamChocoQuest の Chocolate Quest Repoured](https://github.com/TeamChocoQuest/ChocolateQuestRepoured) 用の非公式アドオンです。[クレジットと出典](https://github.com/riku8085-code/Twilight60/blob/v2.16.1/updates/2.16.1/CREDITS.txt)
+
+---
+
 # Twilight60 v2.16.0 ／ 飛行機とちょこクエ最終決戦
 
 **[58個 → 61個の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.0/Twilight60-2.15.0-to-2.16.0.zip)**　[61個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.0/SHA256SUMS.txt)

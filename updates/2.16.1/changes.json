@@ -1,0 +1,15 @@
+{
+  "from": "2.16.0",
+  "to": "2.16.1",
+  "remove": {
+    "file": "twilightcqr-1.0.0-mc1.21.1.jar",
+    "sha256": "50e5689c10d5fc477e315fe2bab76ce4e36b845249f7326f99b0f26509301ad4"
+  },
+  "install": [
+    {
+      "file": "twilightcqr-1.1.0-mc1.21.1.jar",
+      "sha256": "d07979e477ba2048979d2c21a537352ba6ad918b178987a5d21a67e184a89a41",
+      "bundled": true
+    }
+  ]
+}

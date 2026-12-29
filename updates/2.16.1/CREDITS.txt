@@ -1,0 +1,14 @@
+Twilight60 v2.16.1 / CQR Restored 1.1.0
+
+Chocolate Quest Repoured is developed by TeamChocoQuest.
+https://github.com/TeamChocoQuest/ChocolateQuestRepoured
+https://github.com/TeamChocoQuest/ChocolateQuestRepoured/tree/1.12.2-2.8.0B
+https://github.com/TeamChocoQuest/ChocolateQuestRepoured/tree/f60fa75741e0f180c2174d4c42e04263757fb1f8
+
+This is an unofficial, non-commercial add-on for the development build used by Twilight60.
+It uses converted structures, trade, encounter, trap and loot data based on TeamChocoQuest's
+1.12.2 templates and settings. The original layouts, assets and game content belong to
+their respective authors. See CQR-LICENSE-1.12.2.md.
+
+Keep the original Chocolate Quest Repoured mod and existing relicsites files installed.
+This patch contains only the CQR Restored add-on, guides and verification files.
