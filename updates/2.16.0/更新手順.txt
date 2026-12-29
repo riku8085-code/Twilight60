@@ -1,0 +1,33 @@
+Twilight60　58個版 v2.15.0 → 61個版 v2.16.0
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21
+
+1　ゲームを終了し、プロファイルとセーブをバックアップします。
+2　ZIPをゲームフォルダーの外の新しいフォルダーに展開します。
+3　展開先の Get-Mods.cmd を実行し、Verified 4 of 4 と表示されるまで待ちます。
+　　同封の2個を検査し、飛行機の外部MOD2個をModrinthから展開先の mods に取得します。
+　　ツールは遊んでいるプロファイルを探したり、上書きしたりしません。
+4　プレイ用の mods から次の旧版だけを別の場所へ退避します。
+　　twilightcqr-0.9.0-mc1.21.1.jar
+　　元の cqrepoured はそのまま残してください。
+5　展開先の mods にそろった以下の4個を、プレイ用の mods に入れます。
+　　twilightcqr-1.0.0-mc1.21.1.jar
+　　twilight-flight-1.2.0-neoforge-1.21.1.jar
+　　immersive_aircraft-neoforge-1.8.0+1.21.1.jar
+　　man_of_many_planes-0.2.3+1.21.1-neoforge.jar
+6　Twilight60-Check.html をEdgeかChromeで開いてプレイ用の mods を選びます。
+　　「全61個のMODが一致しました」と表示されたら完了です。
+
+すでに61個入っている場合
+最初に照合ページを使います。すべて一致すれば作業不要です。
+不足している版だけ入れ替え、古い twilight-flight と twilightcqr は mods の外に退避してください。
+残り57個、既存の config、キー設定、セーブは維持します。マルチでは参加者全員で照合します。
+既存の config/twilightcqr/relicsites 内の enable.txt と建物ファイル3個は残します。
+設定9件の照合値は Twilight60-Sync.json の configSHA256 にあります。HTMLはMODのみ検査します。
+
+手動で取得する場合
+Immersive Aircraft 1.8.0
+https://modrinth.com/mod/immersive-aircraft/version/UAcoOTV0
+Man of Many Planes 0.2.3
+https://modrinth.com/mod/man-of-many-planes/version/cQxBmeEC
+どちらもNeoForge 1.21.1版です。ダウンロード後に changes.json のSHA-256を確認します。
+旧構成に戻すときは、セーブも更新前のバックアップに戻します。

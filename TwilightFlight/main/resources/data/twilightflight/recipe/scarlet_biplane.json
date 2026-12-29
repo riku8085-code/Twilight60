@@ -1,0 +1,13 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "accept_mirrored": false,
+  "pattern": ["IHI", "PBH", "IHI"],
+  "key": {
+    "I": {"item":"create:iron_sheet"},
+    "P": {"item":"immersive_aircraft:propeller"},
+    "B": {"item":"immersive_aircraft:biplane"},
+    "H": {"item":"immersive_aircraft:hull"}
+  },
+  "result":{"id":"man_of_many_planes:scarlet_biplane","count":1}
+}

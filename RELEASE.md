@@ -1,3 +1,28 @@
+# Twilight60 v2.16.0 ／ 飛行機とちょこクエ最終決戦
+
+**[58個 → 61個の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.0/Twilight60-2.15.0-to-2.16.0.zip)**　[61個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.0/SHA256SUMS.txt)
+
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 61個
+
+## 58個版から更新する
+
+1. ゲームを終了し、プロファイルとワールドをバックアップします。差分ZIPをゲームフォルダーの外に新しく作ったフォルダーに展開します。
+2. 展開先の **`Get-Mods.cmd`** を実行します。同封の2個を検査し、[Immersive Aircraft 1.8.0](https://modrinth.com/mod/immersive-aircraft/version/UAcoOTV0) と [Man of Many Planes 0.2.3](https://modrinth.com/mod/man-of-many-planes/version/cQxBmeEC) を取得します。**`Verified 4 of 4`** が出たら次へ進みます。
+3. プレイ用の `mods` から **`twilightcqr-0.9.0-mc1.21.1.jar` だけ**を別の場所に移します。ちょこクエ本体の `cqrepoured`、残りのMOD、既存の `config` はそのまま使います。
+4. 展開先の `mods` にそろった **4個のJAR** をプレイ用の `mods` にコピーします。
+5. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、プレイ用の `mods` を選びます。ホストと参加者の両方で **全61個のMODが一致しました** と表示されれば完了です。
+
+すでに61個ある場合は、先に照合してください。全件一致なら入れ替えは不要です。照合ページはMODのみを検査します。同期対象の設定9件に変更はありません。旧版の `config/twilightcqr/relicsites` の建物3件と `enable.txt` も引き継ぎます。
+
+## 今回の追加・更新
+
+- **Twilight Flight 1.2.0** で、エコノミー機と緋色の複葉機に飼い犬1匹と荷物27枠を載せられます。地上でエンジンを止め、骨を持って機体を右クリックすると犬が乗り降りします。離陸はSpaceで加速し、「離陸速度」が出たらSで機首を上げます。[レシピ・給油・操縦方法](https://github.com/riku8085-code/Twilight60/blob/v2.16.0/updates/2.16.0/%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.txt)
+- **ちょこクエ復元 0.9.0 → 1.0.0** で、未探索のジャングルには亡霊の城跡と迷宮が出現します。エンドではエンダーアイを持って空中に向けてスニーク＋右クリックすると、最終決戦場の方角と距離がわかります。[攻略手順と報酬](https://github.com/riku8085-code/Twilight60/blob/v2.16.0/updates/2.16.0/%E3%81%A1%E3%82%87%E3%81%93%E3%82%AF%E3%82%A8%E5%BE%A9%E5%85%83%E3%81%AE%E9%81%8A%E3%81%B3%E6%96%B9.md)
+
+ちょこクエ復元は [TeamChocoQuest の Chocolate Quest Repoured](https://github.com/TeamChocoQuest/ChocolateQuestRepoured) 用の非公式アドオンです。[作者・配布元](https://github.com/riku8085-code/Twilight60/blob/v2.16.0/updates/2.16.0/CREDITS.txt)　[取得ツールの内容](https://github.com/riku8085-code/Twilight60/blob/v2.16.0/updates/2.16.0/Get-Mods.cmd)　[変更ファイルとハッシュ](https://github.com/riku8085-code/Twilight60/blob/v2.16.0/updates/2.16.0/changes.json)
+
+---
+
 # Twilight60 v2.15.0 ／ 自作列車と3種類の動力
 
 **[56個 → 58個の差分ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.15.0/Twilight60-2.14.0-to-2.15.0.zip)**　[作業台の配置図と車両の作り方](https://github.com/riku8085-code/Twilight60/blob/v2.15.0/TwilightRail/README.md)　[58個版の照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.15.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.15.0/SHA256SUMS.txt)

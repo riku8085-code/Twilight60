@@ -1,0 +1,32 @@
+{
+  "from": "2.15.0",
+  "to": "2.16.0",
+  "remove": {
+    "file": "twilightcqr-0.9.0-mc1.21.1.jar",
+    "sha256": "3d8f5d6ead878d00b21d41e300d7c58ecb6b2f288777083e58c22f9b0917e44d"
+  },
+  "install": [
+    {
+      "file": "twilightcqr-1.0.0-mc1.21.1.jar",
+      "sha256": "50e5689c10d5fc477e315fe2bab76ce4e36b845249f7326f99b0f26509301ad4",
+      "bundled": true
+    },
+    {
+      "file": "twilight-flight-1.2.0-neoforge-1.21.1.jar",
+      "sha256": "2fa470fb7b88c87afc3dbfe87a094e6b555e739e8716fd6589b7933ab409ec98",
+      "bundled": true
+    },
+    {
+      "file": "immersive_aircraft-neoforge-1.8.0+1.21.1.jar",
+      "sha256": "320ba8991dacfe5e0f67f191066f69b270f8a82ee3be69e15074bc3c4fe02a93",
+      "source": "https://modrinth.com/mod/immersive-aircraft/version/UAcoOTV0",
+      "download": "https://cdn.modrinth.com/data/x3HZvrj6/versions/UAcoOTV0/immersive_aircraft-neoforge-1.8.0%2B1.21.1.jar"
+    },
+    {
+      "file": "man_of_many_planes-0.2.3+1.21.1-neoforge.jar",
+      "sha256": "1d38611a0830fef982dd1718e50a7b820329c1ab49e4dec1492a359758a2f622",
+      "source": "https://modrinth.com/mod/man-of-many-planes/version/cQxBmeEC",
+      "download": "https://cdn.modrinth.com/data/9qdTHi0q/versions/cQxBmeEC/man_of_many_planes-0.2.3%2B1.21.1-neoforge.jar"
+    }
+  ]
+}

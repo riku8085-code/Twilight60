@@ -1,0 +1,20 @@
+Twilight60 v2.16.0
+
+Chocolate Quest Repoured — TeamChocoQuest
+https://github.com/TeamChocoQuest/ChocolateQuestRepoured
+https://github.com/TeamChocoQuest/ChocolateQuestRepoured/tree/1.12.2-2.8.0B
+https://github.com/TeamChocoQuest/ChocolateQuestRepoured/tree/f60fa75741e0f180c2174d4c42e04263757fb1f8
+CQR Restored 1.0.0 is an unofficial add-on for the development build used by Twilight60.
+The two Spectre structures are converted from the team's 1.12.2 templates. Their layouts
+and other original content belong to TeamChocoQuest. See CQR-LICENSE-1.12.2.md.
+Retain the original mod and the three previously installed structure templates.
+
+Immersive Aircraft and Man of Many Planes
+https://github.com/Luke100000/ImmersiveAircraft
+https://github.com/Luke100000/Man-of-Many-Planes
+https://modrinth.com/mod/immersive-aircraft/version/UAcoOTV0
+https://modrinth.com/mod/man-of-many-planes/version/cQxBmeEC
+Both are obtained directly from Modrinth. Twilight Flight 1.2.0 adds custom models, handling,
+passenger and cargo features. The upstream JARs are unmodified.
+
+Twilight60 is an unofficial, non-commercial project. Original authors retain their rights.

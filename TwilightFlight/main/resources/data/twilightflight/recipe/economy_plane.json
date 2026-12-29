@@ -1,0 +1,14 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "accept_mirrored": false,
+  "pattern": ["PHS", "GEH", "PHS"],
+  "key": {
+    "P": {"item":"immersive_aircraft:propeller"},
+    "H": {"item":"immersive_aircraft:hull"},
+    "S": {"item":"immersive_aircraft:sail"},
+    "G": {"item":"create:large_cogwheel"},
+    "E": {"item":"immersive_aircraft:engine"}
+  },
+  "result":{"id":"man_of_many_planes:economy_plane","count":1}
+}
