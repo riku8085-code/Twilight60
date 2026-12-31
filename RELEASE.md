@@ -1,3 +1,42 @@
+# Twilight60 v2.16.2 ／ ちょこクエ復元 1.2.0
+
+**[61個版の更新ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.2/Twilight60-2.16.1-to-2.16.2.zip)**　[MOD照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.2/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.2/SHA256SUMS.txt)
+
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 61個
+
+**v2.16.1 からは `twilightcqr` 1個を交換します。** 旧版を使っている場合は、先に [v2.16.0（58個から61個へ）](https://github.com/riku8085-code/Twilight60/releases/tag/v2.16.0) と [v2.16.1](https://github.com/riku8085-code/Twilight60/releases/tag/v2.16.1) のうち必要な更新を順に適用してください。
+
+## 61個版の更新手順
+
+1. ゲームとサーバーを終了し、プロファイルとセーブをバックアップします。更新ZIPをゲームフォルダーの外に展開します。
+2. `mods` から **`twilightcqr-1.1.0-mc1.21.1.jar`** を別の場所へ移します。ちょこクエ本体の `cqrepoured` と既存の設定はそのまま残します。
+3. ZIP内の `mods` から **`twilightcqr-1.2.0-mc1.21.1.jar`** をプレイ用の `mods` にコピーします。
+4. 同封の `Twilight60-Check.html` をEdgeかChromeで開き、プレイ用の `mods` を選びます。ホストと参加者の両方で「全61個のMODが一致しました」と出れば完了です。
+
+同期対象の設定9件は変更ありません。派閥とスキンの設定例は任意です。旧版に戻すときは、セーブとMODを同時に更新前の状態に戻してください。
+
+## 北の大壁と5種類の前哨地
+
+**新しい建物は構造物の生成を有効にした未探索地域で探します。**
+
+| 場所 | 見つかるもの |
+| --- | --- |
+| 地上世界の Z −8,000 付近 | 東西に伸びる大壁。塔のはしごから Y133 の通路に上がれます。さらに北では一部のダンジョンの生成候補が増えます |
+| 平原・森林・沼地・サバンナ系 | ゴブリンが守る納屋と野営地 |
+| 雪原・雪のタイガ・雪山など | 雪の前哨地2種類と改築キャンプ。盾と戦斧を持つ Gustav は基本HP400 |
+
+**略奪は復元ダンジョン内限定です。** バックパックを背負った兵士は未開封の戦利品箱から5秒かけて最大1スタックを持ち出します。先に箱を開けるか兵士を攻撃すると止まり、倒せば取り戻せます。プレイヤーが置いた収納は対象外です。
+
+兵士の消火・点火・野生動物の引率・騎乗を追加しました。巨大亀と亡霊の王の回復、大剣・槍・マスケットの両手条件、ディスペンサー連携、陣営旗10柄、派閥・評判・スキン設定も追加しました。
+
+[攻略とレシピ](https://github.com/riku8085-code/Twilight60/blob/v2.16.2/updates/2.16.2/%E3%81%A1%E3%82%87%E3%81%93%E3%82%AF%E3%82%A8%E5%BE%A9%E5%85%83%E3%81%AE%E9%81%8A%E3%81%B3%E6%96%B9.md)　[兵士と略奪](https://github.com/riku8085-code/Twilight60/blob/v2.16.2/updates/2.16.2/%E8%B3%87%E6%96%99/patrol/README.md)　[派閥と評判](https://github.com/riku8085-code/Twilight60/blob/v2.16.2/updates/2.16.2/%E8%B3%87%E6%96%99/allegiance/README.md)　[スキン設定](https://github.com/riku8085-code/Twilight60/blob/v2.16.2/updates/2.16.2/%E8%B3%87%E6%96%99/skins/README.md)　[差分一覧](https://github.com/riku8085-code/Twilight60/blob/v2.16.2/updates/2.16.2/changes.json)
+
+61個構成の新規デモ2件で、自然生成・戦闘・略奪・評判・旗の設置や保存後の再起動を確認しました。検証では移動や戦闘の補助を使用しました。PC2台での通信と60fps維持は未検証です。
+
+ちょこクエ復元は [TeamChocoQuest の Chocolate Quest Repoured](https://github.com/TeamChocoQuest/ChocolateQuestRepoured) 用の非公式アドオンです。[クレジットと出典](https://github.com/riku8085-code/Twilight60/blob/v2.16.2/updates/2.16.2/CREDITS.txt)
+
+---
+
 # Twilight60 v2.16.1 ／ ちょこクエ復元 1.1.0
 
 **[61個版の更新ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.1/Twilight60-2.16.0-to-2.16.1.zip)**　[MOD照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.1/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.1/SHA256SUMS.txt)
