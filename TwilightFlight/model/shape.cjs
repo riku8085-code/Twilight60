@@ -93,7 +93,7 @@ function strip(col,w,bottom,top,back,front,mt=0){
 function bolts(col,x,y,z,dx,dy,dz,num,size=.047){
  for(let i=0;i<num;i++)metal(col,x+dx*i,y+dy*i,z+dz*i,size,size,size)
 }
-const glyphs={"0":["111","101","101","101","111"],"7":["111","001","010","010","010"],"3":["111","001","111","001","111"],"2":["111","001","111","100","111"]};
+const glyphs={"1":["010","110","010","010","111"],"0":["111","101","101","101","111"],"7":["111","001","010","010","010"],"3":["111","001","111","001","111"],"2":["111","001","111","100","111"]};
 function serial(num,col,p,r,u,unit){
  let normal=cross(r,u);
  for(let a=0;a<num.length;a++)for(let j=0;j<5;j++)for(let k=0;k<3;k++) {
@@ -349,6 +349,125 @@ function scarlet(){
    beam(iron,[s*.111,.985,-5.362],[s*.105,.234,-5.671],.088)
  }
  wheel(0,.207,-5.688,.216,red)
+}
+// S.21. The chines step up behind the cockpit. Keep the coamings low and both
+// seating cavities empty because Minecraft supplies live player and pet models.
+function savoia(){
+ const flag=0x16874a, vermilion=0xe02b23, scarletRed=0xcf211d, crimson=0xa21e21;
+ const skin=[linen,cream,scarletRed,vermilion,vermilion,vermilion,scarletRed,cream];
+ hull([[-5.75,1.48,.14,.27],[-4.87,1.40,.44,.51],[-3.35,1.22,.72,.78],[-2.01,1.05,1.23,1.11],
+  [-1.04,.90,1.68,1.39],[-.70,.81,1.8,1.34],[-.57,.67,1.82,1.24],[1.68,.67,1.82,1.24],[2.58,.76,1.62,1.18],
+  [3.24,.91,1.34,1.04],[3.84,1.14,.75,.82],[4.31,1.36,.16,.54]],skin,red);
+ hull([[-.58,.20,1.69,.4,.68],[1.72,.20,1.69,.4,.68],[2.59,.304,1.47,.4,.68],[3.23,.57,1.25,.40,.68],
+       [3.9,1.015,.60,.35,.66],[4.28,1.29,.1,.25]], [linen,cream,white,cream,cream,cream,white,cream],linen);
+ hull([[2.07,1.405,1.72,.42],[2.8,1.44,1.49,.44],[3.34,1.52,1.18,.365],[3.92,1.54,.68,.28],[4.30,1.56,.16,.15]],red,scarletRed);
+ hull([[-4.75,1.615,.39,.18],[-2.22,1.62,1.12,.33],[-.65,1.53,1.79,.54]],vermilion,crimson);
+ // Teak cockpit liner, seats, instrument binnacle and two small brass-rimmed windscreens.
+ for(const z of [.05,1.4]){
+    felt(leather,0,1.303,z,1.04,.108,.87);
+    felt(walnut,0,1.595,z-.47,1.02,.70,.15);
+    felt(leather,0,1.67,z-.385,.89,.50,.06);
+    felt(cedar,0,1.87,z-.465,.99,.095,.19);
+    timber(walnut,0,1.535,z+.602,1.35,.46,.15);
+    timber(cedar,0,1.785,z+.58,1.35,.09,.18);
+    for(let i=-1;i<=1;i++){
+        drum(brass,i*.26,1.611,z+.511,.117,.037,8);
+        drum(black,i*.26,1.611,z+.486,.092,.026,8);
+        box(cream,i*.26,1.635,z+.466,.012,.08,.013,0,0,23+i*30);
+    }
+    box(glass,0,2.043,z+.64,1.04,.512,.051,-17,0,0,6);
+    box(brass,0,2.295,z+.56,1.136,.047,.055,0,0,0,7);
+    for(const s of sides){
+        beam(brass,[s*.54,1.78,z+.718],[s*.54,2.301,z+.56],.057);
+        beam(bronze,[s*.71,1.745,z+.277],[s*.54,2.29,z+.56],.045);
+        beam(glass,[s*.66,1.926,z+.452],[s*.546,1.99,z+.642],.051,.32,6);
+    }
+ }
+ for(const s of sides){
+    const x=s*.813;
+    box(red,x,1.371,.67,.195,.61,2.92);
+    timber(walnut,x,1.716,.69,.209,.092,2.92);
+    metal(brass,x,1.759,.69,.136,.027,2.9);
+    // Boot stripe and riveted spray rails following the prow.
+    const chine=[[-4.87,1.27,.22],[-3.35,.986,.37],[-2.02,.746,.623],[-1.04,.546,.85],[-.57,.397,.918],
+        [1.68,.397,.918],[2.58,.495,.816],[3.24,.625,.68],[3.84,.97,.379],[4.29,1.28,.08]];
+    for(let k=1;k<chine.length;k++){
+        const at=([z,y,w])=>[s*w,y,z];
+        beam(cream,at(chine[k-1]),at(chine[k]),.036,.056);
+    }
+    bolts(brass,.92*s,.50,-.59,0,0,.22,11,.036);
+    serial("21",white,[.921*s,.961,1.115],[0,0,-s],Y,.104);
+    metal(ox,.37*s,1.689,2.91,.205,.114,.96);
+    metal(iron,.37*s,1.77,2.94,.119,.10,.88);
+    drum(coal,.37*s,1.758,3.396,.069,.184,8);
+    metal(cream,.49*s,1.184,3.64,.14,.17,.075);
+    beam(crimson,[s*.69,1.65,-.83],[s*1.23,3.09,.18],.145);
+    beam(vermilion,[s*.69,1.65,-.83],[s*1.25,3.09,-1.51],.146);
+    beam(coal,[s*.63,1.619,-1.73],[s*1.235,3.094,.17],.048);
+    beam(iron,[s*.778,1.16,.952],[s*3.05,3.05,-.141],.036);
+    beam(iron,[s*.768,1.037,-.92],[s*3.05,3.05,-1.422],.034);
+ }
+ metal(brass,0,1.678,3.99,.19,.113,.13);
+ // One parasol wing. Segmented wooden spars, tapered tips and hinged ailerons.
+ for(const s of sides){
+    box(scarletRed,2.905*s,3.155,-.68,5.81,.265,1.89);
+    box(red,2.845*s,3.182,.323,5.69,.20,.242);
+    box(crimson,1.76*s,3.12,-1.698,3.52,.128,.196);
+    box(vermilion,2.9075*s,3.296,-.454,5.815,.068,1.269);
+    box(vermilion,s*5.938,3.148,-.677,.286,.199,1.584);
+    box(scarletRed,s*6.161,3.14,-.614,.17,.155,1.16);
+    box(s===1?flag:white,s*6.249,3.14,-.248,.081,.115,.199,0,0,0,1);
+    metal(ox,s*4.605,3.15,-1.625,2.14,.064,.12);
+    box(red,s*4.605,3.14,-1.792,2.125,.097,.247);
+    for(let k=0;k<3;k++)metal(brass,s*(3.695+k*.907),3.196,-1.67,.057,.052,.187);
+    for(let k=0;k<9;k++)box(red,s*(.712+k*.576),3.332,-.466,.048,.021,1.31);
+    for(let k=0;k<3;k++){
+        const c=[flag,white,vermilion][k],x=s*(4.788+.4*k);
+        box(c,x,3.351,-.59,.402,.018,1.82,0,0,0,1);
+        box(c,x,3.015,-.613,.402,.021,1.806,0,0,0,1);
+    }
+    // Outrigger floats sit just above calm water at rest.
+    const f=s*4.03;
+    hull([[-1.79,.66,.12,.13,.28,f],[-1.21,.552,.40,.346,.35,f],[-.357,.526,.568,.474,.4,f],
+        [.362,.569,.525,.409,.34,f],[.91,.748,.169,.225,.3,f]],skin,crimson);
+    for(const z of [-1.152,.138]){
+       beam(red,[f,.72,z],[s*3.867,3.027,z-.096],.091,.13);
+       beam(iron,[f,.72,z],[s*3.055,3.033,z-.144],.053);
+       metal(ox,f,.735,z,.234,.102,.213);
+    }
+    beam(coal,[f,.737,-1.17],[s*3.862,3.025,.038],.026);
+    beam(coal,[f,.737,.136],[s*3.862,3.025,-1.237],.026);
+    // High tailplane with two external braces.
+    box(red,s*1.051,1.716,-4.892,1.951,.157,1.09);
+    box(vermilion,s*2.091,1.712,-4.932,.159,.123,.732);
+    box(scarletRed,s*.997,1.686,-5.595,1.78,.095,.237);
+    beam(iron,[s*.151,1.247,-4.799],[s*1.439,1.637,-4.862],.061);
+ }
+ box(red,0,1.979,-4.914,.231,1.012,1.77);
+ box(vermilion,0,2.651,-5.151,.199,.635,1.349);
+ box(vermilion,0,3.015,-5.204,.166,.177,1.07);
+ for(let k=0;k<3;k++)metal([flag,white,scarletRed][k],0,2.309,-4.64-.437*k,.242,1.334,.436);
+ // Engine struts, long cowling with side exhausts and a square radiator grille.
+ for(const s of sides)for(const z of [-1.17,.042]){
+    beam(iron,[s*.717,3.353,z],[s*.285,3.88,z-.088],.113);
+    metal(bronze,s*.714,3.376,z,.22,.105,.228);
+ }
+ hull([[-2.57,4.038,.24,.263],[-2.22,4.09,.616,.535],[-1.402,4.164,.989,.827],[.253,4.164,1.042,.934],
+       [.61,4.15,.879,.78]],i=>i===4?crimson:vermilion,red);
+ for(const s of sides){
+    metal(crimson,s*.495,4.082,-.566,.075,.182,1.604);
+    for(let k=0;k<6;k++){
+       const z=.134-.228*k;
+       beam(bronze,[s*.476,4.124,z],[s*.646,4.203,z-.131],.121);
+       metal(coal,s*.644,4.204,z-.204,.122,.114,.151);
+    }
+    metal(rose,s*.287,4.567,-.539,.222,.129,1.714);
+ }
+ metal(brass,0,4.14,.623,.773,.68,.118);
+ metal(black,0,4.14,.691,.702,.607,.059);
+ for(let i=-3;i<=3;i++)metal(iron,.089*i,4.14,.727,.036,.58,.026);
+ drum(ox,0,4.16,.80,.287,.209);
+ props(0,4.16,.99,1.253,2,-32,true);
 }
 function transportWing(s){
  const slab=(c,a,b,low,high,back,front,mt=0)=>box(c,s*(a+b)*.5,(low+high)*.5,(back+front)*.5,b-a,high-low,front-back,0,0,0,mt);
@@ -738,6 +857,6 @@ const maps=(()=>{
 
 module.exports={paint,maps,model(economy){
  faces=[];solids=[];activeRotor=null;activeStyle=0;
- if(economy)transport();else scarlet();
+ if(economy==="savoia")savoia();else if(economy)transport();else scarlet();
  return {faces,solids}
 }};

@@ -22,7 +22,7 @@ public final class FlightModels {
     private static final ResourceLocation PAINT=ResourceLocation.fromNamespaceAndPath("twilightflight","textures/entity/airframes.png");
     private static final RenderType SOLID=RenderType.entityCutout(PAINT);
     private static final RenderType GLASS=RenderType.entityTranslucentCull(PAINT);
-    private static final Part[] ECONOMY=read("economy"),SCARLET=read("scarlet");
+    private static final Part[] ECONOMY=read("economy"),SCARLET=read("scarlet"),SAVOIA=read("savoia");
     private static final int STRIDE=23;
     private record Part(int type,float x,float y,float z,int[] colors,float[] quads) {}
 
@@ -53,17 +53,18 @@ public final class FlightModels {
 
     public static void draw(EngineVehicle plane,float partial,PoseStack pose,MultiBufferSource buffers,int light) {
         boolean twin=plane instanceof EconomyPlaneEntity;
-        Airframe body=twin?Airframe.ECONOMY:Airframe.SCARLET;
+        boolean boat=plane instanceof dev.twilightflight.FlyingBoat;
+        Airframe body=boat?Airframe.SAVOIA:twin?Airframe.ECONOMY:Airframe.SCARLET;
         int dye=plane.getDyeColor();
         var mc=Minecraft.getInstance();
-        boolean cockpit=twin && mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity()!=null
+        boolean cockpit=(twin || boat) && mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity()!=null
             && mc.getCameraEntity()==plane.getPassengerInSeat(0);
         float spin=plane.engineRotation.getSmooth(partial)*36;
         float health=Mth.clamp(plane.getHealth(),0,1);
         pose.pushPose();
         pose.mulPose(Axis.XP.rotationDegrees(body.pitch));
         pose.scale(body.width,body.height,body.length);
-        for(Part part:twin?ECONOMY:SCARLET){
+        for(Part part:boat?SAVOIA:twin?ECONOMY:SCARLET){
             if(part.type==3&&cockpit)continue;
             if(part.type==1){
                 pose.pushPose();

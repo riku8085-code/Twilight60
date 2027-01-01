@@ -3,9 +3,9 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="twilightflight"
-version="1.2.0"
+version="1.3.0"
 displayName="Twilight Flight"
-description="""Travel with a dog, a full cargo hold and BuildCraft fuel in the two Man of Many Planes aircraft."""
+description="""Travel with a dog, a full cargo hold and BuildCraft fuel in two Man of Many Planes aircraft and the S.21 flying boat."""
 [[mixins]]
 config="twilightflight.mixins.json"
 [[dependencies.twilightflight]]

@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 
 /** Maps the aircraft study to IA local coordinates. Same transform on the server and the renderer. */
 public enum Airframe {
+    SAVOIA(0,1,1,1,1.28f,1.4f,1.28f,.05f),
     ECONOMY(6.0f, .83f, .88f, .86f, 2.35f, 2.38f, 1.93f, .19f),
     SCARLET(5.75f, .82f, .85f, .86f, 2.39f, .78f, 2.39f, -.81f);
 

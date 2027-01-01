@@ -16,7 +16,7 @@ public final class DynamicsCheck {
         Step step=new Step(0,0,0,0,0,false,false);
         Sim(Type t,double engine){
             type=t;
-            equipment=new Equipment((t==TWIN?.0275:.0321)*engine,1,1,1,1,1,0,1.03,1);
+            equipment=new Equipment((t==TWIN?.0275:t==SEA?.0335:.0321)*engine,1,1,1,1,1,0,1.03,1);
         }
         double speed(){return hypot(step.vx(),step.vz());}
         void tick(double throttle,double pitch,double turn,double brake) {
@@ -34,8 +34,8 @@ public final class DynamicsCheck {
         }
     }
     public static void main(String[] args){
-        for(Type t:new Type[]{TWIN,SCARLET}){
-            String label=t==TWIN?"economy":"scarlet";
+        for(Type t:new Type[]{TWIN,SCARLET,SEA}){
+            String label=t==TWIN?"economy":t==SEA?"savoia":"scarlet";
             for(double engine:new double[]{.8,1,1.3}){
                 Sim s=new Sim(t,engine);
                 for(int i=0;i<100;i++)s.tick(0,1,1,0);
@@ -74,6 +74,18 @@ public final class DynamicsCheck {
                 require(s.ground&&s.speed()<.001,"rollout stop");
             }
             Sim s=new Sim(t,1);
+            s.ground=false;s.y=200;s.step=new Step(0,0,.68,0,0,false,false);
+            for(int i=0;i<65;i++)s.tick(0,0,0,0);
+            double glide=s.speed();
+            System.out.printf("glide y %.2f horizontal %.3f vertical %.3f%n",s.y,glide,s.step.vy());
+            require(s.y<198&&glide>.72,"no glide acceleration");
+            for(int i=0;i<21;i++)s.tick(0,-1,0,0);
+            double dive=hypot(s.speed(),s.step.vy());
+            require(dive>glide+.055,"no dive acceleration");
+            for(int i=0;i<66;i++)s.tick(0,i<55?1:0,0,0);
+            System.out.printf("%s glide %.1f -> %.1f, dive %.1f, pull up %.1f km/h%n",label,72*.68,72*glide,72*dive,72*hypot(s.speed(),s.step.vy()));
+            require(s.step.vy()>0&&hypot(s.speed(),s.step.vy())<dive,"pull up");
+            s=new Sim(t,1);
             s.y=110;s.ground=false;s.step=new Step(0,0,.69,0,0,false,false);
             for(int i=0;i<145&&!s.stall;i++)s.tick(.65,1,0,0);
             require(s.stall,"stall trigger");

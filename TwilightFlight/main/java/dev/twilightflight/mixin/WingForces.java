@@ -18,7 +18,7 @@ abstract class WingForces {
         var v=(AircraftEntity)(Object)this;
         if(!FlightControls.active(v))return original;
         return (float)FlightDynamics.bank(FlightControls.type(v),v.prevRoll,-v.getPilotInput().x(),
-            v.getProperties().get(VehicleStat.ROLL_FACTOR)/40.0,v.onGround());
+            v.getProperties().get(VehicleStat.ROLL_FACTOR)/40.0,FlightControls.onSurface(v));
     }
 
     @Inject(method="updateVelocity",at=@At("HEAD"),cancellable=true)

@@ -41,5 +41,5 @@ for glob,checksum in [('immersive','320ba8991dacfe5e0f67f191066f69b270f8a82ee3be
     cp.append(dep)
 cp.append(args.mods/'DoggyTalentsNext-1.21.1-1.19.0.jar')
 subprocess.run(['node',str(base/'model'/'bake.cjs')],check=True)
-jar=out/'twilight-flight-1.2.0-neoforge-1.21.1.jar'
+jar=out/'twilight-flight-1.3.0-neoforge-1.21.1.jar'
 compile_jar('main',jar)

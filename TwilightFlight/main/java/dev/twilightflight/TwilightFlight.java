@@ -39,6 +39,8 @@ public final class TwilightFlight {
     public static final String DENSE="buildcraftenergy:fuel_dense/cool_bucket";
 
     public TwilightFlight(IEventBus modBus) {
+        FlyingBoat.register(modBus);
+        if(net.neoforged.fml.loading.FMLEnvironment.dist.isClient())dev.twilightflight.client.FlightClient.install(modBus);
         modBus.addListener(FMLCommonSetupEvent.class,this::setup);
         NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.EntityInteract.class,this::interact);
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class,this::tooltip);
@@ -53,14 +55,15 @@ public final class TwilightFlight {
         });
     }
     public static boolean supported(Object object) {
-        return object instanceof EconomyPlaneEntity || object instanceof ScarletBiplaneEntity;
+        return object instanceof FlyingBoat || object instanceof EconomyPlaneEntity || object instanceof ScarletBiplaneEntity;
     }
     private void tooltip(ItemTooltipEvent event) {
         var item=BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem());
-        if (!SCARLET.equals(item) && !ECONOMY.equals(item)) return;
+        if (!SCARLET.equals(item) && !ECONOMY.equals(item) && !FlyingBoat.ID.equals(item)) return;
         var lines=event.getToolTip();
         lines.add(Component.literal("後席 1匹　荷室 27枠　燃料・装備は別枠").withStyle(ChatFormatting.GOLD));
-        lines.add(Component.literal("地上で骨を持って右クリック　飼い犬を乗せる・降ろす").withStyle(ChatFormatting.AQUA));
+        if(FlyingBoat.ID.equals(item))lines.add(Component.literal("水面に設置　水上で加速して離水").withStyle(ChatFormatting.BLUE));
+        lines.add(Component.literal("岸や地上で骨を持って右クリック　飼い犬を乗せる・降ろす").withStyle(ChatFormatting.AQUA));
         lines.add(Component.literal("空手でスニーク＋右クリック　荷物・給油・装備").withStyle(ChatFormatting.GRAY));
     }
     private void interact(PlayerInteractEvent.EntityInteract event) {
@@ -83,8 +86,10 @@ public final class TwilightFlight {
             && d.distanceToSqr(owner)<=36 && d.distanceToSqr(plane)<=64 && owner.hasLineOfSight(d);
     }
     private static boolean parked(EngineVehicle plane) {
-        if (plane.isInWater() || plane.getDeltaMovement().lengthSqr()>.0025 || plane.getEngineTarget()>.01f)
+        if (plane.getDeltaMovement().lengthSqr()>.0025 || plane.getEngineTarget()>.01f)
             return false;
+        if(plane instanceof FlyingBoat b && b.afloat())return true;
+        if(plane.isInWater())return false;
         // An idle, newly placed aircraft may never have run collision resolution.
         // Check actual support below the fuselage, including half blocks.
         var pos=plane.position();

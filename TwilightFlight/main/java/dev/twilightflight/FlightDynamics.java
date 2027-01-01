@@ -11,8 +11,9 @@ public final class FlightDynamics {
     public record Type(double rotationSpeed,double bankLimit,double bankResponse,
                        double pitchRate,double trimResponse,double drag,double thrust,
                        double tireBrake,double glidePitch) {}
-    public static final Type TWIN=new Type(.48,31,.092,.85,.088,.0101,.385,.017,8.0);
+    public static final Type TWIN=new Type(.48,31,.092,.85,.088,.0101,.385,.017,9.3);
     public static final Type SCARLET=new Type(.413,43,.145,1.21,.074,.0094,.391,.021,9.5);
+    public static final Type SEA=new Type(.457,39,.124,1.10,.081,.0097,.406,.015,9.0);
     private static final double G=.027;
     public record Controls(double turn,double pull,double brake,double power,double throttle) {}
     public record Equipment(double motor,double lift,double yaw,double pitch,
@@ -50,12 +51,14 @@ public final class FlightDynamics {
             reset();
             // Rudder/nose-wheel steering needs motion. Steering fades as the ground roll speeds up.
             double steer=unit(abs(forward)/.088)/(1+2.65*horizontal);
-            double yaw=a.yaw+c.turn*steer*2.28*yawScale*signum(forward);
+            double yaw=a.yaw+c.turn*steer*(t==SEA?1.78:2.28)*yawScale*signum(forward);
             double taxi=power<.18&&c.throttle<.1?max(-pull,0)*.0062*unit(1-horizontal/.138):0;
             double brakes=unit(c.brake)*t.tireBrake*clamp(e.braking,.5,1.75)*unit(1.35-c.throttle*2);
             double resistance=.00155+.0067*horizontal*horizontal*dragScale+brakes;
+            // Displacement drag peaks before the step lifts clear. Floats slide sideways more than wheels.
+            if(t==SEA)resistance+=.0011+.0029*sin(PI*unit(horizontal/vr));
             double along=approach(forward+taxi+thrust*.94,0,resistance);
-            double side=(a.vx*cos(heading)+a.vz*sin(heading))*.41;
+            double side=(a.vx*cos(heading)+a.vz*sin(heading))*(t==SEA?.74:.41);
             double dir=toRadians(yaw);
             double x=-sin(dir)*along+cos(dir)*side, z=cos(dir)*along+sin(dir)*side;
             boolean ready=along>=vr;
@@ -100,14 +103,23 @@ public final class FlightDynamics {
         // Direction of travel lags the fuselage slightly in a turn. Bleed energy in a skid.
         double newCourse=course+radians(toRadians(yaw)-course)*(t==TWIN?.19:.26);
         double induced=.00082*liftRatio*liftRatio/max(.5,q*.62);
-        double drag=(.00077+t.drag*speed*speed+induced)*dragScale;
+        // Closing the throttle feathers the prop. A clean, shallow glide builds airspeed up
+        // to an equilibrium. A steeper descent trades altitude for more speed. Form drag
+        // rises again near the limit, so a long dive cannot accelerate indefinitely.
+        double feather=smooth((.62-power)/.58);
+        double form=t.drag*(1-.72*feather)*speed*speed;
+        double overspeed=max(0,speed-1.16);
+        double drag=(.00050+form+.027*overspeed*overspeed+induced)*dragScale;
         drag+=.008*separation+.017*(1-alignment)+.0048*sin(bank)*sin(bank);
         if(stalled)drag+=.003;
         // Integrate tangential and normal acceleration separately to avoid gaining energy in turns.
         double along=thrust*cos(toRadians(aoa))-drag-G*sin(gamma);
+        // A small centered integration correction accounts for the changing flight path
+        // within this tick (notably at the start of a pitch-down or a pull-up).
         double normal=lift*cos(bank)+thrust*sin(toRadians(aoa))-G*cos(gamma);
-        double nextSpeed=clamp(speed+along,0,1.92);
         double nextPath=clamp(gamma+atan2(normal,max(.17,speed)),toRadians(-72),toRadians(43));
+        along-=G*(sin((gamma+nextPath)*.5)-sin(gamma));
+        double nextSpeed=clamp(speed+along,0,1.92);
         double h=nextSpeed*cos(nextPath);
         double sink=nextSpeed*sin(nextPath);
         if(speed<.14&&sink> a.vy-G*.78)sink=a.vy-G*.78;

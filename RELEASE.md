@@ -1,3 +1,46 @@
+# Twilight60 v2.17.0 ／ サボイア S.21 飛行艇と一人称の計器
+
+**[v2.16.2 → v2.17.0 更新ZIP](https://github.com/riku8085-code/Twilight60/releases/download/v2.17.0/Twilight60-2.16.2-to-2.17.0.zip)**　[MOD照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.17.0/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.17.0/SHA256SUMS.txt)
+
+Minecraft Java 1.21.1 ／ NeoForge 21.1.268 ／ Java 21 ／ MOD 61個
+
+**v2.16.2 からの変更は Twilight Flight の1個だけです。** サボイア S.21 飛行艇を追加し、エコノミー機と緋色の複葉機を含む3機に一人称の計器と滑空時の加速を実装しました。
+
+![水辺のサボイア S.21 飛行艇](https://raw.githubusercontent.com/riku8085-code/Twilight60/v2.17.0/updates/2.17.0/images/savoia-s21.png)
+
+## 61個版を更新する
+
+1. ゲームとサーバーを終了し、プロファイルとセーブをバックアップします。更新ZIPをゲームフォルダーの外に展開します。
+2. プレイ用の `mods` から `twilight-flight-1.2.0-neoforge-1.21.1.jar` を別の場所に移します。
+3. 展開した `mods` の **`twilight-flight-1.3.0-neoforge-1.21.1.jar`** をプレイ用の `mods` にコピーします。他の60個と設定はそのまま使います。
+4. 同梱の `Twilight60-Check.html` をEdgeかChromeで開き、プレイ用の `mods` を選びます。ホストと参加者の両方で「全61個のMODが一致しました」と出れば完了です。
+
+すでに61個が一致するPCは交換不要です。以前の版からは [v2.16.0](https://github.com/riku8085-code/Twilight60/releases/tag/v2.16.0) → [v2.16.1](https://github.com/riku8085-code/Twilight60/releases/tag/v2.16.1) → [v2.16.2](https://github.com/riku8085-code/Twilight60/releases/tag/v2.16.2) のうち必要な更新を先に適用します。旧版に戻す際は、セーブとMODをセットで更新前の状態に戻してください。
+
+## サボイア S.21 を作る
+
+| 作業台 | 左 | 中央 | 右 |
+| --- | --- | --- | --- |
+| 上段 | 赤色の染料 | プロペラ | 赤色の染料 |
+| 中段 | 帆 | エンジン | 帆 |
+| 下段 | 船体 | オークのボート | 船体 |
+
+JEIで `@twilightflight` と検索し、機体にカーソルを合わせて **R** でも確認できます。後席には犬1匹かプレイヤー1人を乗せられます。荷室は27枠、機首の銃は装飾です。
+
+## 離水と滑空
+
+広い水面に機体を置き、空手でスニーク＋右クリックして給油します。犬を乗せる場合は、岸から骨を持って機体を右クリックしてから搭乗します。
+
+**Space** で水上を加速し、離水速度に達したら **S** で機首を上げます。**左Shift** で出力を絞り、**W** で機首を下げると滑空中に加速します。着水直前に **S** で軽く引き起こして降下を緩めます。
+
+![一人称の速度計、高度計、姿勢計と方位、昇降計、出力計](https://raw.githubusercontent.com/riku8085-code/Twilight60/v2.17.0/updates/2.17.0/images/savoia-glide.png)
+
+[操縦・給油・犬の乗せ方](https://github.com/riku8085-code/Twilight60/blob/v2.17.0/updates/2.17.0/%E9%A3%9B%E8%A1%8C%E6%A9%9F%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.txt)　[差分一覧](https://github.com/riku8085-code/Twilight60/blob/v2.17.0/updates/2.17.0/changes.json)
+
+61個構成の別ワールドで、離着水、犬と荷物の保存、旧版からの引き継ぎを確認しました。テストでは操縦入力を自動化し、シェーダーを無効にしています。PC2台での通信と60fps維持は未検証です。
+
+---
+
 # Twilight60 v2.16.2 ／ ちょこクエ復元 1.2.0
 
 **[61個版の更新ZIPをダウンロード](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.2/Twilight60-2.16.1-to-2.16.2.zip)**　[MOD照合ページ](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.2/Twilight60-Check.html)　[SHA-256一覧](https://github.com/riku8085-code/Twilight60/releases/download/v2.16.2/SHA256SUMS.txt)

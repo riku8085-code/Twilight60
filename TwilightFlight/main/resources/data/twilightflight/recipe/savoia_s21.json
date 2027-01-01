@@ -1,0 +1,14 @@
+{
+  "type":"minecraft:crafting_shaped",
+  "category":"misc",
+  "pattern":["RPR","SES","HBH"],
+  "key":{
+    "R":{"item":"minecraft:red_dye"},
+    "P":{"item":"immersive_aircraft:propeller"},
+    "S":{"item":"immersive_aircraft:sail"},
+    "E":{"item":"immersive_aircraft:engine"},
+    "H":{"item":"immersive_aircraft:hull"},
+    "B":{"item":"minecraft:oak_boat"}
+  },
+  "result":{"id":"twilightflight:savoia_s21","count":1}
+}
